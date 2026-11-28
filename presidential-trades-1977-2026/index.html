@@ -11,6 +11,9 @@ thumb: presidential-trades-el.png
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Συναλλαγές Προέδρων</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -275,13 +278,18 @@ let rw=0;new ResizeObserver(()=>{const w=Math.round($("chart").getBoundingClient
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitDek);
 </script>
 
-<!-- Added to every chart page in the repo by build.js: back link, embed panel, auto-height messages. -->
+<!-- Added to every chart page in the repo by build.js: site navigation, embed panel, auto-height messages. -->
 <style>
 .wrap{max-width:1100px}
 .cx-nav,.cx-embed{max-width:1100px;margin:0 auto;font-family:var(--sans)}
-.cx-nav{padding-bottom:8px}
-.cx-nav a{font-size:14px;font-weight:800;color:var(--fg);text-decoration:none}
-.cx-nav a:hover{text-decoration:underline}
+.cx-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--grid)}
+.cx-nav a{color:var(--fg);text-decoration:none}
+.cx-home{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.cx-home img{width:28px;height:28px;display:block}
+.cx-back{font-size:13px;font-weight:600;border:1px solid var(--axis);border-radius:999px;padding:6px 13px;white-space:nowrap}
+.cx-nav a:hover .cx-t,.cx-back:hover{color:#077b8a}
+.cx-back:hover{border-color:#077b8a}
+.cx-nav a:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
 .cx-embed{padding-top:18px;display:flex;flex-direction:column;gap:10px}
 .cx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cx-btn{font:600 13px var(--sans);padding:7px 14px;border-radius:999px;border:1px solid var(--axis);background:var(--bg);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex}
@@ -293,9 +301,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitDek);
 .cx-code{width:100%;box-sizing:border-box;min-height:120px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg);background:var(--grid);border:1px solid var(--grid);border-radius:8px;padding:10px 12px;resize:vertical}
 .cx-done{font-size:12.5px;color:var(--muted)}
 </style>
-<nav class="cx-nav" id="cx-nav" hidden><a href="../">Charts!</a></nav>
+<nav class="cx-nav" id="cx-nav" hidden><a class="cx-home" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span class="cx-t">Charts!</span></a><a class="cx-back" id="cx-back" href="/"></a></nav>
 <div class="cx-embed" id="cx-embed" hidden>
   <div class="cx-row">
+    <a class="cx-btn" id="cx-all" href="/"></a>
     <button type="button" class="cx-btn" id="cx-toggle" aria-expanded="false" aria-controls="cx-panel"></button>
     <a class="cx-btn" id="cx-png" href="" download></a>
     <a class="cx-btn" id="cx-csv" href="data.csv" download></a>
@@ -320,8 +329,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitDek);
   nav.hidden = false; box.hidden = false;
 
   var L = {
-    el: {embed: "Ενσωμάτωση", png: "Λήψη PNG", csv: "Δεδομένα (CSV)", label: "Αντιγράψτε τον κώδικα και επικολλήστε τον στη σελίδα σας (π.χ. σε ένα μπλοκ «Προσαρμοσμένο HTML» του WordPress).", copy: "Αντιγραφή κώδικα", done: "Αντιγράφηκε."},
-    en: {embed: "Embed", png: "Download PNG", csv: "Data (CSV)", label: "Copy this code and paste it into your page (for example, a Custom HTML block in WordPress).", copy: "Copy code", done: "Copied."}
+    el: {all: "← Όλα τα γραφήματα", embed: "Ενσωμάτωση", png: "Λήψη PNG", csv: "Δεδομένα (CSV)", label: "Αντιγράψτε τον κώδικα και επικολλήστε τον στη σελίδα σας (π.χ. σε ένα μπλοκ «Προσαρμοσμένο HTML» του WordPress).", copy: "Αντιγραφή κώδικα", done: "Αντιγράφηκε."},
+    en: {all: "← All charts", embed: "Embed", png: "Download PNG", csv: "Data (CSV)", label: "Copy this code and paste it into your page (for example, a Custom HTML block in WordPress).", copy: "Copy code", done: "Copied."}
   };
   var $ = function(id){ return document.getElementById(id); };
   var toggle = $("cx-toggle"), panel = $("cx-panel"), code = $("cx-code"), done = $("cx-done");
@@ -338,6 +347,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitDek);
   }
   function labels(){
     var t = L[lang()];
+    $("cx-back").textContent = t.all; $("cx-all").textContent = t.all;
     toggle.textContent = t.embed; $("cx-png").textContent = t.png; $("cx-csv").textContent = t.csv;
     $("cx-label").textContent = t.label; $("cx-copy").textContent = t.copy;
     $("cx-png").href = PNG.replace("-el.png", "-" + lang() + ".png");
