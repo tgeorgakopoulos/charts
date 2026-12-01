@@ -8,545 +8,472 @@
 
 </style>
 <style>
-/* Single light theme by design: it sits inside a white WordPress post. */
+/* One light theme by design: the page lives inside a white WordPress post. */
 :root{
-  --bg:#ffffff; --fg:#0a0a0a; --muted:#575760; --faint:#b2b2be; --grid:#ececf0; --paper:#f6f6f8;
-  --pur:#5c3c92; --pur-soft:#e9e3f3; --red:#d63637; --cyan:#077b8a; --mint:#a2d5c6; --mint-d:#5fae98;
+  --bg:#ffffff; --fg:#0a0a0a; --ink2:#2a2a30; --muted:#575760; --faint:#b2b2be; --line:#e6e6ea; --paper:#f5f5f7;
+  --pur:#5c3c92; --red:#d63637; --cyan:#077b8a; --mint:#a2d5c6; --green:#3f8f78; --grey:#c4c4cc;
   --sans:"Geologica",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.2,.75,.15,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
-.wrap{max-width:1040px;margin:0 auto}
-[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1000px;margin:0 auto}
 b,strong{font-weight:800}
-.num{font-variant-numeric:tabular-nums}
+.num,table{font-variant-numeric:tabular-nums}
 
-/* hero */
-.hero{padding:40px 0 18px;display:grid;gap:18px}
-.kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-.hero h1{margin:0;font-size:clamp(64px,15vw,168px);line-height:.9;font-weight:900;letter-spacing:-.045em}
-.hero h1 span{display:inline-block;transform:translateY(.4em);opacity:0;transition:transform 1s var(--ease),opacity .8s}
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px;display:grid;gap:22px}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.hero h1{margin:0;font-size:clamp(64px,14vw,156px);line-height:.9;font-weight:900;letter-spacing:-.045em}
+.hero h1 span{display:inline-block;transform:translateY(.35em);opacity:0;transition:transform 1s var(--ease),opacity .8s}
 .hero.in h1 span{transform:none;opacity:1}
 .hero h1 .q{color:var(--red)}
-.lede{font-size:clamp(17px,2.1vw,21px);line-height:1.45;max-width:46ch;margin:0;color:var(--fg);text-wrap:pretty}
-.lede em{font-style:normal;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--grid);border-block:1px solid var(--grid);margin-top:8px}
-.stat{background:var(--bg);padding:16px 14px 14px 0;display:flex;flex-direction:column;gap:2px}
-.stat .v{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.stat .l{font-size:13px;color:var(--muted);line-height:1.3}
-.stat:nth-child(1) .v{color:var(--pur)} .stat:nth-child(2) .v{color:var(--red)} .stat:nth-child(3) .v{color:var(--cyan)} .stat:nth-child(4) .v{color:var(--mint-d)}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding-left:0}}
-.field{width:100%;height:auto;display:block;margin-top:4px}
-.fieldlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
-.fieldlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lede{font-size:clamp(19px,2.2vw,22px);line-height:1.55;max-width:58ch;margin:0;color:var(--ink2);text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:10px}
+.stat{border-top:3px solid var(--fg);padding-top:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat .v{font-size:clamp(40px,5.6vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat .v small{font-size:.42em;font-weight:700;letter-spacing:0;margin-right:.18em;color:var(--muted)}
+.stat .l{font-size:16px;color:var(--muted);line-height:1.35}
+.stat:nth-child(1){border-color:var(--pur)}.stat:nth-child(1) .v{color:var(--pur)}
+.stat:nth-child(2){border-color:var(--red)}.stat:nth-child(2) .v{color:var(--red)}
+.stat:nth-child(3){border-color:var(--cyan)}.stat:nth-child(3) .v{color:var(--cyan)}
+.stat:nth-child(4){border-color:var(--green)}.stat:nth-child(4) .v{color:var(--green)}
+@media (max-width:680px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}
+
+/* waffle: 100 dots, 1 dot = 1% */
+.where{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:18px}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1vw,8px);width:100%;aspect-ratio:1;max-width:360px}
+.waffle i{border-radius:50%;background:var(--line);transform:scale(.2);opacity:0;transition:transform .7s var(--ease),opacity .5s,background .3s}
+.where.in .waffle i{transform:none;opacity:1}
+.regions{display:grid;gap:14px}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.reg .n{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.015em;line-height:1.1}
+.reg .p{font-size:clamp(34px,4.4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.reg .c{grid-column:1/-1;font-size:15px;color:var(--red);font-weight:600;margin-top:-6px}
+@media (max-width:680px){.where{grid-template-columns:minmax(0,1fr)}.waffle{max-width:300px;margin:0 auto}}
 
 /* table of contents */
-.toc{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 4px}
-.toc a{font-size:13px;font-weight:600;color:var(--fg);text-decoration:none;border:1px solid var(--grid);border-radius:999px;padding:5px 12px;transition:border-color .2s,background .2s}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0}
+.toc a{font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:border-color .2s}
 .toc a:hover{border-color:var(--fg)}
-.toc a span{color:var(--faint);margin-right:6px;font-variant-numeric:tabular-nums}
 
-/* sections */
-.sec{padding:56px 0 8px;border-top:1px solid var(--grid);margin-top:48px;display:grid;gap:18px}
-.sec:first-of-type{margin-top:28px}
-.eyebrow{display:flex;align-items:baseline;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* ---------- sections ---------- */
+.sec{padding:64px 0 4px;border-top:1px solid var(--line);margin-top:56px;display:grid;gap:22px}
+.eyebrow{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .n{color:var(--red);font-variant-numeric:tabular-nums}
-.sec h2{margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.025em;text-wrap:balance;max-width:22ch}
-.sec .intro{margin:0;font-size:17px;line-height:1.55;max-width:62ch;color:#2a2a30;text-wrap:pretty}
-.sec .intro b{color:var(--fg)}
-.q-text{font-size:13.5px;color:var(--muted);border-left:3px solid var(--grid);padding:2px 0 2px 12px;max-width:70ch;margin:0}
-.card{display:grid;gap:12px;min-width:0;align-content:start}
-.card h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.005em}
-.card .sub{margin:-8px 0 0;font-size:13px;color:var(--muted)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px}
+.sec h2{margin:0;font-size:clamp(32px,4.8vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.028em;text-wrap:balance;max-width:20ch}
+.sec .intro{margin:0;font-size:clamp(19px,2vw,21px);line-height:1.55;max-width:58ch;color:var(--ink2);text-wrap:pretty}
+.q-text{font-size:16px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 14px;max-width:62ch;margin:0;line-height:1.45}
+.card{display:grid;gap:14px;min-width:0;align-content:start}
+.card h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.card .sub{margin:-8px 0 0;font-size:16px;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);margin:0;line-height:1.5;max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
 @media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* legend */
-.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);align-items:center}
-.lgd span{display:inline-flex;align-items:center;gap:7px}
-.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
-.tk{width:3px;height:14px;border-radius:2px;background:var(--red);display:inline-block;flex:none}
-.dt{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-
-/* bars */
-.bars{display:grid;gap:9px}
-.br{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr) 92px;gap:12px;align-items:center}
-.br .lb{font-size:14px;line-height:1.25;min-width:0}
-.br .tr{position:relative;height:22px;background:var(--paper);border-radius:4px}
-.br .fl{position:absolute;inset:0 auto 0 0;width:0;background:var(--pur);border-radius:4px;transition:width 1.2s var(--ease)}
-.br .ck{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--red);border-radius:2px;left:0;opacity:0;transition:left 1.2s var(--ease),opacity .6s .6s}
-.br .vl{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
-.br .vl b{color:var(--pur)}
-.br .vl small{display:block;font-size:12px;color:var(--red);font-weight:600}
-.in .br .ck{opacity:1}
-@media (max-width:560px){
-  .br{grid-template-columns:minmax(0,1fr) 78px;row-gap:4px}
-  .br .lb{grid-column:1/-1}
-}
-
-/* history dot plot */
-.hist{display:grid;gap:14px}
-.hr{display:grid;grid-template-columns:minmax(120px,26%) minmax(0,1fr);gap:14px;align-items:center}
-.hr .lb{font-size:14px;line-height:1.25}
-.hr .tr{position:relative;height:30px}
-.hr .ax{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--grid)}
-.hr .ln{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--faint);opacity:.5;left:0;width:0;transition:left 1.2s var(--ease),width 1.2s var(--ease)}
-.hr .d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--bg);left:0;transition:left 1.3s var(--ease)}
-.hr .d em{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s 1s}
-.hr .d.lo em{bottom:auto;top:15px}
-.in .hr .d em{opacity:1}
-.hr .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
-@media (max-width:560px){.hr{grid-template-columns:minmax(0,1fr);gap:16px}.hist{gap:20px}}
-
-/* stacked */
-.stk{display:flex;height:46px;border-radius:6px;overflow:hidden;background:var(--paper)}
-.stk>div{width:0;transition:width 1.3s var(--ease);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;min-width:0}
-.stkrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
-.stkrow .lb{font-size:14px;font-weight:700}
-@media (max-width:560px){.stkrow{grid-template-columns:minmax(0,1fr);gap:4px}}
-.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
-.keys span{display:inline-flex;align-items:center;gap:7px}
-.keys b{font-variant-numeric:tabular-nums}
-
 /* big numbers */
-.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
-.big{border-top:3px solid var(--fg);padding-top:10px;display:grid;gap:4px}
-.big .v{font-size:clamp(34px,5vw,50px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.big .l{font-size:13.5px;color:var(--muted);line-height:1.35}
-.big.pur{border-color:var(--pur)} .big.pur .v{color:var(--pur)}
-.big.red{border-color:var(--red)} .big.red .v{color:var(--red)}
-.big.cyan{border-color:var(--cyan)} .big.cyan .v{color:var(--cyan)}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.bigs.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.bigs.g5 .v{font-size:clamp(34px,4.4vw,52px)}
+@media (max-width:760px){.bigs.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big{border-top:3px solid var(--fg);padding-top:12px;display:grid;gap:6px;align-content:start}
+.big .v{font-size:clamp(44px,6vw,68px);line-height:1;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.big .l{font-size:17px;color:var(--ink2);line-height:1.35}
+.big .c{font-size:15px;color:var(--red);font-weight:600}
+.big.pur{border-color:var(--pur)}.big.pur .v{color:var(--pur)}
+.big.red{border-color:var(--red)}.big.red .v{color:var(--red)}
+.big.cyan{border-color:var(--cyan)}.big.cyan .v{color:var(--cyan)}
+.big.green{border-color:var(--green)}.big.green .v{color:var(--green)}
+.big.muted{border-color:var(--grey)}.big.muted .v{color:var(--muted)}
 
-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans);font-variant-numeric:tabular-nums}
-.cloud text{transition:opacity .6s var(--ease),transform .9s var(--ease);transform-box:fill-box;transform-origin:center}
-.cloudwrap{background:var(--paper);border-radius:14px;padding:16px}
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:18px}
+.tw.narrow{max-width:680px}
+table.t th{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 0 10px 14px;white-space:nowrap;border-bottom:2px solid var(--fg)}
+table.t th:first-child{text-align:left;padding-left:0}
+table.t td{padding:13px 0 13px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:baseline}
+table.t td:first-child{text-align:left;padding-left:0;white-space:normal;line-height:1.3}
+table.t td.v{font-weight:800;font-size:22px}
+table.t td.v.now{color:var(--pur)}
+table.t td.old{color:var(--muted);font-weight:500}
+table.t td.club,table.t th.club{color:var(--red)}
+table.t td.club{font-weight:700}
+table.t tr.hi td{background:linear-gradient(90deg,#f3eefa,#f3eefa)}
+table.t tr.hi td:first-child{box-shadow:inset 4px 0 0 var(--pur);padding-left:12px}
+.chg{white-space:nowrap;display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
+.chg.up{background:#e3f1ec;color:#2b6e5b}.chg.dn{background:#fbe5e5;color:#a8282a}.chg.eq{background:none;color:var(--faint)}
+@media (max-width:560px){.chg .u{display:none}.chg{font-size:14px;padding:2px 7px}th .u{display:none}table.t{font-size:16px}table.t td.v{font-size:19px}table.t td{padding:11px 0 11px 10px}table.t th{padding-left:10px;font-size:12.5px}}
 
-/* shelf */
-.shelf{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:6px solid var(--fg);padding:0 4px}
-.shelf i{flex:1 1 0;border-radius:2px 2px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ease)}
-.in .shelf i{transform:scaleY(1)}
+/* ranked list (books, countries) */
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:r}
+.rank li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.rank .p{font-size:32px;font-weight:800;letter-spacing:-.02em;color:var(--pur);text-align:right;line-height:1}
+.rank .t{font-size:21px;font-weight:700;line-height:1.3}
+.rank .t small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:2px}
+.rank .t small.c{color:var(--red);font-weight:600}
+.countries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 40px;counter-reset:c}
+.countries li{counter-increment:c;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:22px;font-weight:700}
+.countries li::before{content:counter(c);font-size:16px;font-weight:800;color:var(--red);min-width:22px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.countries{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.rank li{grid-template-columns:72px minmax(0,1fr)}.rank .p{font-size:26px}.rank .t{font-size:18px}}
 
-.foot{margin-top:56px;border-top:1px solid var(--grid);padding-top:16px;font-size:13px;color:var(--muted);line-height:1.6;display:grid;gap:8px;max-width:78ch}
-.foot h2{font-size:15px;color:var(--fg);margin:0}
+/* age: 2014 vs 2026 */
+.ages{display:grid;gap:18px}
+.age{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center}
+.age .b{font-size:22px;font-weight:800}
+.age .bars{display:grid;gap:6px}
+.age .bar{position:relative;height:26px;display:flex;align-items:center}
+.age .bar i{display:block;height:100%;border-radius:4px;width:0;transition:width 1.2s var(--ease)}
+.age .bar span{font-size:17px;font-weight:800;margin-left:10px;white-space:nowrap}
+.age .bar.y14 i{background:var(--grey)}.age .bar.y14 span{color:var(--muted);font-weight:600}
+.age .bar.y26 i{background:var(--pur)}.age .bar.y26 span{color:var(--pur)}
+.age .d{text-align:right}
+.keyrow{display:flex;gap:22px;font-size:16px;color:var(--muted);flex-wrap:wrap}
+.glegend{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:17px;color:var(--muted);margin-top:12px}.glegend span{display:inline-flex;align-items:center;gap:8px}.glegend i{width:14px;height:14px;border-radius:3px;display:inline-block}.glegend b{color:var(--fg);font-weight:800}
+.keyrow span{display:inline-flex;align-items:center;gap:8px}
+.keyrow i{width:16px;height:16px;border-radius:4px;display:inline-block}
+@media (max-width:560px){.age{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.age .b{font-size:18px}}
+
+/* stacked bar (gender) */
+.stk{display:flex;height:72px;border-radius:10px;overflow:hidden;background:var(--paper)}
+.stk>div{width:0;transition:width 1.3s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:0 16px;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.stk>div b{font-size:28px;line-height:1}.stk>div span{font-size:15px;font-weight:600;opacity:.9}
+
+/* columns (correlation) */
+.cols5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:end;height:300px;border-bottom:2px solid var(--fg)}
+.col5{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:8px;text-align:center}
+.col5 .v{font-size:clamp(22px,3.2vw,34px);font-weight:800;color:var(--pur);letter-spacing:-.02em}
+.col5 .v small{display:block;font-size:14px;color:var(--red);font-weight:700;letter-spacing:0}
+.col5 i{display:block;background:var(--pur);border-radius:6px 6px 0 0;height:0;transition:height 1.2s var(--ease)}
+.labs5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,20px);text-align:center;font-size:17px;font-weight:700;line-height:1.25}
+.labs5 small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+
+/* word cloud */
+.cloud{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+.cloud text{cursor:default;opacity:0;transition:opacity .7s var(--ease);font-family:var(--sans)}
+.cloud.in text{opacity:1}
+.cloud g.w{transition:transform .45s var(--ease);transform-box:fill-box;transform-origin:center}
+.cloud g.w:hover{transform:translateY(-4px) scale(1.06)}
+.cloudkey{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px;color:var(--ink2)}
+.cloudkey span{display:inline-flex;align-items:center;gap:8px}
+.cloudkey i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.singles{font-size:16px;color:var(--muted);line-height:1.7;margin:0;max-width:none}
+.singles b{color:var(--ink2)}
+
+/* dumbbell (detailed version) */
+.db{display:grid;gap:4px}
+.dbr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dbr .l{font-size:17px;font-weight:600;line-height:1.3}
+.dbr .tr{position:relative;height:34px}
+.dbr .ax{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dbr .ln{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--grey);border-radius:2px}
+.dbr .d{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff}
+.dbr .d em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:16px;font-weight:800;white-space:nowrap}
+@media (max-width:620px){.dbr{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.foot{margin-top:64px;border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--muted);line-height:1.65;display:grid;gap:10px;max-width:72ch}
+.foot h2{font-size:18px;color:var(--fg);margin:0}
 .foot p{margin:0}
 .foot a{color:inherit}
-@media (prefers-reduced-motion:reduce){.rv,.br .fl,.br .ck,.hr .d,.hr .ln,.stk>div,.shelf i,.hero h1 span{transition:none!important}}
+
+/* in-place text editing (only inside the Claude artifact viewer) */
+.edbar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+.edbar button{font:700 14px var(--sans);border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid var(--fg);background:var(--bg);color:var(--fg);box-shadow:0 4px 18px rgba(10,10,10,.12)}
+.edbar button.pri{background:var(--fg);color:var(--bg)}
+.edbar button:disabled{opacity:.5;cursor:default}
+.edbar .msg{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--muted);box-shadow:0 4px 18px rgba(10,10,10,.08)}
+.editing [data-ek]{outline:1px dashed var(--faint);outline-offset:3px;border-radius:2px;cursor:text}
+.editing [data-ek]:hover{outline-color:var(--pur)}
+.editing [data-ek]:focus{outline:2px solid var(--pur);outline-offset:3px}
+.editing [data-ek].ed-chg{outline-color:var(--red)}
+@media (prefers-reduced-motion:reduce){.rv,.waffle i,.age .bar i,.stk>div,.col5 i,.hero h1 span,.cloud text,.cloud g.w{transition:none!important}}
 </style>
 
-<div class="wrap" id="top">
+<div class="wrap" id="top" lang="el">
   <header class="hero" id="hero">
     <div class="kicker">Έρευνα αναγνωστών · Νοέμβριος 2026</div>
     <h1 aria-label="Ποιοι είστε;"><span>Ποιοι</span> <span>είστε<span class="q">;</span></span></h1>
-    <p class="lede">Τον Νοέμβριο ρώτησα τους αναγνώστες του newsletter και τα μέλη του 241020 Club ποιοι είναι, πού ζουν, τι διαβάζουν και τι τους κάνει να κοιτάζουν το κινητό τους. <em>Τέταρτη φορά από το 2014.</em></p>
-    <div class="stats">
-      <div class="stat"><span class="v num" data-count="857">857</span><span class="l">απαντήσεις</span></div>
-      <div class="stat"><span class="v num" data-count="48">48</span><span class="l">χρονών, η διάμεση ηλικία</span></div>
-      <div class="stat"><span class="v num" data-count="27">27</span><span class="l">χώρες</span></div>
-      <div class="stat"><span class="v num" data-count="200">200</span><span class="l">πόλεις και χωριά</span></div>
-    </div>
-    <canvas class="field" id="field" aria-label="Μία κουκκίδα για κάθε απάντηση, χρωματισμένη ανάλογα με το πού ζει ο αναγνώστης"></canvas>
-    <div class="fieldlg" id="fieldlg"></div>
+    <p class="lede">Το Νοέμβριο του 2026 ζήτησα από τους αναγνώστες και τις αναγνώστριες του εβδομαδιαίου μου newsletter να μου απαντήσουν σε μερικές ερωτήσεις. Ποιές είναι; Πού ζουν; Πόσο διαβάζουν; Έχουν παιδιά; Πόσο χρονών είναι; Τα αποτελέσματα έχουν ενδιαφέρον, όπως πάντα (έχω κάνει τέτοιες έρευνες άλλες τρεις φορές στο παρελθόν). Είστε μια ιδιαίτερη κατηγορία ανθρώπων, αξιοσημείωτη. Πάμε να δούμε τι λένε τα νούμερα.</p>
+    <div class="stats" id="stats"></div>
+    <div class="where" id="where"><div class="waffle" id="waffle" role="img"></div><div class="regions" id="regions"></div></div>
     <nav class="toc" id="toc" aria-label="Ενότητες"></nav>
   </header>
 
   <main id="main"></main>
 
-  <footer class="foot">
+  <footer class="foot" id="simeioma">
     <h2>Σημείωμα για τα δεδομένα</h2>
-    <p>Η έρευνα έγινε με φόρμα Google από τις 20 έως τις 27 Νοεμβρίου 2026. Το δείγμα «Σύνολο» περιλαμβάνει 857 απαντήσεις αναγνωστών του newsletter και μελών του 241020 Club. Το δείγμα «241020 Club» είναι οι 273 απαντήσεις που δόθηκαν την πρώτη μέρα, όταν η φόρμα είχε σταλεί μόνο στα μέλη· τα μέλη αυτά περιλαμβάνονται και στο σύνολο. Δεν πρόκειται για αντιπροσωπευτικό δείγμα του πληθυσμού αλλά για όσους επέλεξαν να απαντήσουν.</p>
-    <p>Οι ελεύθερες απαντήσεις καθαρίστηκαν: παραλλαγές της ίδιας χώρας ή πόλης ενοποιήθηκαν (π.χ. «ΕΛΛΑΔΑ», «Ellada», «Greece»), οι αριθμοί διαβάστηκαν ανεξάρτητα από τη μορφή τους (π.χ. «100.000», «100K», «100 χιλιάδες»), τα εύρη μετρήθηκαν στο μέσο τους, τα «500+» στο κατώτατο όριο και τα μηνιαία ποσά ετησιοποιήθηκαν. Απαντήσεις που δεν μπορούσαν να διαβαστούν με βεβαιότητα αφαιρέθηκαν από τους υπολογισμούς. Η Αττική περιλαμβάνει την Αθήνα, τον Πειραιά και τα προάστια.</p>
-    <p>Οι γενιές ορίζονται με βάση το έτος γέννησης (2026 μείον την ηλικία), σύμφωνα με το <a href="https://www.pewresearch.org/short-reads/2019/01/17/where-millennials-end-and-generation-z-begins/" target="_blank" rel="noopener">Pew Research Center</a>: Silent 1928–45, Boomers 1946–64, Gen X 1965–80, Millennials 1981–96, Gen Z 1997–2012. Η συσχέτιση βιβλίων και τιμής για τα social media είναι συσχέτιση κατάταξης Spearman.</p>
-    <p>Τα στοιχεία του 2014 υπολογίστηκαν από τις πρωτογενείς απαντήσεις (433). Τα στοιχεία του 2019 και του 2023 προέρχονται από τα δημοσιευμένα σημειώματα: <a href="https://georgakopoulos.org/work/personal/whoareyou/" target="_blank" rel="noopener">2014</a>, <a href="https://georgakopoulos.org/work/personal/who-are-you/" target="_blank" rel="noopener">2019</a>, <a href="https://georgakopoulos.org/2023/10/whoareyou2023/" target="_blank" rel="noopener">2023</a>. Όπου λείπει χρονιά, η ερώτηση δεν είχε γίνει ή το νούμερο δεν είχε δημοσιευτεί.</p>
+    <p id="f1"></p>
+    <p>Οι ελεύθερες απαντήσεις καθαρίστηκαν: παραλλαγές της ίδιας χώρας ή πόλης ενοποιήθηκαν (π.χ. «ΕΛΛΑΔΑ», «Ellada», «Greece»), οι αριθμοί διαβάστηκαν ανεξάρτητα από τη μορφή τους (π.χ. «100.000», «100K», «100 χιλιάδες»), τα εύρη μετρήθηκαν στο μέσο τους, τα «500+» στο κατώτατο όριο και τα μηνιαία ποσά ετησιοποιήθηκαν. Απαντήσεις που δεν μπορούσαν να διαβαστούν με βεβαιότητα αφαιρέθηκαν από τους υπολογισμούς.</p>
+    <p>«Αθήνα» είναι το πολεοδομικό συγκρότημα: οι δήμοι του λεκανοπεδίου (π.χ. Περιστέρι, Κηφισιά, Πειραιάς, Γλυφάδα) και η Βάρη-Βούλα-Βουλιαγμένη. Οι δήμοι εκτός λεκανοπεδίου (π.χ. Κορωπί, Μαρκόπουλο, Παιανία, Ωρωπός) και η Αίγινα μετρούν στην «Υπόλοιπη Ελλάδα». «Θεσσαλονίκη» είναι η πόλη μαζί με τη Νεάπολη και τους Νέους Επιβάτες.</p>
+    <p>Οι γενιές ορίζονται με βάση το έτος γέννησης (2026 μείον την ηλικία), σύμφωνα με το <a href="https://www.pewresearch.org/short-reads/2019/01/17/where-millennials-end-and-generation-z-begins/" target="_blank" rel="noopener">Pew Research Center</a>. Η σχέση βιβλίων και τιμής για τα social media ελέγχθηκε με συσχέτιση κατάταξης Spearman.</p>
+    <p>Τα στοιχεία του 2014 υπολογίστηκαν από τις πρωτογενείς απαντήσεις. Τα στοιχεία του 2019 και του 2023 προέρχονται από τα δημοσιευμένα σημειώματα: <a href="https://georgakopoulos.org/work/personal/whoareyou/" target="_blank" rel="noopener">2014</a>, <a href="https://georgakopoulos.org/work/personal/who-are-you/" target="_blank" rel="noopener">2019</a>, <a href="https://georgakopoulos.org/2023/10/whoareyou2023/" target="_blank" rel="noopener">2023</a>. Όπου λείπει χρονιά, η ερώτηση δεν είχε γίνει ή το νούμερο δεν είχε δημοσιευτεί.</p>
   </footer>
 </div>
 
+<script type="application/json" id="text-edits">{}</script>
 <script>
-const D={"total": {"n": 857, "age": {"n": 838, "median": 48.0, "mean": 49.3, "min": 18, "max": 85, "hist": {"18": 1, "26": 1, "28": 4, "29": 4, "30": 4, "31": 4, "32": 8, "33": 6, "34": 9, "35": 16, "36": 15, "37": 18, "38": 24, "39": 21, "40": 21, "41": 24, "42": 35, "43": 33, "44": 36, "45": 32, "46": 40, "47": 36, "48": 40, "49": 32, "50": 40, "51": 34, "52": 34, "53": 25, "54": 30, "55": 20, "56": 11, "57": 15, "58": 17, "59": 14, "60": 9, "61": 10, "62": 12, "63": 15, "64": 10, "65": 12, "66": 6, "67": 7, "68": 7, "69": 10, "70": 6, "71": 4, "72": 10, "73": 2, "74": 1, "75": 2, "76": 2, "77": 2, "78": 1, "79": 2, "81": 2, "83": 1, "85": 1}, "bands2014": {"18–24": 0.1, "25–34": 4.8, "35–45": 32.8, "46–59": 46.3, "60+": 16.0}, "gen": {"Gen Z": 1.2, "Millennials": 36.5, "Gen X": 48.6, "Boomers": 13.2, "Silent": 0.5}}, "gender": {"Άνδρας": 59.4, "Γυναίκα": 40.0, "Άλλο": 0.6}, "region": {"Αττική": 49.4, "Θεσσαλονίκη": 7.9, "Υπόλοιπη Ελλάδα": 17.4, "Εξωτερικό": 25.3}, "countries_n": 27, "countries_abroad": {"Ηνωμένο Βασίλειο": 38, "Γερμανία": 26, "ΗΠΑ": 22, "Ελβετία": 21, "Βέλγιο": 20, "Κύπρος": 16, "Ολλανδία": 12, "Ισπανία": 6, "Λουξεμβούργο": 6, "Σουηδία": 6, "Γαλλία": 5, "Δανία": 5, "Ιταλία": 4, "Αυστραλία": 4, "Νορβηγία": 3, "Ιρλανδία": 3, "Πολωνία": 2, "Καναδάς": 2, "Ιαπωνία": 2, "Κατάρ": 2, "ΗΑΕ": 1, "Μάλτα": 1, "Κεντροαφρικανική Δημοκρατία": 1, "Νιγηρία": 1, "Σλοβακία": 1, "Νέα Ζηλανδία": 1}, "places": {"Αθήνα": 328, "Θεσσαλονίκη": 66, "Λονδίνο": 23, "Βρυξέλλες": 18, "Ηράκλειο": 17, "Πειραιάς": 13, "Βερολίνο": 11, "Λάρισα": 11, "Ζυρίχη": 11, "Πάτρα": 9, "Χαλάνδρι": 9, "Λευκωσία": 8, "Βόλος": 7, "Ιωάννινα": 5, "Κηφισιά": 5, "Γλυφάδα": 5, "Καλαμάτα": 5, "Παλαιό Φάληρο": 5, "Νέα Σμύρνη": 5, "Τρίκαλα": 5, "Νυρεμβέργη": 4, "Φρανκφούρτη": 4, "Μαρούσι": 4, "Κοπεγχάγη": 4, "Λουξεμβούργο": 4, "Στοκχόλμη": 4, "Γενεύη": 4, "Λάρνακα": 3, "Σιάτλ": 3, "Ουάσιγκτον": 3, "Περιστέρι": 3, "Αϊντχόφεν": 3, "Μόναχο": 3, "Κέρκυρα": 3, "Χανιά": 3, "Παρίσι": 3, "Βαρκελώνη": 3, "Πεύκη": 3, "Μελίσσια": 3, "Σίδνεϊ": 3, "Ξάνθη": 3, "Αλεξανδρούπολη": 3, "Κόρινθος": 3, "Ρόδος": 3, "Καρδίτσα": 3, "Κέιμπριτζ": 3, "Φάληρο": 2, "Εδιμβούργο": 2, "Πρέβεζα": 2, "Ουτρέχτη": 2, "Κατερίνη": 2, "Βριλήσσια": 2, "Αγία Παρασκευή": 2, "Σύρος": 2, "Χάγη": 2, "Σέρρες": 2, "Όσλο": 2, "Νέα Ιωνία": 2, "Καβάλα": 2, "Χολαργός": 2, "Λαγονήσι": 2, "Λουκέρνη": 2, "Σικάγο": 2, "Ζάκυνθος": 2, "Νέα Υόρκη": 2, "Βούλα": 2, "Λεμεσός": 2, "Κορωπί": 2, "Παπάγου": 2, "Άρτα": 2, "Ηλιούπολη": 2, "Κοζάνη": 2, "Άμστερνταμ": 2, "Ντόχα": 2, "Δουβλίνο": 2, "Μυτιλήνη": 2, "Πετρούπολη": 2, "Ρέθυμνο": 2, "Νέο Ψυχικό": 2, "Γκουαδιάρο": 2, "Πόζναν": 1, "Αιγάλεω": 1, "Φωκίδα": 1, "Λουβέν": 1, "Υόρκη": 1, "Ντουμπάι": 1, "Βαρσοβία": 1, "Ντελφτ": 1, "Σο": 1, "Μπαγιαμόν": 1, "Αμβέρσα": 1, "Άναλονγκ": 1, "Ηγουμενίτσα": 1, "Ντάντολκ": 1, "Ντέιτον": 1, "Ρότερνταμ": 1, "Μιλάνο": 1, "Ομπόν": 1, "Νέα Μάκρη": 1, "Λίνκολν": 1, "Παιανία": 1, "Μοχός": 1, "Σέφιλντ": 1, "Πάρος": 1, "Ένφιλντ": 1, "Βόννη": 1, "Μπρίστολ": 1, "Αιγίνιο": 1, "Μπρισμπέιν": 1, "Φάρσαλα": 1, "Τσατανούγκα": 1, "Αν Άρμπορ": 1, "Φιλαδέλφεια": 1, "Νιου Ουέστμινστερ": 1, "Ναγκασάκι": 1, "Μπάντεν": 1, "Μαρκόπουλο": 1, "Ώστιν": 1, "Μοσχάτο": 1, "Μεσσηνία": 1, "Ες-συρ-Αλζέτ": 1, "Μολάοι": 1, "Φιλιππιάδα": 1, "Λαμία": 1, "Αρχάνες": 1, "Νέοι Επιβάτες": 1, "Κριτσά": 1, "Καρλσρούη": 1, "Κως": 1, "Εύβοια": 1, "Αίγινα": 1, "Μόστα": 1, "Λυών": 1, "Άλιμος": 1, "Βίντερτουρ": 1, "Καστοριά": 1, "Μπανγκί": 1, "Αμμόχωστος": 1, "Μάλμε": 1, "Νάουσα": 1, "Αγριά": 1, "Νέο Βουτζά": 1, "Αγρίνιο": 1, "Βάρκιζα": 1, "Λέτσε": 1, "Σαντορίνη": 1, "Βίτσα": 1, "Νέα Ερυθραία": 1, "Κομοτηνή": 1, "Ανδραβίδα": 1, "Τσουγκ": 1, "Ωρωπός": 1, "Αμβούργο": 1, "Αρεόπολη": 1, "Τρόμσο": 1, "Οτάβα": 1, "Σάρεϊ": 1, "Νεάπολη": 1, "Έδεσσα": 1, "Γουόρινγκτον": 1, "Παλμ Μπιτς": 1, "Κάνσας Σίτι": 1, "Λεβίδι": 1, "Σπάρτη": 1, "Νέα Μουδανιά": 1, "Ουμέα": 1, "Χιούστον": 1, "Τόκιο": 1, "Αυλώνας": 1, "Διόνυσος": 1, "Ρώμη": 1, "Καλαμπάκα": 1, "Μπρατισλάβα": 1, "Χόλμπεκ": 1, "Άστρος": 1, "Νιούμπερι": 1, "Γαλάτσι": 1, "Λαγκαδίκια": 1, "Γουέλινγκτον": 1, "Δράμα": 1, "Χίρστχαλ": 1, "Ντίσελντορφ": 1, "Βατερό": 1, "Ντάραμ": 1, "Ρεκάνζ": 1, "Ερέτρια": 1, "Τρίπολη": 1, "Σεβίλλη": 1, "Κάλυμνος": 1, "Πόρτο Ράφτη": 1, "Κάτω Αχαΐα": 1, "Νότιγχαμ": 1, "Μάντσεστερ": 1, "Τήνος": 1, "Γένοβα": 1, "Σαν Ντιέγκο": 1, "Ζωγράφου": 1, "Μάαστριχτ": 1, "Πέραμα": 1}, "places_n": 199, "edu": {"Πριν από πτυχίο Λυκείου": 0.2, "Πτυχίο Λυκείου": 5.3, "Πτυχίο ελληνικού πανεπιστημίου": 22.0, "Πτυχίο ξένου πανεπιστημίου": 3.9, "Μάστερ από ελληνικό πανεπιστήμιο": 24.4, "Μάστερ από ξένο πανεπιστήμιο": 30.8, "Διδακτορικό από ελληνικό πανεπιστήμιο": 6.8, "Διδακτορικό από ξένο πανεπιστήμιο": 6.7}, "postgrad": 68.6, "phd": 13.5, "foreign_degree": 41.3, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 42.0, "Ελεύθερος/η επαγγελματίας": 18.2, "Υπάλληλος στο δημόσιο": 15.7, "Επιχειρηματίας": 7.1, "Συνταξιούχος": 7.5, "Άνεργη/άνεργος": 1.9, "Άλλο": 7.5}, "read": {"Κανένα": 6.7, "1 - 5": 43.1, "6 - 10": 24.0, "11 - 20": 15.9, "20+": 10.2}, "dev": {"Smartphone": 97.8, "Laptop κομπιούτερ": 94.4, "Tablet": 52.5, "Smartwatch": 44.1, "Desktop κομπιούτερ": 39.6, "e-book reader": 23.3, "Game console": 16.9, "Health/fitness tracker": 16.1, "Ηλεκτρικό αυτοκίνητο": 14.4, "Απλούστερο κινητό τηλέφωνο": 4.2}, "books": {"n": 824, "median": 250.0, "mean": 487, "buckets": {"Έως 60": 14.2, "61–200": 32.5, "201–500": 31.4, "501–1.000": 14.0, "Πάνω από 1.000": 7.9}, "buckets2023": {"Έως 60": 14.2, "60–200": 32.5, "Πάνω από 200": 53.3}}, "attended": {"Ναι": 15.4, "Όχι": 84.6}, "member": {"Ναι": 58.0, "Όχι": 42.0}, "kids": {"Ναι": 67.1, "Όχι, αλλά θέλω να κάνω κάποτε": 13.4, "Όχι, και δεν θέλω": 19.5}, "money_cat": {"num": 93.3, "refuse": 2.4, "nosocial": 3.0, "unclear": 1.4}, "money": {"n": 752, "median": 2000.0, "mean": 8246552, "mean_trim": 67993, "mode": 0.0, "buckets": {"0 €": 14.0, "1–999 €": 25.7, "1.000–9.999 €": 20.1, "10.000–99.999 €": 24.1, "100.000–999.999 €": 9.7, "1 εκατ. € και άνω": 6.5}, "zero": 14.0}, "phone_less": {"Ναι": 67.2, "Όχι": 32.8}, "apps": {"Viber": 75.3, "WhatsApp": 74.9, "Instagram": 64.9, "YouTube": 63.3, "Messenger": 58.4, "Facebook": 57.4, "LinkedIn": 47.4, "Twitter": 17.2, "TikTok": 14.7, "Signal": 12.8, "Reddit": 10.8, "Pinterest": 8.8, "Discord": 5.7, "BlueSky": 3.8, "Snapchat": 0.6, "Mastodon": 0.5}, "bk": {"Μια Ελληνική Κλιματική Κρίση": 25.2, "10 Μεταρρυθμίσεις": 23.9, "Φεβρουάριος": 21.9, "Το Μικρό Πάπιγκο": 13.3, "Πράγματα που σκέφτομαι στο ντους": 5.4, "Lost & Found": 5.1, "Αληθινές Ιστορίες": 3.5, "Πέρα από την Καταιγίδα": 2.0}, "bk_any": 55.9, "ch": {"Newsletter «Προσπαθώ να καταλάβω τι συμβαίνει»": 86.3, "WhatsApp του 241020 Club": 52.3, "kathimerini.gr": 47.5, "Newsletter «360» της Καθημερινής": 22.9, "georgakopoulos.org": 20.8, "Facebook": 13.9, "Έντυπη Καθημερινή": 13.1, "Instagram": 9.7, "LinkedIn": 8.8, "Podcast «Με Απλά Λόγια»": 8.5, "Τηλεοπτικές εμφανίσεις": 8.6, "YouTube": 3.4, "BlueSky": 1.6, "Threads": 0.9}, "phone_by_gen": {"Millennials": 80.3, "Gen X": 63.1, "Boomers": 44.1}, "kids_by_gen": {"Millennials": {"Ναι": 50.2, "Όχι, αλλά θέλω να κάνω κάποτε": 26.7, "Όχι, και δεν θέλω": 23.1}, "Gen X": {"Ναι": 75.3, "Όχι, αλλά θέλω να κάνω κάποτε": 5.5, "Όχι, και δεν θέλω": 19.2}, "Boomers": {"Ναι": 91.7, "Όχι, αλλά θέλω να κάνω κάποτε": 0.0, "Όχι, και δεν θέλω": 8.3}}, "gen_n": {"Gen Z": 10, "Millennials": 306, "Gen X": 407, "Boomers": 111, "Silent": 4}, "corr": {"n": 733, "rho": -0.095, "p": 0.009748128842976135}, "by_books": {"Έως 60": {"n": 112, "median": 5000.0, "free": 7.5, "refuse": 3.6, "nosocial": 0.9, "phone_less": 65.2}, "61–200": {"n": 255, "median": 2000.0, "free": 14.6, "refuse": 0.4, "nosocial": 3.1, "phone_less": 73.3}, "201–500": {"n": 244, "median": 3300.0, "free": 18.4, "refuse": 3.3, "nosocial": 3.3, "phone_less": 69.4}, "501–1.000": {"n": 104, "median": 1000.0, "free": 25.8, "refuse": 2.9, "nosocial": 3.8, "phone_less": 60.2}, "Πάνω από 1.000": {"n": 57, "median": 3000.0, "free": 27.3, "refuse": 0.0, "nosocial": 3.5, "phone_less": 55.4}}, "by_read": {"Κανένα": {"n": 57, "books_median": 100.0, "money_median": 10000.0, "phone_less": 50.0}, "1 - 5": {"n": 368, "books_median": 200.0, "money_median": 5000.0, "phone_less": 68.7}, "6 - 10": {"n": 205, "books_median": 354.5, "money_median": 1000.0, "phone_less": 72.5}, "11 - 20": {"n": 136, "books_median": 400.0, "money_median": 800.0, "phone_less": 70.1}, "20+": {"n": 87, "books_median": 500.0, "money_median": 1000.0, "phone_less": 55.2}}, "corr_books_age": {"rho": 0.317, "p": 2.5259553545652095e-20}, "money_by_gen": {"Millennials": {"n": 287, "median": 2000.0}, "Gen X": {"n": 362, "median": 3000.0}, "Boomers": {"n": 78, "median": 1000.0}}, "money_by_gender": {"Άνδρας": 2000.0, "Γυναίκα": 3000.0}, "phone_by_gender": {"Άνδρας": 62.8, "Γυναίκα": 73.8}, "abroad_postgrad": 80.0}, "club": {"n": 273, "age": {"n": 269, "median": 47.0, "mean": 47.4, "min": 18, "max": 83, "hist": {"18": 1, "28": 3, "29": 2, "30": 1, "31": 1, "32": 3, "33": 2, "34": 1, "35": 2, "36": 7, "37": 9, "38": 9, "39": 10, "40": 7, "41": 11, "42": 13, "43": 12, "44": 10, "45": 14, "46": 16, "47": 10, "48": 18, "49": 6, "50": 16, "51": 10, "52": 7, "53": 7, "54": 13, "55": 7, "56": 1, "57": 5, "58": 6, "59": 4, "60": 1, "61": 3, "62": 3, "63": 6, "64": 2, "65": 3, "69": 2, "72": 1, "75": 1, "76": 1, "79": 1, "83": 1}, "bands2014": {"18–24": 0.4, "25–34": 4.8, "35–45": 38.7, "46–59": 46.8, "60+": 9.3}, "gen": {"Gen Z": 2.2, "Millennials": 41.6, "Gen X": 48.3, "Boomers": 7.4, "Silent": 0.4}}, "gender": {"Άνδρας": 64.5, "Γυναίκα": 34.4, "Άλλο": 1.1}, "region": {"Αττική": 50.9, "Θεσσαλονίκη": 7.3, "Υπόλοιπη Ελλάδα": 10.3, "Εξωτερικό": 31.5}, "countries_n": 19, "countries_abroad": {"Ηνωμένο Βασίλειο": 21, "Βέλγιο": 12, "Γερμανία": 10, "ΗΠΑ": 10, "Ελβετία": 9, "Ολλανδία": 5, "Γαλλία": 3, "Πολωνία": 2, "Κύπρος": 2, "Λουξεμβούργο": 2, "Αυστραλία": 2, "ΗΑΕ": 1, "Νορβηγία": 1, "Ιρλανδία": 1, "Ισπανία": 1, "Ιταλία": 1, "Δανία": 1, "Σουηδία": 1}, "places": {"Αθήνα": 114, "Θεσσαλονίκη": 20, "Λονδίνο": 14, "Βρυξέλλες": 10, "Ζυρίχη": 6, "Βερολίνο": 4, "Πειραιάς": 4, "Ηράκλειο": 3, "Ιωάννινα": 3, "Λάρισα": 3, "Ουάσιγκτον": 3, "Φρανκφούρτη": 3, "Μαρούσι": 3, "Κηφισιά": 2, "Εδιμβούργο": 2, "Σιάτλ": 2, "Βριλήσσια": 2, "Γλυφάδα": 2, "Παρίσι": 2, "Λουκέρνη": 2, "Λουξεμβούργο": 2, "Πόζναν": 1, "Αιγάλεω": 1, "Φωκίδα": 1, "Λουβέν": 1, "Φάληρο": 1, "Υόρκη": 1, "Ντουμπάι": 1, "Λάρνακα": 1, "Πρέβεζα": 1, "Ουτρέχτη": 1, "Κατερίνη": 1, "Αγία Παρασκευή": 1, "Περιστέρι": 1, "Σύρος": 1, "Χάγη": 1, "Νυρεμβέργη": 1, "Αϊντχόφεν": 1, "Βαρσοβία": 1, "Ντελφτ": 1, "Σέρρες": 1, "Σο": 1, "Μπαγιαμόν": 1, "Μόναχο": 1, "Πάτρα": 1, "Όσλο": 1, "Κέρκυρα": 1, "Χανιά": 1, "Αμβέρσα": 1, "Άναλονγκ": 1, "Ηγουμενίτσα": 1, "Νέα Ιωνία": 1, "Ντάντολκ": 1, "Καλαμάτα": 1, "Παλαιό Φάληρο": 1, "Ντέιτον": 1, "Βαρκελώνη": 1, "Ρότερνταμ": 1, "Μιλάνο": 1, "Λευκωσία": 1, "Κοπεγχάγη": 1, "Καβάλα": 1, "Χολαργός": 1, "Ομπόν": 1, "Νέα Μάκρη": 1, "Λαγονήσι": 1, "Λίνκολν": 1, "Παιανία": 1, "Πεύκη": 1, "Μοχός": 1, "Στοκχόλμη": 1, "Σέφιλντ": 1, "Πάρος": 1, "Βόλος": 1, "Ένφιλντ": 1, "Σικάγο": 1, "Μελίσσια": 1, "Βόννη": 1, "Μπρίστολ": 1, "Αιγίνιο": 1, "Ζάκυνθος": 1, "Μπρισμπέιν": 1, "Σίδνεϊ": 1, "Ξάνθη": 1, "Νέα Υόρκη": 1}, "places_n": 85, "edu": {"Πριν από πτυχίο Λυκείου": 0.4, "Πτυχίο Λυκείου": 4.4, "Πτυχίο ελληνικού πανεπιστημίου": 16.8, "Πτυχίο ξένου πανεπιστημίου": 5.5, "Μάστερ από ελληνικό πανεπιστήμιο": 20.1, "Μάστερ από ξένο πανεπιστήμιο": 38.1, "Διδακτορικό από ελληνικό πανεπιστήμιο": 6.6, "Διδακτορικό από ξένο πανεπιστήμιο": 8.1}, "postgrad": 72.9, "phd": 14.7, "foreign_degree": 51.6, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 47.8, "Ελεύθερος/η επαγγελματίας": 17.8, "Υπάλληλος στο δημόσιο": 14.8, "Επιχειρηματίας": 6.7, "Συνταξιούχος": 1.5, "Άνεργη/άνεργος": 2.2, "Άλλο": 9.3}, "read": {"Κανένα": 6.2, "1 - 5": 41.5, "6 - 10": 23.5, "11 - 20": 17.6, "20+": 11.0}, "dev": {"Smartphone": 98.2, "Laptop κομπιούτερ": 96.0, "Tablet": 59.3, "Smartwatch": 51.3, "Desktop κομπιούτερ": 38.8, "e-book reader": 33.7, "Game console": 24.5, "Health/fitness tracker": 20.1, "Ηλεκτρικό αυτοκίνητο": 17.6, "Απλούστερο κινητό τηλέφωνο": 4.8}, "books": {"n": 265, "median": 300.0, "mean": 482, "buckets": {"Έως 60": 10.9, "61–200": 34.3, "201–500": 34.3, "501–1.000": 12.1, "Πάνω από 1.000": 8.3}, "buckets2023": {"Έως 60": 10.9, "60–200": 34.3, "Πάνω από 200": 54.7}}, "attended": {"Ναι": 29.3, "Όχι": 70.3}, "member": {"Ναι": 99.3, "Όχι": 0.7}, "kids": {"Ναι": 63.6, "Όχι, αλλά θέλω να κάνω κάποτε": 16.4, "Όχι, και δεν θέλω": 20.1}, "money_cat": {"num": 94.5, "refuse": 2.4, "nosocial": 2.4, "unclear": 0.8}, "money": {"n": 239, "median": 10000.0, "mean": 4516993, "mean_trim": 93339, "mode": 0.0, "buckets": {"0 €": 12.1, "1–999 €": 14.6, "1.000–9.999 €": 20.9, "10.000–99.999 €": 28.9, "100.000–999.999 €": 14.6, "1 εκατ. € και άνω": 8.8}, "zero": 12.1}, "phone_less": {"Ναι": 73.3, "Όχι": 26.7}, "apps": {"Viber": 71.4, "WhatsApp": 89.0, "Instagram": 68.1, "YouTube": 67.0, "Messenger": 59.3, "Facebook": 52.7, "LinkedIn": 56.4, "Twitter": 16.1, "TikTok": 15.4, "Signal": 17.9, "Reddit": 13.6, "Pinterest": 8.1, "Discord": 8.1, "BlueSky": 3.3, "Snapchat": 1.5, "Mastodon": 1.1}, "bk": {"Μια Ελληνική Κλιματική Κρίση": 36.3, "10 Μεταρρυθμίσεις": 28.6, "Φεβρουάριος": 28.6, "Το Μικρό Πάπιγκο": 15.0, "Πράγματα που σκέφτομαι στο ντους": 7.3, "Lost & Found": 8.8, "Αληθινές Ιστορίες": 4.0, "Πέρα από την Καταιγίδα": 4.0}, "bk_any": 65.9, "ch": {"Newsletter «Προσπαθώ να καταλάβω τι συμβαίνει»": 85.3, "WhatsApp του 241020 Club": 96.0, "kathimerini.gr": 54.2, "Newsletter «360» της Καθημερινής": 30.4, "georgakopoulos.org": 26.0, "Facebook": 12.5, "Έντυπη Καθημερινή": 11.4, "Instagram": 11.4, "LinkedIn": 12.5, "Podcast «Με Απλά Λόγια»": 10.6, "Τηλεοπτικές εμφανίσεις": 9.9, "YouTube": 4.8, "BlueSky": 2.6, "Threads": 1.5}, "phone_by_gen": {"Millennials": 82.1, "Gen X": 68.5, "Boomers": 45.0}, "kids_by_gen": {"Millennials": {"Ναι": 44.6, "Όχι, αλλά θέλω να κάνω κάποτε": 27.7, "Όχι, και δεν θέλω": 27.7}, "Gen X": {"Ναι": 78.7, "Όχι, αλλά θέλω να κάνω κάποτε": 4.7, "Όχι, και δεν θέλω": 16.5}, "Boomers": {"Ναι": 94.7, "Όχι, αλλά θέλω να κάνω κάποτε": 0.0, "Όχι, και δεν θέλω": 5.3}}, "gen_n": {"Gen Z": 6, "Millennials": 112, "Gen X": 130, "Boomers": 20, "Silent": 1}, "corr": {"n": 233, "rho": -0.039, "p": 0.5541842656289372}, "by_books": {"Έως 60": {"n": 26, "median": 20000.0, "free": 8.0, "refuse": 0.0, "nosocial": 3.8, "phone_less": 62.1}, "61–200": {"n": 86, "median": 10000.0, "free": 16.9, "refuse": 1.2, "nosocial": 2.3, "phone_less": 82.2}, "201–500": {"n": 84, "median": 10000.0, "free": 16.7, "refuse": 4.8, "nosocial": 2.4, "phone_less": 70.0}, "501–1.000": {"n": 29, "median": 2250.0, "free": 25.0, "refuse": 0.0, "nosocial": 3.4, "phone_less": 78.1}, "Πάνω από 1.000": {"n": 20, "median": 12000.0, "free": 10.5, "refuse": 5.0, "nosocial": 0.0, "phone_less": 63.6}}, "by_read": {"Κανένα": {"n": 17, "books_median": 175.0, "money_median": 6000.0, "phone_less": 47.1}, "1 - 5": {"n": 113, "books_median": 200.0, "money_median": 10000.0, "phone_less": 72.7}, "6 - 10": {"n": 64, "books_median": 359.0, "money_median": 5500.0, "phone_less": 78.1}, "11 - 20": {"n": 48, "books_median": 500.0, "money_median": 10000.0, "phone_less": 85.4}, "20+": {"n": 30, "books_median": 500.0, "money_median": 5000.0, "phone_less": 60.0}}, "corr_books_age": {"rho": 0.276, "p": 6.038336816979965e-06}, "money_by_gen": {"Millennials": {"n": 105, "median": 5000.0}, "Gen X": {"n": 108, "median": 10000.0}, "Boomers": {"n": 16, "median": 12500.0}}, "money_by_gender": {"Άνδρας": 5000.0, "Γυναίκα": 15000.0}, "phone_by_gender": {"Άνδρας": 66.1, "Γυναίκα": 88.2}, "abroad_postgrad": 84.9}, "y2014": {"n": 433, "band": {"18–24": 13.0, "25–34": 46.5, "35–45": 33.3, "46–59": 6.0, "60+": 1.2}, "gender": {"Άνδρας": 63.7, "Γυναίκα": 36.3}, "region": {"Αττική": 48.5, "Θεσσαλονίκη": 14.8, "Υπόλοιπη Ελλάδα": 20.6, "Εξωτερικό": 16.0}, "postgrad": 44.5, "phd": 7.0, "read": {"Κανένα": 2.8, "1 - 5": 38.5, "6 - 10": 26.2, "11 - 20": 18.6, "20+": 13.9}, "dev": {"Smartphone": 90.3, "Laptop κομπιούτερ": 89.4, "Tablet": 59.1, "Desktop κομπιούτερ": 51.5, "e-book reader": 15.7, "Απλούστερο κινητό τηλέφωνο": 12.5}, "apps": {"Facebook": 85.6, "Twitter": 56.3, "Instagram": 37.8, "LinkedIn": 37.4, "Pinterest": 15.4, "YouTube": 0.5, "Reddit": 0.2}, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 34.9, "Ελεύθερος/η επαγγελματίας": 21.5, "Υπάλληλος στο δημόσιο": 9.7, "Επιχειρηματίας": 7.2, "Συνταξιούχος": 0.5, "Άνεργη/άνεργος": 10.6, "Άλλο": 15.7}}};
-const X={"scatter": [[50.0, 30.0], [100.0, 300.0], [350.0, 500.0], [400.0, 250000.0], [500.0, 100.0], [250.0, 30000.0], [150.0, 20000.0], [156.0, 1000000.0], [600.0, 1.0], [1000.0, 0.0], [100.0, 150000.0], [500.0, 3000.0], [100.0, 0.0], [500.0, 50.0], [200.0, 0.0], [300.0, 1.0], [60.0, 5000.0], [250.0, 5.0], [200.0, 5000.0], [80.0, 500.0], [300.0, 12.0], [60.0, 300.0], [150.0, 50000.0], [200.0, 15000.0], [207.0, 5000.0], [500.0, 100.0], [1000.0, 10000.0], [500.0, 1000000.0], [40.0, 300000.0], [300.0, 25000.0], [300.0, 10000.0], [100.0, 15000.0], [100.0, 5000000.0], [100.0, 0.0], [400.0, 0.0], [200.0, 0.0], [200.0, 12000.0], [1500.0, 0.0], [300.0, 10000.0], [120.0, 1000.0], [500.0, 0.0], [700.0, 50.0], [500.0, 1000000.0], [20.0, 200.0], [400.0, 0.0], [350.0, 50000.0], [750.0, 1000.0], [2000.0, 5.0], [200.0, 1000.0], [200.0, 1000.0], [200.0, 30.0], [126.0, 3000000.0], [400.0, 20000.0], [500.0, 0.0], [300.0, 0.0], [1000.0, 500000.0], [125.0, 5000.0], [30.0, 1000.0], [400.0, 0.0], [200.0, 256.0], [100.0, 1000.0], [80.0, 20.0], [500.0, 50000.0], [150.0, 3000.0], [400.0, 1000000.0], [50.0, 50000.0], [40.0, 1000.0], [200.0, 800.0], [300.0, 10000.0], [350.0, 3600.0], [2000.0, 10000000.0], [500.0, 10000.0], [150.0, 3.0], [350.0, 35.0], [5.0, 20.0], [600.0, 10000.0], [400.0, 50000.0], [200.0, 100000.0], [200.0, 20000.0], [200.0, 50000.0], [100.0, 1000.0], [500.0, 50000.0], [250.0, 1000000.0], [200.0, 1000.0], [50.0, 10000000.0], [700.0, 10000.0], [150.0, 10000.0], [200.0, 0.0], [500.0, 0.0], [70.0, 300.0], [200.0, 100.0], [30.0, 1500.0], [300.0, 20000.0], [200.0, 30000.0], [300.0, 12000.0], [100.0, 500.0], [400.0, 100.0], [400.0, 1000.0], [250.0, 0.0], [500.0, 0.0], [500.0, 2.0], [1500.0, 50000.0], [200.0, 100.0], [1000.0, 0.0], [1000.0, 2000.0], [200.0, 150.0], [80.0, 50000.0], [300.0, 100000.0], [1.0, 5.0], [1100.0, 25000.0], [500.0, 5000.0], [200.0, 200000.0], [250.0, 10.0], [150.0, 2000.0], [200.0, 0.0], [1500.0, 5000.0], [100.0, 1000.0], [50.0, 50.0], [1000.0, 4800.0], [300.0, 1.0], [340.0, 1200.0], [500.0, 100000.0], [600.0, 12.0], [60.0, 10000000.0], [500.0, 10000.0], [50.0, 80000.0], [500.0, 500.0], [350.0, 100000.0], [400.0, 10000.0], [200.0, 1.0], [500.0, 20000.0], [100.0, 1000.0], [100.0, 100000.0], [40.0, 50000.0], [400.0, 500.0], [100.0, 3000.0], [300.0, 1.0], [300.0, 1000.0], [150.0, 200000.0], [150.0, 0.0], [800.0, 30000.0], [200.0, 10000.0], [300.0, 500.0], [400.0, 10000.0], [600.0, 2500.0], [30.0, 1000.0], [200.0, 5.0], [200.0, 10.0], [150.0, 30.0], [200.0, 10.0], [200.0, 1000000.0], [150.0, 0.0], [400.0, 500.0], [500.0, 0.0], [300.0, 100000.0], [2000.0, 150000.0], [1500.0, 6000.0], [150.0, 100000.0], [100.0, 1000.0], [200.0, 1000.0], [150.0, 1000.0], [200.0, 12000.0], [200.0, 0.0], [359.0, 73000.0], [40.0, 1000.0], [300.0, 45.0], [3000.0, 5000.0], [1000.0, 1000000.0], [3000.0, 4000.0], [800.0, 30000.0], [600.0, 0.0], [50.0, 100000.0], [3000.0, 12.0], [817.0, 2000.0], [100.0, 10000.0], [100.0, 1000.0], [30.0, 0.0], [150.0, 1000.0], [200.0, 0.0], [900.0, 1.0], [150.0, 0.0], [30.0, 0.0], [80.0, 100000.0], [1200.0, 15000.0], [900.0, 2000.0], [1000.0, 10000000.0], [500.0, 20.0], [20.0, 100.0], [250.0, 200000.0], [50.0, 5000.0], [500.0, 100000.0], [500.0, 500.0], [835.0, 12000.0], [300.0, 10000.0], [3000.0, 1.0], [50.0, 100.0], [300.0, 5.0], [100.0, 10000.0], [500.0, 10000.0], [10.0, 20000.0], [300.0, 25000.0], [300.0, 5000.0], [400.0, 10000.0], [80.0, 200000.0], [120.0, 0.0], [500.0, 10000000.0], [300.0, 10000.0], [800.0, 6000.0], [750.0, 1.0], [800.0, 10.0], [100.0, 1000000.0], [120.0, 5000.0], [120.0, 20000.0], [200.0, 100.0], [1500.0, 240000.0], [650.0, 1.0], [150.0, 50000.0], [400.0, 500.0], [200.0, 10000.0], [40.0, 10000.0], [200.0, 600.0], [300.0, 1000000.0], [100.0, 0.0], [2000.0, 150.0], [70.0, 200000.0], [200.0, 1000000.0], [850.0, 500.0], [500.0, 10000.0], [500.0, 100.0], [5000.0, 1000000.0], [6.0, 250000.0], [60.0, 800.0], [150.0, 10000.0], [1000.0, 1000.0], [500.0, 800.0], [30.0, 150000.0], [70.0, 32000.0], [200.0, 100000.0], [500.0, 0.0], [300.0, 42.0], [50.0, 300000.0], [300.0, 1000000.0], [600.0, 10000.0], [180.0, 50000.0], [1000.0, 0.0], [100.0, 1000.0], [200.0, 20000.0], [300.0, 50000.0], [200.0, 710000.0], [50.0, 10000.0], [70.0, 10000.0], [150.0, 0.0], [600.0, 1000.0], [2000.0, 2000.0], [8000.0, 1.0], [300.0, 20000.0], [1100.0, 0.0], [50.0, 10000.0], [250.0, 1.0], [700.0, 10000.0], [50.0, 20000.0], [100.0, 800.0], [870.0, 1500.0], [1000.0, 5000.0], [500.0, 0.0], [150.0, 100000.0], [15.0, 10000.0], [800.0, 500000.0], [50.0, 10000.0], [1000.0, 12.0], [100.0, 50.0], [100.0, 100000.0], [200.0, 50.0], [100.0, 50000.0], [500.0, 0.0], [30.0, 200000.0], [200.0, 10000.0], [200.0, 1000.0], [200.0, 50.0], [1500.0, 5000.0], [50.0, 5000.0], [1000.0, 50000.0], [400.0, 15000.0], [1000.0, 1.0], [50.0, 0.0], [150.0, 50.0], [500.0, 0.0], [375.0, 0.0], [200.0, 100.0], [250.0, 300.0], [1000.0, 10000.0], [15.0, 100000.0], [200.0, 10000.0], [100.0, 100000.0], [500.0, 5000.0], [500.0, 100.0], [100.0, 24000.0], [300.0, 100.0], [150.0, 10000.0], [100.0, 200000.0], [200.0, 10000.0], [400.0, 0.0], [200.0, 100.0], [200.0, 50000.0], [200.0, 200.0], [50.0, 100000.0], [500.0, 10000.0], [120.0, 1000.0], [500.0, 1.0], [100.0, 15000000.0], [1000.0, 0.0], [300.0, 50000.0], [200.0, 5000000000.0], [300.0, 20000.0], [400.0, 500000.0], [560.0, 500.0], [600.0, 10.0], [250.0, 30000.0], [50.0, 500000.0], [150.0, 3000.0], [100.0, 3000.0], [200.0, 200.0], [200.0, 0.0], [300.0, 0.0], [2000.0, 0.0], [300.0, 5000.0], [400.0, 1000000.0], [200.0, 2000.0], [200.0, 50.0], [500.0, 1000.0], [400.0, 0.1], [750.0, 100000.0], [20.0, 18000.0], [80.0, 5.0], [350.0, 1000.0], [200.0, 0.0], [1000.0, 100.0], [1500.0, 10000.0], [150.0, 12.0], [209.0, 1000.0], [200.0, 3000.0], [1000.0, 500.0], [120.0, 50.0], [40.0, 2000000.0], [2000.0, 20000.0], [100.0, 10000.0], [250.0, 500.0], [60.0, 10000.0], [10.0, 30000.0], [700.0, 0.0], [500.0, 1000.0], [80.0, 10.0], [1000.0, 1000.0], [300.0, 100.0], [1000.0, 1.0], [500.0, 1500000.0], [500.0, 10000.0], [200.0, 1000.0], [50.0, 10000.0], [400.0, 1000.0], [300.0, 5.0], [30.0, 5000.0], [400.0, 100000.0], [300.0, 1000.0], [100.0, 50000.0], [350.0, 50000.0], [120.0, 25000.0], [30.0, 100000.0], [2000.0, 10000.0], [500.0, 1000.0], [40.0, 200000.0], [400.0, 50000.0], [400.0, 36500.0], [800.0, 1200.0], [2000.0, 0.0], [275.0, 10.0], [300.0, 30000.0], [500.0, 10.0], [100.0, 12000.0], [50.0, 10000.0], [300.0, 100000.0], [300.0, 365.0], [50.0, 36000.0], [300.0, 0.0], [20.0, 100.0], [200.0, 1000.0], [200.0, 2000.0], [50.0, 5.0], [600.0, 1.0], [150.0, 1000.0], [300.0, 0.0], [100.0, 200.0], [400.0, 0.0], [80.0, 50000.0], [1000.0, 25000.0], [100.0, 10.0], [200.0, 5000.0], [50.0, 100000.0], [1000.0, 50.0], [80.0, 100.0], [60.0, 100.0], [100.0, 600.0], [120.0, 1.0], [200.0, 500000.0], [300.0, 10000.0], [500.0, 50.0], [250.0, 100000.0], [50.0, 50.0], [250.0, 10000.0], [50.0, 20000.0], [300.0, 100000.0], [700.0, 0.0], [2.0, 25.0], [100.0, 1000.0], [25.0, 1000000.0], [1900.0, 0.0], [500.0, 5000.0], [40.0, 3000.0], [200.0, 10.0], [500.0, 10000.0], [250.0, 0.0], [300.0, 12.0], [800.0, 500.0], [100.0, 1.0], [200.0, 10000.0], [750.0, 0.0], [300.0, 20000.0], [500.0, 15.0], [300.0, 30000.0], [10.0, 10.0], [1000.0, 5000.0], [200.0, 5000.0], [1000.0, 0.0], [200.0, 0.0], [100.0, 100000.0], [200.0, 25.0], [500.0, 5000.0], [1000.0, 0.0], [200.0, 0.0], [150.0, 100.0], [1500.0, 250000.0], [100.0, 50000.0], [150.0, 10.0], [70.0, 12000.0], [100.0, 0.0], [100.0, 10000.0], [90.0, 40000.0], [200.0, 50000.0], [100.0, 2000.0], [400.0, 100000.0], [800.0, 10.0], [250.0, 100.0], [30.0, 1000000.0], [1400.0, 300.0], [500.0, 0.0], [1000.0, 100.0], [350.0, 2000.0], [50.0, 300000.0], [600.0, 500.0], [120.0, 0.0], [400.0, 15000.0], [60.0, 5000.0], [300.0, 12000.0], [300.0, 0.0], [200.0, 20000.0], [100.0, 100.0], [250.0, 0.0], [4000.0, 50000.0], [100.0, 10000.0], [250.0, 1000000.0], [700.0, 5000.0], [100.0, 10000.0], [1000.0, 10000.0], [1500.0, 0.0], [600.0, 1000000.0], [4.0, 5000.0], [250.0, 10000.0], [200.0, 1000.0], [100.0, 1000000.0], [70.0, 10000.0], [100.0, 10.0], [100.0, 50000.0], [400.0, 3000.0], [500.0, 2000.0], [800.0, 1000.0], [300.0, 1000.0], [700.0, 20000.0], [90.0, 200.0], [300.0, 40000.0], [800.0, 2000000.0], [700.0, 10000.0], [80.0, 10000.0], [1000.0, 0.0], [100.0, 1000.0], [250.0, 5000.0], [400.0, 5000.0], [200.0, 10000.0], [150.0, 1.0], [200.0, 5000.0], [250.0, 3000.0], [500.0, 10000.0], [3500.0, 1000000.0], [999.0, 0.0], [200.0, 0.0], [30.0, 1000000.0], [2000.0, 1000.0], [50.0, 2000.0], [200.0, 30000.0], [200.0, 10.0], [50.0, 1000.0], [400.0, 5000000.0], [500.0, 75.0], [150.0, 10.0], [300.0, 500.0], [350.0, 0.0], [30.0, 0.0], [30.0, 5000.0], [10000.0, 0.0], [200.0, 40000.0], [500.0, 1000.0], [2000.0, 100000.0], [800.0, 10000.0], [300.0, 1.0], [300.0, 5000.0], [1000.0, 0.0], [500.0, 500.0], [30.0, 200000.0], [250.0, 100.0], [150.0, 10.0], [600.0, 1000000.0], [50.0, 0.0], [300.0, 1000.0], [5000.0, 1000.0], [50.0, 1000000.0], [1000.0, 50.0], [100.0, 0.0], [500.0, 30000.0], [5.0, 100.0], [250.0, 4000.0], [40.0, 1000.0], [3000.0, 50.0], [300.0, 300.0], [200.0, 200.0], [100.0, 50000.0], [1000.0, 10000.0], [500.0, 5000.0], [200.0, 5000.0], [150.0, 5000.0], [500.0, 1000000.0], [1000.0, 0.0], [1500.0, 5000.0], [120.0, 1000.0], [5000.0, 1000000.0], [2000.0, 42.0], [80.0, 6.0], [600.0, 100000.0], [200.0, 0.0], [150.0, 5000.0], [400.0, 5.0], [500.0, 50000.0], [300.0, 100000.0], [150.0, 0.0], [400.0, 100000.0], [400.0, 20.0], [500.0, 30000.0], [900.0, 0.0], [600.0, 0.0], [4.0, 100.0], [1500.0, 100.0], [500.0, 1000.0], [1000.0, 0.0], [100.0, 20000.0], [400.0, 10000.0], [200.0, 0.0], [150.0, 2.0], [200.0, 30000.0], [25.0, 100.0], [150.0, 100.0], [500.0, 0.0], [2000.0, 0.0], [120.0, 20000.0], [300.0, 50.0], [500.0, 10000.0], [100.0, 100.0], [100.0, 1000.0], [1200.0, 0.0], [500.0, 10000.0], [500.0, 10000.0], [100.0, 0.0], [70.0, 0.0], [150.0, 0.0], [300.0, 0.0], [600.0, 5000.0], [70.0, 2000.0], [80.0, 100.0], [500.0, 10000.0], [300.0, 25.0], [800.0, 0.0], [50.0, 0.0], [300.0, 1000.0], [200.0, 500000.0], [30.0, 3.0], [20.0, 200000.0], [10.0, 10000.0], [100.0, 920000.0], [160.0, 3000.0], [1000.0, 50000.0], [100.0, 200000.0], [50.0, 30000.0], [300.0, 1000.0], [200.0, 5000.0], [30.0, 10000.0], [500.0, 1.0], [50.0, 0.0], [500.0, 0.0], [100.0, 20000.0], [2500.0, 240000.0], [250.0, 100000.0], [500.0, 12000.0], [50.0, 100.0], [500.0, 5000.0], [800.0, 50.0], [40.0, 50.0], [100.0, 1000000.0], [70.0, 50000.0], [4000.0, 1.0], [2000.0, 50.0], [150.0, 30000.0], [100.0, 1000.0], [300.0, 50.0], [2000.0, 1.0], [50.0, 1000000.0], [200.0, 10000.0], [300.0, 1000000.0], [200.0, 500000.0], [100.0, 100000.0], [500.0, 20000.0], [250.0, 0.0], [30.0, 1500.0], [350.0, 10.0], [230.0, 0.0], [60.0, 1000.0], [1500.0, 3000.0], [450.0, 10000.0], [3.0, 12.0], [500.0, 50000.0], [800.0, 20000.0], [700.0, 1200.0], [500.0, 5000.0], [1300.0, 100000.0], [60.0, 5000.0], [70.0, 2000.0], [1500.0, 15000.0], [1000.0, 10000.0], [450.0, 3000000.0], [30.0, 5000.0], [1200.0, 5000.0], [200.0, 24000.0], [50.0, 10000000.0], [200.0, 50000.0], [120.0, 0.0], [5000.0, 0.0], [750.0, 20000.0], [60.0, 2000.0], [5000.0, 1000.0], [40.0, 500.0], [3000.0, 0.0], [300.0, 10000.0], [60.0, 0.0], [400.0, 0.0], [2000.0, 200000.0], [600.0, 10000.0], [400.0, 1.0], [250.0, 100.0], [600.0, 1000.0], [500.0, 60000.0], [1000.0, 10000.0], [70.0, 150.0], [100.0, 0.0], [100.0, 5000.0], [100.0, 200000.0], [350.0, 100000.0], [100.0, 500.0], [250.0, 20.0], [700.0, 200.0], [40.0, 10000.0], [50.0, 10000.0], [200.0, 100000.0], [200.0, 10000.0], [150.0, 10000.0], [200.0, 10000.0], [30.0, 10000.0], [100.0, 0.0], [250.0, 150000.0], [1000.0, 200.0], [100.0, 42.0], [300.0, 0.0], [100.0, 10.0], [200.0, 10000.0], [20.0, 20.0], [30.0, 5000.0], [200.0, 2500.0], [100.0, 5000.0], [500.0, 10000.0], [800.0, 50.0], [80.0, 1000.0], [500.0, 100000.0], [350.0, 100000.0], [500.0, 500.0], [50.0, 20.0], [50.0, 5000.0], [600.0, 50.0], [300.0, 5000.0], [200.0, 0.0], [10.0, 500.0], [30.0, 10000.0], [100.0, 6000.0], [70.0, 100000.0], [1000.0, 100.0], [150.0, 5000.0], [500.0, 0.0], [1000.0, 100.0], [30.0, 60.0], [100.0, 3000.0], [500.0, 5000000.0], [500.0, 50000000.0], [500.0, 1000.0], [50.0, 1000000.0], [150.0, 3000.0], [500.0, 1200.0], [150.0, 5000.0], [2000.0, 12000.0], [300.0, 1000000.0]], "regions": [1, 0, 2, 0, 3, 0, 0, 1, 3, 2, 3, 0, 3, 0, 0, 0, 2, 0, 0, 2, 3, 0, 3, 1, 0, 3, 0, 0, 0, 0, 3, 3, 3, 0, 3, 3, 3, 0, 2, 0, 0, 1, 3, 0, 0, 3, 2, 1, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 3, 0, 3, 0, 0, 0, 2, 3, 3, 2, 1, 3, 3, 3, 2, 2, 3, 3, 0, 3, 0, 0, 1, 0, 3, 2, 0, 0, 3, 3, 3, 2, 0, 2, 0, 3, 0, 3, 3, 0, 0, 0, 3, 3, 0, 2, 3, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 3, 0, 0, 3, 2, 0, 0, 3, 1, 0, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0, 2, 0, 1, 3, 3, 0, 0, 3, 0, 0, 0, 0, 0, 3, 3, 3, 0, 3, 0, 3, 0, 0, 3, 3, 0, 2, 0, 1, 0, 0, 3, 2, 1, 0, 0, 3, 0, 3, 1, 0, 3, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 0, 2, 3, 0, 0, 3, 0, 0, 1, 0, 3, 2, 0, 2, 0, 3, 0, 0, 3, 3, 0, 3, 1, 3, 0, 0, 3, 3, 2, 2, 0, 0, 1, 3, 3, 0, 1, 3, 0, 0, 0, 0, 0, 0, 3, 0, 0, 3, 0, 3, 1, 0, 3, 2, 0, 0, 0, 3, 3, 0, 1, 0, 3, 0, 0, 2, 0, 0, 2, 0, 1, 3, 3, 0, 0, 0, 0, 0, 0, 3, 3, 0, 2, 0, 3, 0, 0, 2, 3, 0, 3, 0, 3, 0, 0, 3, 1, 3, 0, 0, 1, 0, 2, 3, 2, 1, 0, 0, 1, 3, 3, 2, 0, 0, 0, 3, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3, 3, 2, 0, 0, 2, 0, 0, 2, 0, 3, 0, 2, 0, 2, 0, 0, 0, 2, 2, 0, 2, 0, 1, 2, 0, 0, 0, 0, 3, 0, 2, 0, 2, 0, 0, 2, 3, 2, 0, 0, 0, 2, 2, 1, 1, 1, 1, 0, 2, 0, 0, 2, 0, 2, 2, 3, 3, 3, 0, 2, 0, 1, 3, 1, 0, 3, 0, 3, 3, 0, 0, 2, 0, 0, 0, 3, 0, 3, 0, 0, 0, 3, 0, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 3, 2, 0, 2, 0, 0, 3, 3, 0, 3, 0, 2, 2, 3, 0, 3, 0, 2, 1, 3, 0, 0, 0, 0, 0, 0, 2, 3, 2, 0, 0, 3, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 3, 3, 3, 0, 0, 3, 2, 0, 0, 1, 2, 2, 2, 0, 0, 0, 3, 0, 2, 3, 1, 0, 0, 1, 2, 2, 0, 2, 0, 1, 0, 0, 2, 0, 3, 0, 0, 3, 2, 3, 0, 2, 3, 1, 0, 3, 0, 3, 0, 0, 2, 3, 2, 0, 3, 3, 0, 3, 3, 0, 0, 0, 0, 0, 3, 0, 0, 3, 2, 3, 3, 3, 3, 3, 1, 0, 3, 3, 0, 0, 3, 3, 3, 0, 1, 0, 2, 0, 0, 0, 3, 3, 0, 0, 3, 0, 3, 2, 3, 2, 3, 3, 0, 2, 2, 0, 2, 2, 3, 2, 0, 2, 2, 1, 3, 0, 2, 0, 0, 0, 0, 3, 3, 0, 2, 0, 0, 1, 3, 1, 0, 0, 0, 3, 3, 0, 2, 0, 0, 0, 1, 2, 2, 0, 1, 0, 0, 0, 2, 0, 2, 0, 2, 3, 0, 2, 1, 3, 2, 3, 0, 2, 2, 3, 0, 2, 0, 2, 0, 2, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 3, 3, 0, 0, 1, 3, 2, 0, 0, 1, 0, 3, 0, 3, 3, 2, 1, 2, 2, 3, 3, 2, 0, 2, 0, 2, 0, 0, 0, 0, 3, 3, 3, 2, 2, 0, 3, 2, 0, 1, 2, 3, 0, 0, 2, 0, 0, 0, 3, 2, 3, 0, 1, 1, 0, 3, 0, 2, 1, 2, 0, 0, 0, 3, 0, 3, 0, 2, 0, 0, 2, 2, 0, 2, 0, 3, 3, 2, 2, 0, 0, 2, 2, 3, 0, 0, 3, 0, 0, 2, 0, 3, 3, 2, 0, 1, 0, 0, 3, 0, 0, 0, 2, 0, 2, 0, 2, 0, 0, 3, 2, 1, 2, 3, 0, 2, 3, 3, 0, 1, 0, 0, 2, 2, 0, 2, 0, 0, 1, 2, 0, 0, 0, 3, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 0, 1, 2, 3, 0, 0, 0, 3, 3, 3, 0, 0, 3, 2, 0, 0, 0, 0, 2, 2, 3, 0, 3, 3, 2, 0, 0, 3, 0, 0, 2, 3, 0, 1, 0, 0, 3, 0, 3, 0, 0, 3, 1, 0, 0, 0, 0, 0, 2, 1, 1, 1, 2, 0, 1, 3, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0]};
+const SRC=document.body.innerHTML;
+const CLUB=true;
+const D={"total": {"n": 857, "age": {"n": 838, "median": 48.0, "mean": 49.3, "min": 18, "max": 85, "hist": {"18": 1, "26": 1, "28": 4, "29": 4, "30": 4, "31": 4, "32": 8, "33": 6, "34": 9, "35": 16, "36": 15, "37": 18, "38": 24, "39": 21, "40": 21, "41": 24, "42": 35, "43": 33, "44": 36, "45": 32, "46": 40, "47": 36, "48": 40, "49": 32, "50": 40, "51": 34, "52": 34, "53": 25, "54": 30, "55": 20, "56": 11, "57": 15, "58": 17, "59": 14, "60": 9, "61": 10, "62": 12, "63": 15, "64": 10, "65": 12, "66": 6, "67": 7, "68": 7, "69": 10, "70": 6, "71": 4, "72": 10, "73": 2, "74": 1, "75": 2, "76": 2, "77": 2, "78": 1, "79": 2, "81": 2, "83": 1, "85": 1}, "bands2014": {"18–24": 0.1, "25–34": 4.8, "35–45": 32.8, "46–59": 46.3, "60+": 16.0}, "gen": {"Gen Z": 1.2, "Millennials": 36.5, "Gen X": 48.6, "Boomers": 13.2, "Silent": 0.5}}, "gender": {"Άνδρας": 59.4, "Γυναίκα": 40.0, "Άλλο": 0.6}, "region": {"Αθήνα": 48.0, "Θεσσαλονίκη": 7.8, "Υπόλοιπη Ελλάδα": 18.9, "Εξωτερικό": 25.3}, "countries_n": 27, "countries_abroad": {"Ηνωμένο Βασίλειο": 38, "Γερμανία": 26, "ΗΠΑ": 22, "Ελβετία": 21, "Βέλγιο": 20, "Κύπρος": 16, "Ολλανδία": 12, "Ισπανία": 6, "Λουξεμβούργο": 6, "Σουηδία": 6, "Γαλλία": 5, "Δανία": 5, "Ιταλία": 4, "Αυστραλία": 4, "Νορβηγία": 3, "Ιρλανδία": 3, "Πολωνία": 2, "Καναδάς": 2, "Ιαπωνία": 2, "Κατάρ": 2, "ΗΑΕ": 1, "Μάλτα": 1, "Κεντροαφρικανική Δημοκρατία": 1, "Νιγηρία": 1, "Σλοβακία": 1, "Νέα Ζηλανδία": 1}, "places": [["Αθήνα", 411, "ath"], ["Θεσσαλονίκη", 68, "the"], ["Λονδίνο", 23, "eu"], ["Βρυξέλλες", 18, "eu"], ["Ηράκλειο", 17, "gr"], ["Βερολίνο", 11, "eu"], ["Λάρισα", 11, "gr"], ["Ζυρίχη", 11, "eu"], ["Πάτρα", 9, "gr"], ["Λευκωσία", 8, "eu"], ["Βόλος", 7, "gr"], ["Ιωάννινα", 5, "gr"], ["Καλαμάτα", 5, "gr"], ["Τρίκαλα", 5, "gr"], ["Νυρεμβέργη", 4, "eu"], ["Φρανκφούρτη", 4, "eu"], ["Κοπεγχάγη", 4, "eu"], ["Λουξεμβούργο", 4, "eu"], ["Στοκχόλμη", 4, "eu"], ["Γενεύη", 4, "eu"], ["Λάρνακα", 3, "eu"], ["Σιάτλ", 3, "am"], ["Ουάσιγκτον", 3, "am"], ["Αϊντχόφεν", 3, "eu"], ["Μόναχο", 3, "eu"], ["Κέρκυρα", 3, "gr"], ["Χανιά", 3, "gr"], ["Παρίσι", 3, "eu"], ["Βαρκελώνη", 3, "eu"], ["Σίδνεϊ", 3, "ot"], ["Ξάνθη", 3, "gr"], ["Αλεξανδρούπολη", 3, "gr"], ["Κόρινθος", 3, "gr"], ["Ρόδος", 3, "gr"], ["Καρδίτσα", 3, "gr"], ["Κέιμπριτζ", 3, "eu"], ["Εδιμβούργο", 2, "eu"], ["Πρέβεζα", 2, "gr"], ["Ουτρέχτη", 2, "eu"], ["Κατερίνη", 2, "gr"], ["Σύρος", 2, "gr"], ["Χάγη", 2, "eu"], ["Σέρρες", 2, "gr"], ["Όσλο", 2, "eu"], ["Καβάλα", 2, "gr"], ["Λαγονήσι", 2, "gr"], ["Λουκέρνη", 2, "eu"], ["Σικάγο", 2, "am"], ["Ζάκυνθος", 2, "gr"], ["Νέα Υόρκη", 2, "am"], ["Λεμεσός", 2, "eu"], ["Κορωπί", 2, "gr"], ["Άρτα", 2, "gr"], ["Κοζάνη", 2, "gr"], ["Άμστερνταμ", 2, "eu"], ["Ντόχα", 2, "ot"], ["Δουβλίνο", 2, "eu"], ["Μυτιλήνη", 2, "gr"], ["Ρέθυμνο", 2, "gr"], ["Γκουαδιάρο", 2, "eu"], ["Πόζναν", 1, "eu"], ["Φωκίδα", 1, "gr"], ["Λουβέν", 1, "eu"], ["Υόρκη", 1, "eu"], ["Ντουμπάι", 1, "ot"], ["Βαρσοβία", 1, "eu"], ["Ντελφτ", 1, "eu"], ["Σο", 1, "eu"], ["Μπαγιαμόν", 1, "am"], ["Αμβέρσα", 1, "eu"], ["Άναλονγκ", 1, "eu"], ["Ηγουμενίτσα", 1, "gr"], ["Ντάντολκ", 1, "eu"], ["Ντέιτον", 1, "am"], ["Ρότερνταμ", 1, "eu"], ["Μιλάνο", 1, "eu"], ["Ομπόν", 1, "eu"], ["Νέα Μάκρη", 1, "gr"], ["Λίνκολν", 1, "eu"], ["Παιανία", 1, "gr"], ["Μοχός", 1, "gr"], ["Σέφιλντ", 1, "eu"], ["Πάρος", 1, "gr"], ["Ένφιλντ", 1, "am"], ["Βόννη", 1, "eu"], ["Μπρίστολ", 1, "eu"], ["Αιγίνιο", 1, "gr"], ["Μπρισμπέιν", 1, "ot"], ["Φάρσαλα", 1, "gr"], ["Τσατανούγκα", 1, "am"], ["Αν Άρμπορ", 1, "am"], ["Φιλαδέλφεια", 1, "am"], ["Νιου Ουέστμινστερ", 1, "am"], ["Ναγκασάκι", 1, "ot"], ["Μπάντεν", 1, "eu"], ["Μαρκόπουλο", 1, "gr"], ["Ώστιν", 1, "am"], ["Μεσσηνία", 1, "gr"], ["Ες-συρ-Αλζέτ", 1, "eu"], ["Μολάοι", 1, "gr"], ["Φιλιππιάδα", 1, "gr"], ["Λαμία", 1, "gr"], ["Αρχάνες", 1, "gr"], ["Κριτσά", 1, "gr"], ["Καρλσρούη", 1, "eu"], ["Κως", 1, "gr"], ["Εύβοια", 1, "gr"], ["Αίγινα", 1, "gr"], ["Μόστα", 1, "eu"], ["Λυών", 1, "eu"], ["Βίντερτουρ", 1, "eu"], ["Καστοριά", 1, "gr"], ["Μπανγκί", 1, "ot"], ["Αμμόχωστος", 1, "eu"], ["Μάλμε", 1, "eu"], ["Νάουσα", 1, "gr"], ["Αγριά", 1, "gr"], ["Νέο Βουτζά", 1, "gr"], ["Αγρίνιο", 1, "gr"], ["Λέτσε", 1, "eu"], ["Σαντορίνη", 1, "gr"], ["Βίτσα", 1, "gr"], ["Κομοτηνή", 1, "gr"], ["Ανδραβίδα", 1, "gr"], ["Τσουγκ", 1, "eu"], ["Ωρωπός", 1, "gr"], ["Αμβούργο", 1, "eu"], ["Αρεόπολη", 1, "gr"], ["Τρόμσο", 1, "eu"], ["Οτάβα", 1, "am"], ["Σάρεϊ", 1, "eu"], ["Έδεσσα", 1, "gr"], ["Γουόρινγκτον", 1, "eu"], ["Παλμ Μπιτς", 1, "am"], ["Κάνσας Σίτι", 1, "am"], ["Λεβίδι", 1, "gr"], ["Σπάρτη", 1, "gr"], ["Νέα Μουδανιά", 1, "gr"], ["Ουμέα", 1, "eu"], ["Χιούστον", 1, "am"], ["Τόκιο", 1, "ot"], ["Αυλώνας", 1, "gr"], ["Διόνυσος", 1, "gr"], ["Ρώμη", 1, "eu"], ["Καλαμπάκα", 1, "gr"], ["Μπρατισλάβα", 1, "eu"], ["Χόλμπεκ", 1, "eu"], ["Άστρος", 1, "gr"], ["Νιούμπερι", 1, "eu"], ["Λαγκαδίκια", 1, "gr"], ["Γουέλινγκτον", 1, "ot"], ["Δράμα", 1, "gr"], ["Χίρστχαλ", 1, "eu"], ["Ντίσελντορφ", 1, "eu"], ["Βατερό", 1, "gr"], ["Ντάραμ", 1, "am"], ["Ρεκάνζ", 1, "eu"], ["Ερέτρια", 1, "gr"], ["Τρίπολη", 1, "gr"], ["Σεβίλλη", 1, "eu"], ["Κάλυμνος", 1, "gr"], ["Πόρτο Ράφτη", 1, "gr"], ["Κάτω Αχαΐα", 1, "gr"], ["Νότιγχαμ", 1, "eu"], ["Μάντσεστερ", 1, "eu"], ["Τήνος", 1, "gr"], ["Γένοβα", 1, "eu"], ["Σαν Ντιέγκο", 1, "am"], ["Μάαστριχτ", 1, "eu"]], "places_n": 169, "edu": {"Πριν από πτυχίο Λυκείου": 0.2, "Πτυχίο Λυκείου": 5.3, "Πτυχίο ελληνικού πανεπιστημίου": 22.0, "Πτυχίο ξένου πανεπιστημίου": 3.9, "Μάστερ από ελληνικό πανεπιστήμιο": 24.4, "Μάστερ από ξένο πανεπιστήμιο": 30.8, "Διδακτορικό από ελληνικό πανεπιστήμιο": 6.8, "Διδακτορικό από ξένο πανεπιστήμιο": 6.7}, "postgrad": 68.6, "phd": 13.5, "foreign_degree": 41.3, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 42.0, "Ελεύθερος/η επαγγελματίας": 18.2, "Υπάλληλος στο δημόσιο": 15.7, "Επιχειρηματίας": 7.1, "Συνταξιούχος": 7.5, "Άνεργη/άνεργος": 1.9, "Άλλο": 7.5}, "read": {"Κανένα": 6.7, "1 - 5": 43.1, "6 - 10": 24.0, "11 - 20": 15.9, "20+": 10.2}, "dev": {"Smartphone": 97.8, "Laptop κομπιούτερ": 94.4, "Tablet": 52.5, "Smartwatch": 44.1, "Desktop κομπιούτερ": 39.6, "e-book reader": 23.3, "Game console": 16.9, "Health/fitness tracker": 16.1, "Ηλεκτρικό αυτοκίνητο": 14.4, "Απλούστερο κινητό τηλέφωνο": 4.2}, "books": {"n": 830, "median": 300.0, "mean": 531, "buckets": {"Έως 60": 13.4, "61–200": 32.3, "201–500": 31.2, "501–1.000": 14.0, "Πάνω από 1.000": 9.2}, "buckets2023": {"Έως 60": 13.4, "60–200": 32.3, "Πάνω από 200": 54.3}}, "attended": {"Ναι": 15.4, "Όχι": 84.5}, "member": {"Ναι": 58.0, "Όχι": 42.0}, "attended_members": 25.4, "kids": {"Ναι": 67.1, "Όχι, αλλά θέλω να κάνω κάποτε": 13.4, "Όχι, και δεν θέλω": 19.5}, "money_cat": {"num": 93.3, "refuse": 2.4, "nosocial": 3.0, "unclear": 1.4}, "money": {"n": 752, "median": 10000.0, "mean": 8264275, "mean_trim": 86151, "mode": 0.0, "buckets": {"0 €": 14.0, "1–999 €": 11.6, "1.000–9.999 €": 21.1, "10.000–99.999 €": 30.7, "100.000–999.999 €": 16.1, "1 εκατ. € και άνω": 6.5}, "zero": 14.0}, "phone_less": {"Ναι": 67.2, "Όχι": 32.8}, "apps": {"Viber": 75.3, "WhatsApp": 74.9, "Instagram": 64.9, "YouTube": 63.3, "Messenger": 58.4, "Facebook": 57.4, "LinkedIn": 47.4, "Twitter": 17.2, "TikTok": 14.7, "Signal": 12.8, "Reddit": 10.8, "Pinterest": 8.8, "Discord": 5.7, "BlueSky": 3.8, "Snapchat": 0.6, "Mastodon": 0.5}, "bk": {"Μια Ελληνική Κλιματική Κρίση": 25.2, "10 Μεταρρυθμίσεις": 23.9, "Φεβρουάριος": 21.9, "Το Μικρό Πάπιγκο": 13.3, "Πράγματα που σκέφτομαι στο ντους": 5.4, "Lost & Found": 5.1, "Αληθινές Ιστορίες": 3.5, "Πέρα από την Καταιγίδα": 2.0}, "bk_any": 55.9, "bk_3": 12.4, "bk_3n": 106, "bk_all": 1, "ch": {"Newsletter «Προσπαθώ να καταλάβω τι συμβαίνει»": 86.3, "WhatsApp του 241020 Club": 52.3, "kathimerini.gr": 47.5, "Newsletter «360» της Καθημερινής": 22.9, "georgakopoulos.org": 20.8, "Facebook": 13.9, "Έντυπη Καθημερινή": 13.1, "Instagram": 9.7, "LinkedIn": 8.8, "Podcast «Με Απλά Λόγια»": 8.5, "Τηλεοπτικές εμφανίσεις": 8.6, "YouTube": 3.4, "BlueSky": 1.6, "Threads": 0.9}, "phone_by_gen": {"Millennials": 80.3, "Gen X": 63.1, "Boomers": 44.1}, "kids_by_gen": {"Millennials": {"Ναι": 50.2, "Όχι, αλλά θέλω να κάνω κάποτε": 26.7, "Όχι, και δεν θέλω": 23.1}, "Gen X": {"Ναι": 75.3, "Όχι, αλλά θέλω να κάνω κάποτε": 5.5, "Όχι, και δεν θέλω": 19.2}, "Boomers": {"Ναι": 91.7, "Όχι, αλλά θέλω να κάνω κάποτε": 0.0, "Όχι, και δεν θέλω": 8.3}}, "gen_n": {"Gen Z": 10, "Millennials": 306, "Gen X": 407, "Boomers": 111, "Silent": 4}, "corr": {"n": 738, "rho": -0.116, "p": 0.001643856258738367}, "by_books": {"Έως 60": {"n": 106, "median": 10000.0, "free": 7.9, "refuse": 3.8, "nosocial": 0.9, "phone_less": 66.4}, "61–200": {"n": 255, "median": 10000.0, "free": 14.6, "refuse": 0.4, "nosocial": 3.1, "phone_less": 73.3}, "201–500": {"n": 244, "median": 10000.0, "free": 18.4, "refuse": 3.3, "nosocial": 3.3, "phone_less": 69.4}, "501–1.000": {"n": 105, "median": 5000.0, "free": 25.5, "refuse": 2.9, "nosocial": 3.8, "phone_less": 60.5}, "Πάνω από 1.000": {"n": 68, "median": 10000.0, "free": 23.1, "refuse": 1.5, "nosocial": 2.9, "phone_less": 53.3}}, "by_read": {"Κανένα": {"n": 57, "books_median": 100.0, "money_median": 10000.0, "phone_less": 50.0}, "1 - 5": {"n": 368, "books_median": 200.0, "money_median": 10000.0, "phone_less": 68.7}, "6 - 10": {"n": 205, "books_median": 354.5, "money_median": 5000.0, "phone_less": 72.5}, "11 - 20": {"n": 136, "books_median": 500.0, "money_median": 5000.0, "phone_less": 70.1}, "20+": {"n": 87, "books_median": 550.0, "money_median": 7500.0, "phone_less": 55.2}}, "corr_books_age": {"rho": 0.339, "p": 2.4434194955460125e-23}, "money_by_gen": {"Millennials": {"n": 287, "median": 10000.0}, "Gen X": {"n": 362, "median": 10000.0}, "Boomers": {"n": 78, "median": 10000.0}}, "money_by_gender": {"Άνδρας": 5000.0, "Γυναίκα": 12000.0}, "phone_by_gender": {"Άνδρας": 62.8, "Γυναίκα": 73.8}, "abroad_postgrad": 80.0}, "club": {"n": 273, "age": {"n": 269, "median": 47.0, "mean": 47.4, "min": 18, "max": 83, "hist": {"18": 1, "28": 3, "29": 2, "30": 1, "31": 1, "32": 3, "33": 2, "34": 1, "35": 2, "36": 7, "37": 9, "38": 9, "39": 10, "40": 7, "41": 11, "42": 13, "43": 12, "44": 10, "45": 14, "46": 16, "47": 10, "48": 18, "49": 6, "50": 16, "51": 10, "52": 7, "53": 7, "54": 13, "55": 7, "56": 1, "57": 5, "58": 6, "59": 4, "60": 1, "61": 3, "62": 3, "63": 6, "64": 2, "65": 3, "69": 2, "72": 1, "75": 1, "76": 1, "79": 1, "83": 1}, "bands2014": {"18–24": 0.4, "25–34": 4.8, "35–45": 38.7, "46–59": 46.8, "60+": 9.3}, "gen": {"Gen Z": 2.2, "Millennials": 41.6, "Gen X": 48.3, "Boomers": 7.4, "Silent": 0.4}}, "gender": {"Άνδρας": 64.5, "Γυναίκα": 34.4, "Άλλο": 1.1}, "region": {"Αθήνα": 49.8, "Θεσσαλονίκη": 7.3, "Υπόλοιπη Ελλάδα": 11.4, "Εξωτερικό": 31.5}, "countries_n": 19, "countries_abroad": {"Ηνωμένο Βασίλειο": 21, "Βέλγιο": 12, "Γερμανία": 10, "ΗΠΑ": 10, "Ελβετία": 9, "Ολλανδία": 5, "Γαλλία": 3, "Πολωνία": 2, "Κύπρος": 2, "Λουξεμβούργο": 2, "Αυστραλία": 2, "ΗΑΕ": 1, "Νορβηγία": 1, "Ιρλανδία": 1, "Ισπανία": 1, "Ιταλία": 1, "Δανία": 1, "Σουηδία": 1}, "places": [["Αθήνα", 136, "ath"], ["Θεσσαλονίκη", 20, "the"], ["Λονδίνο", 14, "eu"], ["Βρυξέλλες", 10, "eu"], ["Ζυρίχη", 6, "eu"], ["Βερολίνο", 4, "eu"], ["Ηράκλειο", 3, "gr"], ["Ιωάννινα", 3, "gr"], ["Λάρισα", 3, "gr"], ["Ουάσιγκτον", 3, "am"], ["Φρανκφούρτη", 3, "eu"], ["Εδιμβούργο", 2, "eu"], ["Σιάτλ", 2, "am"], ["Παρίσι", 2, "eu"], ["Λουκέρνη", 2, "eu"], ["Λουξεμβούργο", 2, "eu"], ["Πόζναν", 1, "eu"], ["Φωκίδα", 1, "gr"], ["Λουβέν", 1, "eu"], ["Υόρκη", 1, "eu"], ["Ντουμπάι", 1, "ot"], ["Λάρνακα", 1, "eu"], ["Πρέβεζα", 1, "gr"], ["Ουτρέχτη", 1, "eu"], ["Κατερίνη", 1, "gr"], ["Σύρος", 1, "gr"], ["Χάγη", 1, "eu"], ["Νυρεμβέργη", 1, "eu"], ["Αϊντχόφεν", 1, "eu"], ["Βαρσοβία", 1, "eu"], ["Ντελφτ", 1, "eu"], ["Σέρρες", 1, "gr"], ["Σο", 1, "eu"], ["Μπαγιαμόν", 1, "am"], ["Μόναχο", 1, "eu"], ["Πάτρα", 1, "gr"], ["Όσλο", 1, "eu"], ["Κέρκυρα", 1, "gr"], ["Χανιά", 1, "gr"], ["Αμβέρσα", 1, "eu"], ["Άναλονγκ", 1, "eu"], ["Ηγουμενίτσα", 1, "gr"], ["Ντάντολκ", 1, "eu"], ["Καλαμάτα", 1, "gr"], ["Ντέιτον", 1, "am"], ["Βαρκελώνη", 1, "eu"], ["Ρότερνταμ", 1, "eu"], ["Μιλάνο", 1, "eu"], ["Λευκωσία", 1, "eu"], ["Κοπεγχάγη", 1, "eu"], ["Καβάλα", 1, "gr"], ["Ομπόν", 1, "eu"], ["Νέα Μάκρη", 1, "gr"], ["Λαγονήσι", 1, "gr"], ["Λίνκολν", 1, "eu"], ["Παιανία", 1, "gr"], ["Μοχός", 1, "gr"], ["Στοκχόλμη", 1, "eu"], ["Σέφιλντ", 1, "eu"], ["Πάρος", 1, "gr"], ["Βόλος", 1, "gr"], ["Ένφιλντ", 1, "am"], ["Σικάγο", 1, "am"], ["Βόννη", 1, "eu"], ["Μπρίστολ", 1, "eu"], ["Αιγίνιο", 1, "gr"], ["Ζάκυνθος", 1, "gr"], ["Μπρισμπέιν", 1, "ot"], ["Σίδνεϊ", 1, "ot"], ["Ξάνθη", 1, "gr"], ["Νέα Υόρκη", 1, "am"]], "places_n": 71, "edu": {"Πριν από πτυχίο Λυκείου": 0.4, "Πτυχίο Λυκείου": 4.4, "Πτυχίο ελληνικού πανεπιστημίου": 16.8, "Πτυχίο ξένου πανεπιστημίου": 5.5, "Μάστερ από ελληνικό πανεπιστήμιο": 20.1, "Μάστερ από ξένο πανεπιστήμιο": 38.1, "Διδακτορικό από ελληνικό πανεπιστήμιο": 6.6, "Διδακτορικό από ξένο πανεπιστήμιο": 8.1}, "postgrad": 72.9, "phd": 14.7, "foreign_degree": 51.6, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 47.8, "Ελεύθερος/η επαγγελματίας": 17.8, "Υπάλληλος στο δημόσιο": 14.8, "Επιχειρηματίας": 6.7, "Συνταξιούχος": 1.5, "Άνεργη/άνεργος": 2.2, "Άλλο": 9.3}, "read": {"Κανένα": 6.2, "1 - 5": 41.5, "6 - 10": 23.5, "11 - 20": 17.6, "20+": 11.0}, "dev": {"Smartphone": 98.2, "Laptop κομπιούτερ": 96.0, "Tablet": 59.3, "Smartwatch": 51.3, "Desktop κομπιούτερ": 38.8, "e-book reader": 33.7, "Game console": 24.5, "Health/fitness tracker": 20.1, "Ηλεκτρικό αυτοκίνητο": 17.6, "Απλούστερο κινητό τηλέφωνο": 4.8}, "books": {"n": 265, "median": 300.0, "mean": 482, "buckets": {"Έως 60": 10.9, "61–200": 34.3, "201–500": 34.3, "501–1.000": 12.1, "Πάνω από 1.000": 8.3}, "buckets2023": {"Έως 60": 10.9, "60–200": 34.3, "Πάνω από 200": 54.7}}, "attended": {"Ναι": 29.3, "Όχι": 70.3}, "member": {"Ναι": 99.3, "Όχι": 0.7}, "attended_members": 29.3, "kids": {"Ναι": 63.6, "Όχι, αλλά θέλω να κάνω κάποτε": 16.4, "Όχι, και δεν θέλω": 20.1}, "money_cat": {"num": 94.5, "refuse": 2.4, "nosocial": 2.4, "unclear": 0.8}, "money": {"n": 239, "median": 10000.0, "mean": 4516993, "mean_trim": 93339, "mode": 0.0, "buckets": {"0 €": 12.1, "1–999 €": 14.6, "1.000–9.999 €": 20.9, "10.000–99.999 €": 28.9, "100.000–999.999 €": 14.6, "1 εκατ. € και άνω": 8.8}, "zero": 12.1}, "phone_less": {"Ναι": 73.3, "Όχι": 26.7}, "apps": {"Viber": 71.4, "WhatsApp": 89.0, "Instagram": 68.1, "YouTube": 67.0, "Messenger": 59.3, "Facebook": 52.7, "LinkedIn": 56.4, "Twitter": 16.1, "TikTok": 15.4, "Signal": 17.9, "Reddit": 13.6, "Pinterest": 8.1, "Discord": 8.1, "BlueSky": 3.3, "Snapchat": 1.5, "Mastodon": 1.1}, "bk": {"Μια Ελληνική Κλιματική Κρίση": 36.3, "10 Μεταρρυθμίσεις": 28.6, "Φεβρουάριος": 28.6, "Το Μικρό Πάπιγκο": 15.0, "Πράγματα που σκέφτομαι στο ντους": 7.3, "Lost & Found": 8.8, "Αληθινές Ιστορίες": 4.0, "Πέρα από την Καταιγίδα": 4.0}, "bk_any": 65.9, "bk_3": 19.0, "bk_3n": 52, "bk_all": 1, "ch": {"Newsletter «Προσπαθώ να καταλάβω τι συμβαίνει»": 85.3, "WhatsApp του 241020 Club": 96.0, "kathimerini.gr": 54.2, "Newsletter «360» της Καθημερινής": 30.4, "georgakopoulos.org": 26.0, "Facebook": 12.5, "Έντυπη Καθημερινή": 11.4, "Instagram": 11.4, "LinkedIn": 12.5, "Podcast «Με Απλά Λόγια»": 10.6, "Τηλεοπτικές εμφανίσεις": 9.9, "YouTube": 4.8, "BlueSky": 2.6, "Threads": 1.5}, "phone_by_gen": {"Millennials": 82.1, "Gen X": 68.5, "Boomers": 45.0}, "kids_by_gen": {"Millennials": {"Ναι": 44.6, "Όχι, αλλά θέλω να κάνω κάποτε": 27.7, "Όχι, και δεν θέλω": 27.7}, "Gen X": {"Ναι": 78.7, "Όχι, αλλά θέλω να κάνω κάποτε": 4.7, "Όχι, και δεν θέλω": 16.5}, "Boomers": {"Ναι": 94.7, "Όχι, αλλά θέλω να κάνω κάποτε": 0.0, "Όχι, και δεν θέλω": 5.3}}, "gen_n": {"Gen Z": 6, "Millennials": 112, "Gen X": 130, "Boomers": 20, "Silent": 1}, "corr": {"n": 233, "rho": -0.039, "p": 0.5541842656289372}, "by_books": {"Έως 60": {"n": 26, "median": 20000.0, "free": 8.0, "refuse": 0.0, "nosocial": 3.8, "phone_less": 62.1}, "61–200": {"n": 86, "median": 10000.0, "free": 16.9, "refuse": 1.2, "nosocial": 2.3, "phone_less": 82.2}, "201–500": {"n": 84, "median": 10000.0, "free": 16.7, "refuse": 4.8, "nosocial": 2.4, "phone_less": 70.0}, "501–1.000": {"n": 29, "median": 2250.0, "free": 25.0, "refuse": 0.0, "nosocial": 3.4, "phone_less": 78.1}, "Πάνω από 1.000": {"n": 20, "median": 12000.0, "free": 10.5, "refuse": 5.0, "nosocial": 0.0, "phone_less": 63.6}}, "by_read": {"Κανένα": {"n": 17, "books_median": 175.0, "money_median": 6000.0, "phone_less": 47.1}, "1 - 5": {"n": 113, "books_median": 200.0, "money_median": 10000.0, "phone_less": 72.7}, "6 - 10": {"n": 64, "books_median": 359.0, "money_median": 5500.0, "phone_less": 78.1}, "11 - 20": {"n": 48, "books_median": 500.0, "money_median": 10000.0, "phone_less": 85.4}, "20+": {"n": 30, "books_median": 500.0, "money_median": 5000.0, "phone_less": 60.0}}, "corr_books_age": {"rho": 0.276, "p": 6.038336816979965e-06}, "money_by_gen": {"Millennials": {"n": 105, "median": 5000.0}, "Gen X": {"n": 108, "median": 10000.0}, "Boomers": {"n": 16, "median": 12500.0}}, "money_by_gender": {"Άνδρας": 5000.0, "Γυναίκα": 15000.0}, "phone_by_gender": {"Άνδρας": 66.1, "Γυναίκα": 88.2}, "abroad_postgrad": 84.9}, "y2014": {"n": 433, "band": {"18–24": 13.0, "25–34": 46.5, "35–45": 33.3, "46–59": 6.0, "60+": 1.2}, "gender": {"Άνδρας": 63.7, "Γυναίκα": 36.3}, "region": {"Αθήνα": 48.5, "Θεσσαλονίκη": 14.8, "Υπόλοιπη Ελλάδα": 20.6, "Εξωτερικό": 16.0}, "postgrad": 44.5, "phd": 7.0, "read": {"Κανένα": 2.8, "1 - 5": 38.5, "6 - 10": 26.2, "11 - 20": 18.6, "20+": 13.9}, "dev": {"Smartphone": 90.3, "Laptop κομπιούτερ": 89.4, "Tablet": 59.1, "Desktop κομπιούτερ": 51.5, "e-book reader": 15.7, "Απλούστερο κινητό τηλέφωνο": 12.5}, "apps": {"Facebook": 85.6, "Twitter": 56.3, "Instagram": 37.8, "LinkedIn": 37.4, "Pinterest": 15.4, "YouTube": 0.5, "Reddit": 0.2}, "occ": {"Υπάλληλος σε ιδιωτική εταιρεία": 34.9, "Ελεύθερος/η επαγγελματίας": 21.5, "Υπάλληλος στο δημόσιο": 9.7, "Επιχειρηματίας": 7.2, "Συνταξιούχος": 0.5, "Άνεργη/άνεργος": 10.6, "Άλλο": 15.7}}};
 const T=D.total, C=D.club, O=D.y2014;
-const FS=(innerWidth||1000)<600?1.9:1;
 const STATIC=(()=>{try{return navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 const nf=(v,d=0)=>Number(v).toLocaleString('el-GR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pc=v=>v==null?'–':nf(v,v%1?1:0)+'%';
+const pc=v=>v==null?'–':(v>0&&v<0.5)?'<1%':nf(Math.round(v))+'%';
 const eur=v=>nf(v)+' €';
 const $=(s,r=document)=>r.querySelector(s);
 const h=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
-const COL={pur:'#5c3c92',red:'#d63637',cyan:'#077b8a',mint:'#a2d5c6',mintd:'#5fae98',fg:'#0a0a0a',muted:'#575760',faint:'#b2b2be'};
-const REG=['Αττική','Θεσσαλονίκη','Υπόλοιπη Ελλάδα','Εξωτερικό'], REGC=[COL.pur,COL.cyan,COL.mintd,COL.red];
-const GENS=['Gen Z','Millennials','Gen X','Boomers','Silent'], GENC=[COL.mint,COL.cyan,COL.pur,COL.red,COL.fg];
-const YC={2014:'#c9c9d2',2019:'#9a9aa6',2023:COL.cyan,2026:COL.pur};
+const COL={pur:'#5c3c92',red:'#d63637',cyan:'#077b8a',green:'#3f8f78',fg:'#0a0a0a',muted:'#575760',grey:'#c4c4cc',mint:'#a2d5c6'};
+const REG=['Αθήνα','Θεσσαλονίκη','Υπόλοιπη Ελλάδα','Εξωτερικό'], REGC=[COL.pur,COL.cyan,COL.green,COL.red];
+const clubLine=v=>CLUB?`<span class="c">241020 Club: ${v}</span>`:'';
 
-/* ---------- reveal machinery ---------- */
+/* ---------- reveal ---------- */
 const hooks=new Map();
-const io=('IntersectionObserver' in window)&&!STATIC?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fire(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08}):null;
-function fire(el){el.classList.add('in');(hooks.get(el)||[]).forEach(f=>f())}
+const io=('IntersectionObserver' in window)&&!STATIC?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fire(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.06}):null;
+function fire(el){if(el.classList.contains('in'))return;el.classList.add('in');(hooks.get(el)||[]).forEach(f=>f())}
 function watch(el,fn){if(fn){const a=hooks.get(el)||[];a.push(fn);hooks.set(el,a)}if(io)io.observe(el);else requestAnimationFrame(()=>fire(el))}
+function countUp(el){
+  if(STATIC||el.dataset.done)return;el.dataset.done=1;
+  const end=+el.dataset.count,f=el.dataset.fmt||'',t0=performance.now(),dur=1300,pre=el.dataset.pre||'';
+  const fmt=v=>f==='pct'?nf(v)+'%':f==='eur'?nf(v)+' €':nf(v);
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.innerHTML=pre+fmt(Math.round(end*e));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
 
 /* ---------- components ---------- */
-const legendTC=()=>`<div class="lgd"><span><i class="sw" style="background:var(--pur)"></i>Σύνολο · ${nf(T.n)}</span><span><i class="tk"></i>241020 Club · ${nf(C.n)}</span></div>`;
-function bars(rows,{max=null,fmt=pc,club=true}={}){
-  const m=max??Math.max(...rows.map(r=>Math.max(r.a,r.b??0)))*1.08;
-  const box=h('div',{class:'bars rv'});
-  rows.forEach((r,i)=>{
-    const row=h('div',{class:'br'});
-    row.innerHTML=`<div class="lb">${r.l}</div><div class="tr"><div class="fl" style="transition-delay:${i*60}ms"></div>${club&&r.b!=null?`<div class="ck" style="transition-delay:${i*60+200}ms"></div>`:''}</div><div class="vl"><b>${fmt(r.a)}</b>${club&&r.b!=null?`<small>${fmt(r.b)}</small>`:''}</div>`;
-    box.appendChild(row);
-  });
-  watch(box,()=>[...box.children].forEach((row,i)=>{const r=rows[i];row.querySelector('.fl').style.width=(100*r.a/m)+'%';const ck=row.querySelector('.ck');if(ck)ck.style.left=(100*r.b/m)+'%'}));
-  if(STATIC)[...box.children].forEach((row,i)=>{const r=rows[i];row.querySelector('.fl').style.width=(100*r.a/m)+'%';const ck=row.querySelector('.ck');if(ck)ck.style.left=(100*r.b/m)+'%'});
-  return box;
+let SN=0;
+function section(id,eyebrow,title,intro,q){
+  SN++;const s=h('section',{class:'sec',id});
+  s.innerHTML=`<div class="eyebrow rv"><span class="n">${String(SN).padStart(2,'0')}</span><span>${eyebrow}</span></div><h2 class="rv">${title}</h2>${intro?`<p class="intro rv">${intro}</p>`:''}${q?`<p class="q-text rv">${q}</p>`:''}`;
+  $('#main').appendChild(s);[...s.children].forEach(c=>watch(c));
+  $('#toc').appendChild(h('a',{href:'#'+id},eyebrow));
+  return s;
 }
-function history(rows,years,{max=100}={}){
-  const box=h('div',{class:'hist rv'});
-  box.innerHTML=`<div class="lgd">${years.map(y=>`<span><i class="dt" style="background:${YC[y]}"></i>${y}</span>`).join('')}</div>`;
-  rows.forEach(r=>{
-    const row=h('div',{class:'hr'});
-    const pts=years.map(y=>[y,r.v[y]]).filter(p=>p[1]!=null);
-    row.innerHTML=`<div class="lb">${r.l}</div><div class="tr"><div class="ax"></div><div class="ln"></div>${pts.map(([y,v],k)=>`<div class="d${y===2026?'':' lo'}" data-y="${y}" title="${y}: ${pc(v)}" data-v="${v}" style="background:${YC[y]};z-index:${y===2026?3:1};transition-delay:${k*120}ms"><em style="color:${y===2026?COL.pur:y===2023?COL.cyan:COL.muted}">${pc(v)}</em></div>`).join('')}</div>`;
-    box.appendChild(row);
-  });
-  const go=()=>box.querySelectorAll('.hr').forEach(row=>{const ds=[...row.querySelectorAll('.d')];const vs=ds.map(d=>+d.dataset.v);
-    ds.forEach(d=>d.style.left=(100*d.dataset.v/max)+'%');
-    const tw=row.querySelector('.tr').clientWidth||400,thr=48/tw*max;const shown=[];
-    ds.slice().sort((a,b)=>b.dataset.y-a.dataset.y).forEach(d=>{if(d.dataset.y==='2026')return;const v=+d.dataset.v;const em=d.querySelector('em');
-      if(shown.some(u=>Math.abs(u-v)<thr)){em.style.visibility='hidden'}else{em.style.visibility='';shown.push(v)}});const ln=row.querySelector('.ln');const lo=Math.min(...vs),hi=Math.max(...vs);ln.style.left=(100*lo/max)+'%';ln.style.width=(100*(hi-lo)/max)+'%';
-    // label collision: if two dots within 9%, alternate above/below already; if three close, hide middle labels
-  });
-  watch(box,go); if(STATIC)go();
-  return box;
-}
-function stacked(label,parts,colors){
-  const row=h('div',{class:'stkrow'});
-  row.innerHTML=`<div class="lb">${label}</div><div class="stk">${parts.map((p,i)=>`<div style="background:${colors[i]};color:${colors[i]===COL.mint?COL.fg:'#fff'}" data-w="${p}" title="${pc(p)}">${p>=7?pc(p):''}</div>`).join('')}</div>`;
-  return row;
-}
-function stackGroup(rows,names,colors){
-  const box=h('div',{class:'card rv'});
-  box.appendChild(h('div',{class:'keys'},names.map((n,i)=>`<span><i class="sw" style="background:${colors[i]}"></i>${n}</span>`).join('')));
-  rows.forEach(r=>box.appendChild(stacked(r.l,r.p,colors)));
-  const go=()=>box.querySelectorAll('.stk>div').forEach((d,i)=>{d.style.transitionDelay=(i%names.length)*90+'ms';d.style.width=d.dataset.w+'%'});
-  watch(box,go); if(STATIC)go();
-  return box;
-}
+const card=(title,sub,...kids)=>{const c=h('div',{class:'card rv'});if(title)c.appendChild(h('h3',{},title));if(sub)c.appendChild(h('p',{class:'sub'},sub));kids.forEach(k=>c.appendChild(typeof k==='string'?h('div',{},k):k));watch(c);return c};
+const note=t=>h('p',{class:'note'},t);
 function bigs(items){
   const box=h('div',{class:'bigs rv'});
-  box.innerHTML=items.map(it=>`<div class="big ${it.c||''}"><span class="v" ${it.n!=null?`data-count="${it.n}" data-fmt="${it.f||''}"`:''}>${it.v}</span><span class="l">${it.l}</span></div>`).join('');
+  box.innerHTML=items.map(it=>`<div class="big ${it.c||''}"><span class="v" ${it.n!=null&&!STATIC?`data-count="${it.n}" data-fmt="${it.f||''}"`:''}>${it.v}</span><span class="l">${it.l}</span>${it.club!=null?clubLine(it.club):''}</div>`).join('');
   watch(box,()=>box.querySelectorAll('[data-count]').forEach(countUp));
   return box;
 }
-function countUp(el){
-  if(STATIC||el.dataset.done)return;el.dataset.done=1;
-  const end=+el.dataset.count,f=el.dataset.fmt||'',dec=(end%1)?1:0,t0=performance.now(),dur=1400;
-  const fmt=v=>f==='pct'?nf(v,dec)+'%':f==='eur'?nf(v)+' €':nf(v,dec);
-  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(dec?Math.round(end*e*10)/10:Math.round(end*e));if(k<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
+/* table: cols = [{h:'2026',k:'now'|'old'|'club'}], rows = [{l, v:[...], hi, chg}] */
+function table(cols,rows,{first='',chg=false}={}){
+  const use=cols.filter(c=>CLUB||c.k!=='club');const narrow=use.length<=2&&!chg;
+  const idx=cols.map((c,i)=>CLUB||c.k!=='club'?i:-1).filter(i=>i>=0);
+  const w=h('div',{class:'tw rv'+(narrow?' narrow':'')});
+  w.innerHTML=`<table class="t"><thead><tr><th>${first}</th>${use.map(c=>`<th class="${c.k}">${c.h}</th>`).join('')}${chg?`<th>${chg}</th>`:''}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.hi?'hi':''}"><td>${r.l}</td>${idx.map(i=>`<td class="v ${cols[i].k}">${r.v[i]==null?'<span style="color:var(--faint);font-weight:500">–</span>':(cols[i].fmt||pc)(r.v[i])}</td>`).join('')}${chg?`<td>${r.chg||''}</td>`:''}</tr>`).join('')}</tbody></table>`;
+  watch(w);return w;
 }
-function section(id,n,eyebrow,title,intro){
-  const s=h('section',{class:'sec',id});
-  s.innerHTML=`<div class="eyebrow rv"><span class="n">${String(n).padStart(2,'0')}</span><span>${eyebrow}</span></div><h2 class="rv">${title}</h2>${intro?`<p class="intro rv">${intro}</p>`:''}`;
-  $('#main').appendChild(s);[...s.children].forEach(c=>watch(c));
-  const tc=h('a',{href:'#'+id},`<span>${String(n).padStart(2,'0')}</span>${eyebrow}`);$('#toc').appendChild(tc);
-  return s;
-}
-const card=(title,sub,...kids)=>{const c=h('div',{class:'card'});if(title)c.appendChild(h('h3',{},title));if(sub)c.appendChild(h('p',{class:'sub'},sub));kids.forEach(k=>c.appendChild(typeof k==='string'?h('div',{},k):k));return c};
-const q=t=>{const p=h('p',{class:'q-text rv'},t);watch(p);return p};
-const note=t=>h('p',{class:'note'},t);
+const chgBadge=(a,b,unit=' μον.')=>{if(a==null||b==null)return '';const d=Math.round(b)-Math.round(a);if(d===0)return '<span class="chg eq">0</span>';return `<span class="chg ${Math.abs(d)<3?'eq':d>0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)}<span class="u">${unit}</span></span>`};
 
 /* ---------- hero ---------- */
-watch($('#hero'),()=>$('#hero .stats').querySelectorAll('[data-count]').forEach(countUp));
-if(STATIC)$('#hero').classList.add('in');
-$('#fieldlg').innerHTML=REG.map((r,i)=>`<span><i style="background:${REGC[i]}"></i>${r} · ${pc(T.region[r])}</span>`).join('');
-(function field(){
-  const cv=$('#field'),ctx=cv.getContext('2d');
-  const reg=X.regions.slice().sort((a,b)=>a-b);
-  let pts=null,t0=null,W=0,H=0;
-  function layout(){
-    W=cv.clientWidth||cv.parentNode.clientWidth;const dpr=Math.min(2,devicePixelRatio||1);
-    const gap=W<520?8:10,cols=Math.floor(W/gap);const rows=Math.ceil(reg.length/cols);H=rows*gap+4;
-    cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
-    // column-major fill so regions read left to right
-    pts=reg.map((r,i)=>{const c=Math.floor(i/rows),rr=i%rows;const tx=c*gap+gap/2,ty=rr*gap+gap/2+2;
-      const old=pts&&pts[i];return {r,tx,ty,x:old?old.x:Math.random()*W,y:old?old.y:Math.random()*H,d:Math.random()*500,rad:gap*0.36}});
-  }
-  function draw(now){
-    if(t0==null)t0=now;ctx.clearRect(0,0,W,H);let busy=false;
-    for(const p of pts){const k=STATIC?1:Math.min(1,Math.max(0,(now-t0-p.d)/1300));const e=1-Math.pow(1-k,3);if(k<1)busy=true;
-      const x=p.x+(p.tx-p.x)*e,y=p.y+(p.ty-p.y)*e;ctx.fillStyle=REGC[p.r]||COL.faint;ctx.globalAlpha=.25+.75*e;ctx.beginPath();ctx.arc(x,y,p.rad,0,7);ctx.fill()}
-    ctx.globalAlpha=1;if(busy)requestAnimationFrame(draw);else pts.forEach(p=>{p.x=p.tx;p.y=p.ty});
-  }
-  layout();
-  if(STATIC){draw(1e9)}else watch(cv,()=>requestAnimationFrame(draw));
-  let rw=cv.clientWidth;new ResizeObserver(()=>{if(Math.abs(cv.clientWidth-rw)>4){rw=cv.clientWidth;pts=null;layout();pts.forEach(p=>{p.x=p.tx;p.y=p.ty});t0=null;draw(1e9)}}).observe(cv);
+$('#stats').innerHTML=[
+  {n:T.n,v:nf(T.n),l:'απαντήσεις'},
+  {n:T.age.median,v:T.age.median,l:'χρονών, η διάμεση ηλικία'},
+  {n:T.countries_n,v:T.countries_n,pre:'<small>από</small>',l:'χώρες'},
+  {n:T.places_n,v:T.places_n,pre:'<small>από</small>',l:'πόλεις και χωριά'}
+].map(s=>`<div class="stat"><span class="v num" ${STATIC?'':`data-count="${s.n}" data-pre='${s.pre||''}'`}>${s.pre||''}${s.v}</span><span class="l">${s.l}</span></div>`).join('');
+watch($('#hero'),()=>$('#stats').querySelectorAll('[data-count]').forEach(countUp));
+// 100 dots: largest-remainder rounding so they add to exactly 100
+(function waffle(){
+  const raw=REG.map(r=>T.region[r]),fl=raw.map(Math.floor);let left=100-fl.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);
+  const cells=[];fl.forEach((n,i)=>{for(let k=0;k<n;k++)cells.push(i)});
+  // fill column by column so each place forms one block
+  const wf=$('#waffle');const order=[];for(let r=0;r<10;r++)for(let c=0;c<10;c++)order.push(c*10+r);
+  wf.innerHTML=order.map(k=>`<i style="background:${REGC[cells[k]]};transition-delay:${STATIC?0:(Math.floor(k/10)*45+(k%10)*12)}ms"></i>`).join('');
+  wf.setAttribute('aria-label',REG.map((r,i)=>`${r} ${fl[i]}%`).join(', '));
+  $('#regions').innerHTML=REG.map((r,i)=>`<div class="reg"><span class="n" style="color:${REGC[i]}">${r}</span><span class="p num" style="color:${REGC[i]}">${fl[i]}%</span>${CLUB?`<span class="c">241020 Club: ${pc(C.region[r])}</span>`:''}</div>`).join('');
+  watch($('#where'));if(STATIC)$('#where').classList.add('in');
 })();
 
-/* ---------- 01 survey history ---------- */
+/* ---------- 01 age ---------- */
 {
-  const s=section('poreia',1,'Τέσσερις έρευνες','Από 432 σε 857 απαντήσεις',`Η πρώτη έρευνα έγινε τον Ιούλιο του 2014, όταν το newsletter είχε περίπου χίλιους παραλήπτες. Φέτος απάντησαν <b>${nf(T.n)}</b> από περίπου 7.500.`);
-  const Y=[{y:2014,r:432,s:1000},{y:2019,r:644,s:4200},{y:2023,r:1078,s:6200},{y:2026,r:857,s:7500}];
-  const W=1000,H=300,bw=W/4;
-  const svg=`<svg viewBox="0 0 ${W} ${H+40+26*FS}" class="rv" role="img" aria-label="Απαντήσεις ανά έρευνα"><g>${Y.map((d,i)=>{const sh=d.s/7500*(H-40),rh=d.r/7500*(H-40);const x=i*bw+bw*0.18,w=bw*0.64;
-    return `<g class="yr" style="--i:${i}"><rect x="${x}" y="${H-sh}" width="${w}" height="${sh}" fill="var(--paper)" rx="6"/><rect class="g" x="${x}" y="${H-rh}" width="${w}" height="${rh}" fill="${d.y===2026?COL.pur:d.y===2023?COL.cyan:YC[d.y]}" rx="6" style="transform-origin:${x}px ${H}px;transform:scaleY(${STATIC?1:0});transition:transform 1.2s var(--ease) ${i*150}ms"/>
-    <text x="${x+w/2}" y="${H-rh-10}" text-anchor="middle" font-size="${26*FS}" font-weight="800" fill="${d.y===2026?COL.pur:COL.fg}">${nf(d.r)}</text>
-    <text x="${x+w/2}" y="${H+28+24*FS}" text-anchor="middle" font-size="${13*FS}" fill="${COL.muted}">~${nf(d.s)} παραλ.</text>
-    <text x="${x+w/2}" y="${H+28}" text-anchor="middle" font-size="${18*FS}" font-weight="800">${d.y}</text></g>`}).join('')}</g></svg>`;
-  const c=card('Απαντήσεις σε κάθε έρευνα','Χρωματιστή στήλη: απαντήσεις · γκρι φόντο και κάτω από το έτος: περίπου πόσοι έλαβαν το newsletter (παραλήπτες)',svg);
-  s.appendChild(c);const sv=c.querySelector('svg');watch(sv,()=>sv.querySelectorAll('.g').forEach(r=>r.style.transform='scaleY(1)'));
-  c.appendChild(note('Παραλήπτες: όπως αναφέρονται στα σημειώματα του 2014 (στην αποστολή), 2019 και 2023· για το 2026, κατά προσέγγιση.'));
+  const s=section('ilikia','Ηλικία','Γερνάμε μαζί',`Ένα από τα πιο ενδιαφέροντα και συνάμα πιο αναμενόμενα αποτελέσματα είναι το ότι ο χρόνος περνάει. Τα χρόνια περνάνε. Το στέλνω αυτό το νιουζλέτερ πλέον πάνω από δεκατρία χρόνια. Πολύς καιρός. Και απευθύνεται σε ένα κοινό που αυξάνεται αριθμητικά, μεν, αλλά μένει λίγο-πολύ «το ίδιο». Η διάμεση ηλικία των αναγνωστριών και των αναγνωστών είναι, πλέον, τα <b>${T.age.median}</b>, πολύ κοντά στη διάμεση ηλικία της Ελλάδας (47,2). Κι είναι ένα νούμερο που, σταδιακά, αυξάνεται. Το 2023 ήταν τα 44. Το 2014, σχεδόν οι μισοί αναγνώστες και αναγνώστριες ήταν ηλικίας από 25 έως 34 χρονών· σήμερα σχεδόν οι μισοί είναι 46 έως 59. Και οι καινούργιοι που γράφονται όλα αυτά τα χρόνια; Όλο το «νέο αίμα» που μπαίνει μοιάζει να προέρχεται από το γκρουπ των 35-45, που μένει λίγο-πολύ σταθερό. Τα παλιά τα χρόνια, μέσα στην κρίση, 1 στους 10 αναγνώστες ήταν πιτσιρίκια, φοιτητές και φοιτήτριες. Πλέον αυτό το κοινό, που μεγάλωσε και πέρασε στις επόμενες κατηγορίες, δεν αντικαταστάθηκε από άλλους φοιτητές και άλλες φοιτήτριες. Δεν το λέω απαραίτητα για κακό. Αναρωτιέμαι, μερικές φορές, πόσο ενδιαφέρον ή χρήσιμο είναι το περιεχόμενο αυτών των γραμμάτων για τα σημερινά πιτσιρίκια, που είναι πολύ διαφορετικά από τα πιτσιρίκια της κρίσης. Το ότι το 2026 το 85% των αναγνωστών και αναγνωστριών είμαστε GenX και Millennials είναι, κατά μία έννοια, φυσικό και αναμενόμενο.`,'«Πόσο χρονών είστε;»');
+  s.appendChild(bigs([{v:T.age.median,n:T.age.median,l:'διάμεση ηλικία το 2026',c:'pur'},{v:44,n:44,l:'διάμεση ηλικία το 2023',c:'muted'}]));
+  const B=['18–24','25–34','35–45','46–59','60+'];const mx=Math.max(...B.map(b=>Math.max(Math.round(O.band[b]),Math.round(T.age.bands2014[b]))));
+  const box=h('div',{class:'ages'});
+  box.innerHTML=B.map(b=>{const a=O.band[b],n=T.age.bands2014[b];return `<div class="age"><div class="b">${b}</div><div class="bars"><div class="bar y14"><i data-w="${Math.round(a)/mx*82}"></i><span>${pc(a)}</span></div><div class="bar y26"><i data-w="${Math.round(n)/mx*82}"></i><span>${pc(n)}</span></div></div><div class="d">${chgBadge(a,n)}</div></div>`}).join('');
+  const go=()=>box.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');
+  s.appendChild(card('Ηλικιακές ομάδες, 2014 και 2026','Μερίδιο των απαντήσεων',`<div class="keyrow"><span><i style="background:var(--grey)"></i>2014</span><span><i style="background:var(--pur)"></i>2026</span></div>`,box));
+  watch(box,go);if(STATIC)go();
+  const G=[['Gen X','1965–80',COL.pur],['Millennials','1981–96',COL.cyan],['Boomers','1946–64',COL.red],['Gen Z','1997–2012',COL.green],['Silent','1928–45',COL.muted]];
+  const gb=bigs(G.map(([g,y,c])=>({v:pc(T.age.gen[g]),l:`<b>${g}</b> · γεννημένοι ${y}`,club:null})));
+  gb.classList.add('g5');gb.querySelectorAll('.big').forEach((b,i)=>{b.style.borderColor=G[i][2];b.querySelector('.v').style.color=G[i][2]});
+  s.appendChild(card('Ανά γενιά','',gb));
 }
 
-/* ---------- 02 age ---------- */
+/* ---------- 02 gender ---------- */
 {
-  const s=section('ilikia',2,'Ηλικία','Η διάμεση ηλικία είναι 48',`Οι μισοί αναγνώστες είναι κάτω από ${T.age.median} και οι μισοί πάνω. Το 2023 η διάμεση ηλικία ήταν 44. Ο νεότερος που απάντησε είναι ${T.age.min} χρονών και ο μεγαλύτερος ${T.age.max}.`);
-  s.appendChild(q('«Πόσο χρονών είστε;»'));
-  s.appendChild(bigs([{v:T.age.median,n:T.age.median,l:'διάμεση ηλικία, σύνολο',c:'pur'},{v:C.age.median,n:C.age.median,l:'διάμεση ηλικία, 241020 Club',c:'red'},{v:44,n:44,l:'διάμεση ηλικία το 2023',c:'cyan'},{v:nf(T.age.mean,1),l:'μέση ηλικία, σύνολο'}]));
-  // histogram
-  const hist=T.age.hist,ages=Object.keys(hist).map(Number),A0=18,A1=90,W=1000,H=260,bw=W/(A1-A0+1),mx=Math.max(...Object.values(hist));
-  const genOf=a=>{const y=2026-a;return y>=1997?0:y>=1981?1:y>=1965?2:y>=1946?3:4};
-  let bars_='';for(let a=A0;a<=A1;a++){const v=hist[a]||0;if(!v)continue;const bh=v/mx*(H-30);bars_+=`<rect class="hb" x="${(a-A0)*bw+1}" y="${H-bh}" width="${bw-2}" height="${bh}" rx="1.5" fill="${GENC[genOf(a)]}" style="transform-origin:0 ${H}px;transform:scaleY(${STATIC?1:0});transition:transform .9s var(--ease) ${(a-A0)*14}ms"><title>${a}: ${v}</title></rect>`}
-  const mxp=(T.age.median-A0+.5)*bw;
-  let ticks='';for(let a=20;a<=90;a+=10)ticks+=`<text x="${(a-A0+.5)*bw}" y="${H+20}" text-anchor="middle" font-size="${13*FS}" fill="${COL.muted}">${a}</text>`;
-  // generation boundaries
-  let gb='';[[1996,'Millennials'],[1980,'Gen X'],[1964,'Boomers']].forEach(([y])=>{const a=2026-y-.5;gb+=`<line x1="${(a-A0+.5)*bw}" x2="${(a-A0+.5)*bw}" y1="10" y2="${H}" stroke="${COL.faint}" stroke-dasharray="2 4"/>`});
-  const svg=`<svg viewBox="0 0 ${W} ${H+30}" role="img" aria-label="Κατανομή ηλικιών">${gb}${bars_}<line x1="${mxp}" x2="${mxp}" y1="0" y2="${H}" stroke="${COL.fg}" stroke-width="2"/><text x="${mxp+8}" y="14" font-size="${14*FS}" font-weight="800">διάμεση: ${T.age.median}</text>${ticks}</svg>`;
-  const c=card('Πόσοι απάντησαν σε κάθε ηλικία','Σύνολο · κάθε στήλη μία ηλικία, χρώμα ανά γενιά',svg);c.classList.add('rv');s.appendChild(c);
-  watch(c,()=>c.querySelectorAll('.hb').forEach(r=>r.style.transform='scaleY(1)'));
-  s.appendChild(stackGroup([{l:'Σύνολο',p:GENS.map(g=>T.age.gen[g])},{l:'241020 Club',p:GENS.map(g=>C.age.gen[g])}],GENS.map((g,i)=>g+' <span style="color:var(--muted)">'+['1997–2012','1981–96','1965–80','1946–64','1928–45'][i]+'</span>'),GENC));
-  const bandsL=['18–24','25–34','35–45','46–59','60+'];
-  const c2=card('Γεράσαμε μαζί','Ηλικιακές ομάδες της έρευνας του 2014, τότε και τώρα');
-  c2.appendChild(stackGroup([{l:'2014',p:bandsL.map(b=>O.band[b])},{l:'2026',p:bandsL.map(b=>T.age.bands2014[b])}],bandsL,[COL.mint,COL.cyan,COL.pur,COL.red,COL.fg]));
-  c2.appendChild(note(`Το 2014 το ${pc(O.band['25–34'])} ήταν 25 έως 34 χρονών· σήμερα ${pc(T.age.bands2014['25–34'])}. Οι 46 έως 59 ήταν ${pc(O.band['46–59'])}, σήμερα ${pc(T.age.bands2014['46–59'])}.`));
-  s.appendChild(c2);
+  const s=section('fylo','Φύλο','Έξι στους δέκα είναι άνδρες',`Αυτή η αναλογία, το 60-40, πάλι, δεν έχει αλλάξει ουσιαστικά από το 2014. Παραμένει, επίσης, το ανάποδο από την αναλογία στο Instagram ¯\_(ツ)_/¯`,'«Είστε…»');
+  const st=h('div',{class:'stk rv'});
+  st.innerHTML=`<div style="background:var(--pur)" data-w="${T.gender['Άνδρας']}"><b>${pc(T.gender['Άνδρας'])}</b><span>Άνδρες</span></div><div style="background:var(--red)" data-w="${T.gender['Γυναίκα']}"><b>${pc(T.gender['Γυναίκα'])}</b><span>Γυναίκες</span></div><div style="background:var(--grey);color:var(--fg)" data-w="${T.gender['Άλλο']}"></div>`;
+  const go=()=>st.querySelectorAll('div').forEach(d=>d.style.width=d.dataset.w+'%');watch(st,go);if(STATIC)go();
+  s.appendChild(st);const gl=h('div',{class:'glegend rv'},[['Άνδρες',T.gender['Άνδρας'],'var(--pur)'],['Γυναίκες',T.gender['Γυναίκα'],'var(--red)'],['Άλλο',T.gender['Άλλο'],'var(--grey)']].map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${pc(v)}</b></span>`).join(''));s.appendChild(gl);watch(gl);
 }
 
-/* ---------- 03 gender ---------- */
+/* ---------- 03 place ---------- */
 {
-  const s=section('fylo',3,'Φύλο','Έξι στους δέκα είναι άνδρες, όπως πάντα',`Η αναλογία ανδρών και γυναικών δεν έχει αλλάξει ουσιαστικά σε δώδεκα χρόνια. Στο 241020 Club οι άνδρες είναι ${pc(C.gender['Άνδρας'])}.`);
-  s.appendChild(stackGroup([{l:'2014',p:[O.gender['Άνδρας'],O.gender['Γυναίκα'],0]},{l:'2019',p:[60,40,0]},{l:'2023',p:[60,40,0]},{l:'2026',p:[T.gender['Άνδρας'],T.gender['Γυναίκα'],T.gender['Άλλο']]},{l:'241020 Club',p:[C.gender['Άνδρας'],C.gender['Γυναίκα'],C.gender['Άλλο']]}],['Άνδρες','Γυναίκες','Άλλο'],[COL.pur,COL.red,COL.faint]));
+  const ab=Object.keys(T.countries_abroad);
+  const s=section('topos','Τόπος','Από τη Λάρισα ως το Ναγκασάκι',`Πού ζουν οι αναγνώστες και οι αναγνώστριες; ΠΑΝΤΟΥ. Στο δείγμα αναφέρθηκαν <b>${T.places_n}</b> πόλεις και χωριά από <b>${T.countries_n}</b> χώρες του κόσμου. Το 2014 το 16% των αναγνωστών ζούσε εκτός Ελλάδας. Σήμερα, <b>1 στους 4</b>. Και στο 241020 Club; Σχεδόν <b>ένας στους τρεις</b> (32%).`,'«Σε ποια χώρα ζείτε;» · «Σε ποια πόλη ή χωριό;»');
+  const G={ath:['Αθήνα',COL.pur],the:['Θεσσαλονίκη',COL.cyan],gr:['Υπόλοιπη Ελλάδα',COL.green],eu:['Ευρώπη',COL.red],am:['Αμερική',COL.fg],ot:['Υπόλοιπος κόσμος','#9b6a00']};
+  const cw=h('div',{class:'card rv'});
+  cw.innerHTML=`<svg class="cloud" id="cloud" role="img" aria-label="Οι τόποι των αναγνωστών, με μέγεθος ανάλογο του αριθμού των απαντήσεων"></svg><div class="cloudkey">${Object.values(G).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+  s.appendChild(cw);watch(cw,()=>$('#cloud').classList.add('in'));
+  const singles=T.places.filter(p=>p[1]===1).map(p=>p[0]).sort((a,b)=>a.localeCompare(b,'el'));
+  s.appendChild(h('p',{class:'singles rv'},`<b>Και από:</b> ${singles.join(' · ')}`));watch(s.lastChild);
+  const ol=h('ol',{class:'countries'},ab.slice(0,10).map(c=>`<li>${c}</li>`).join(''));
+  s.appendChild(card('Οι δέκα χώρες εκτός Ελλάδας με τους περισσότερους αναγνώστες/αναγνώστριες','',ol));
 }
 
-/* ---------- 04 place ---------- */
+/* ---------- 04 education ---------- */
 {
-  const s=section('pou',4,'Τόπος','Από τη Λάρισα ως το Ναγκασάκι',`Οι αναγνώστες απάντησαν από <b>${T.places_n}</b> διαφορετικές πόλεις, προάστια και χωριά σε <b>${T.countries_n}</b> χώρες. Ένας στους τέσσερις ζει εκτός Ελλάδας· στο 241020 Club, σχεδόν ένας στους τρεις.`);
-  s.appendChild(q('«Σε ποια χώρα ζείτε;» · «Σε ποια πόλη ή χωριό;»'));
-  const cw=h('div',{class:'cloudwrap rv'});cw.innerHTML=`<svg class="cloud" id="cloud" role="img" aria-label="Νέφος λέξεων με τους τόπους των αναγνωστών"></svg><div class="lgd" style="margin-top:8px">${REG.map((r,i)=>`<span><i class="sw" style="background:${REGC[i]}"></i>${r}</span>`).join('')}<span>· μέγεθος ανάλογο με τις απαντήσεις</span></div>`;
-  s.appendChild(cw);watch(cw,()=>cw.querySelectorAll('#cloud text').forEach((t,i)=>{t.style.opacity=1;t.style.transform='none'}));
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Πού ζείτε','Μερίδιο των απαντήσεων',legendTC(),bars(REG.map(r=>({l:r,a:T.region[r],b:C.region[r]})))));
-  two.appendChild(card('Τότε και τώρα','Μερίδιο των απαντήσεων',history([{l:'Αττική',v:{2014:O.region['Αττική'],2019:50,2023:54,2026:T.region['Αττική']}},{l:'Εξωτερικό',v:{2014:O.region['Εξωτερικό'],2019:24,2023:25,2026:T.region['Εξωτερικό']}}],[2014,2019,2023,2026],{max:70}),note('2019: «οι μισοί» στην Αθήνα· 2023: 54% στην Αθήνα, «3 στους 4» στην Ελλάδα.')));
-  s.appendChild(two);
-  const ab=Object.entries(T.countries_abroad).slice(0,12);
-  s.appendChild(card('Οι χώρες του εξωτερικού','Απαντήσεις, σύνολο',bars(ab.map(([k,v])=>({l:k,a:v})),{fmt:v=>nf(v),club:false})));
+  const s=section('spoudes','Σπουδές','7 στους 10 έχουν μεταπτυχιακό ή διδακτορικό',`Πάντα αυτό το νιουζλέτερ το διάβαζε κόσμος μορφωμένος. Αλλά πόσο μορφωμένος; Το 2014 το 45% των αναγνωστών/αναγνωστριών είχαν μεταπτυχιακό ή διδακτορικό. Σχεδόν οι μισοί! Σήμερα; Σχεδόν το 70%. 4 στους 10, μάλιστα, πήραν τον ανώτερο τίτλο τους σε πανεπιστήμιο του εξωτερικού. Στο 241020 Club, εξάλλου, τα νούμερα είναι ακόμα πιο εξωφρενικά.`,'«Ποιο είναι το επίπεδο εκπαίδευσης που έχετε φτάσει ως τώρα;»');
+  s.appendChild(bigs([{v:pc(T.postgrad),n:Math.round(T.postgrad),f:'pct',l:'έχουν μεταπτυχιακό ή διδακτορικό',c:'pur',club:pc(C.postgrad)},{v:pc(T.phd),n:Math.round(T.phd),f:'pct',l:'έχουν διδακτορικό',c:'cyan',club:pc(C.phd)},{v:pc(T.foreign_degree),n:Math.round(T.foreign_degree),f:'pct',l:'πήραν τον ανώτερο τίτλο τους στο εξωτερικό',c:'red',club:pc(C.foreign_degree)}]));
 }
 
-/* ---------- 05 education ---------- */
+/* ---------- 05 work ---------- */
 {
-  const s=section('spoudes',5,'Σπουδές','Επτά στους δέκα έχουν μεταπτυχιακό ή διδακτορικό',`Το ${pc(T.postgrad)} έχει μεταπτυχιακό ή διδακτορικό, από ${pc(O.postgrad)} το 2014. Το ${pc(T.foreign_degree)} έχει τον υψηλότερο τίτλο του από ξένο πανεπιστήμιο· στο 241020 Club, το ${pc(C.foreign_degree)}.`);
-  s.appendChild(q('«Ποιο είναι το επίπεδο εκπαίδευσης που έχετε φτάσει ως τώρα;»'));
-  const two=h('div',{class:'two'});
-  const E=Object.keys(T.edu);
-  two.appendChild(card('Υψηλότερος τίτλος σπουδών','',legendTC(),bars(E.map(k=>({l:k,a:T.edu[k],b:C.edu[k]})))));
-  two.appendChild(card('Μεταπτυχιακό ή διδακτορικό','Μερίδιο των απαντήσεων',history([{l:'Μεταπτυχιακό ή διδακτορικό',v:{2014:O.postgrad,2023:65,2026:T.postgrad}},{l:'Διδακτορικό',v:{2014:O.phd,2026:T.phd}}],[2014,2023,2026],{max:80}),note('2014: υψηλότερος τίτλος από όσους δηλώθηκαν. Το 2023 δεν δημοσιεύτηκε ποσοστό διδακτορικών.')));
-  s.appendChild(two);
+  const s=section('douleia','Εργασία','4 στους 10 δουλεύουν σε ιδιωτική εταιρεία',`Δεν είμαστε πια σε βαθιά οικονομική κρίση. Το 2014 ένας στους δέκα ήταν άνεργος ή άνεργη· σήμερα, λιγότεροι από 2%. Από την άλλη οι συνταξιούχοι, που το 2014 ήταν σχεδόν μηδέν, σήμερα είναι ${pc(T.occ['Συνταξιούχος'])}.`,'«Με τι ασχολείστε;»');
+  const K=['Υπάλληλος σε ιδιωτική εταιρεία','Ελεύθερος/η επαγγελματίας','Υπάλληλος στο δημόσιο','Συνταξιούχος','Επιχειρηματίας','Άνεργη/άνεργος','Άλλο'];
+  s.appendChild(table([{h:'2026',k:'now'},{h:'241020 Club',k:'club'}],K.map(k=>({l:k,v:[T.occ[k],C.occ[k]]}))));
 }
 
-/* ---------- 06 work ---------- */
+/* ---------- 06 books ---------- */
 {
-  const s=section('douleia',6,'Εργασία','Λιγότεροι άνεργοι, περισσότεροι συνταξιούχοι',`Οι ιδιωτικοί υπάλληλοι παραμένουν η μεγαλύτερη ομάδα. Το 2014 ένας στους δέκα ήταν άνεργος· σήμερα, το ${pc(T.occ['Άνεργη/άνεργος'])}.`);
-  s.appendChild(q('«Με τι ασχολείστε;»'));
-  const OC=['Υπάλληλος σε ιδιωτική εταιρεία','Ελεύθερος/η επαγγελματίας','Υπάλληλος στο δημόσιο','Επιχειρηματίας','Συνταξιούχος','Άνεργη/άνεργος'];
-  const P23={'Υπάλληλος σε ιδιωτική εταιρεία':46,'Ελεύθερος/η επαγγελματίας':19,'Υπάλληλος στο δημόσιο':11.6,'Επιχειρηματίας':7.7,'Συνταξιούχος':5.3};
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Σήμερα','',legendTC(),bars([...OC,'Άλλο'].map(k=>({l:k,a:T.occ[k],b:C.occ[k]})))));
-  two.appendChild(card('Τότε και τώρα','',history(OC.map(k=>({l:k,v:{2014:O.occ[k],2023:P23[k],2026:T.occ[k]}})),[2014,2023,2026],{max:50}),note('Το 2023 δεν δημοσιεύτηκε ποσοστό ανέργων.')));
-  s.appendChild(two);
+  const s=section('vivlia','Βιβλία','Τριακόσια βιβλία στο σπίτι',`Προφανώς διαβάζετε και βιβλία. Ασφαλώς και έχετε πολλά βιβλία. Οι μισοί αναγνώστες και αναγνώστριες δηλώνουν ότι έχουν στο σπίτι τους πάνω από 300 βιβλία. Ένας στους τέσσερις διάβασε πάνω από δέκα μέσα στον τελευταίο χρόνο.`,'«Πόσα βιβλία έχετε στο νοικοκυριό σας αυτή τη στιγμή, περίπου;» · «Πόσα βιβλία μπορέσατε να διαβάσετε τους τελευταίους 12 μήνες;»');
+  s.appendChild(bigs([{v:nf(T.books.median),n:T.books.median,l:'βιβλία στο σπίτι, η διάμεση απάντηση',c:'pur',club:nf(C.books.median)},{v:pc(T.books.buckets['Πάνω από 1.000']),n:Math.round(T.books.buckets['Πάνω από 1.000']),f:'pct',l:'έχουν πάνω από 1.000 βιβλία',c:'cyan',club:pc(C.books.buckets['Πάνω από 1.000'])}]));
+  const R=['Κανένα','1 - 5','6 - 10','11 - 20','20+'],RL=['Κανένα','1 έως 5','6 έως 10','11 έως 20','Πάνω από 20'];
+  s.appendChild(card('Πόσα βιβλία διάβασαν τους τελευταίους 12 μήνες','',table([{h:'2026',k:'now'},{h:'241020 Club',k:'club'}],R.map((k,i)=>({l:RL[i],v:[T.read[k],C.read[k]]})))));
 }
 
-/* ---------- 07 books ---------- */
+/* ---------- 07 my books ---------- */
 {
-  const s=section('vivlia',7,'Βιβλία','250 βιβλία στο σπίτι, κατά διάμεσο',`Οι μισοί αναγνώστες έχουν στο σπίτι πάνω από ${nf(T.books.median)} βιβλία. Ένας στους τέσσερις διάβασε πάνω από δέκα τους τελευταίους δώδεκα μήνες.`);
-  s.appendChild(q('«Πόσα βιβλία έχετε στο νοικοκυριό σας αυτή τη στιγμή, περίπου;» · «Πόσα βιβλία μπορέσατε να διαβάσετε τους τελευταίους 12 μήνες;»'));
-  s.appendChild(bigs([{v:nf(T.books.median),n:T.books.median,l:'βιβλία στο σπίτι, διάμεσος, σύνολο',c:'pur'},{v:nf(C.books.median),n:C.books.median,l:'βιβλία στο σπίτι, διάμεσος, 241020 Club',c:'red'},{v:pc(T.books.buckets['Πάνω από 1.000']),n:T.books.buckets['Πάνω από 1.000'],f:'pct',l:'έχουν πάνω από 1.000 βιβλία'}]));
-  // shelf: 100 spines
-  const BB=Object.keys(T.books.buckets),SC=[COL.mint,COL.cyan,COL.pur,COL.red,COL.fg];
-  let sp='',k=0;BB.forEach((b,i)=>{const n=Math.round(T.books.buckets[b]);for(let j=0;j<n&&k<100;j++,k++){const hh=58+((k*37)%40);sp+=`<i style="height:${hh}%;background:${SC[i]};transition-delay:${k*12}ms"></i>`}});
-  const sh=h('div',{class:'card rv'});sh.innerHTML=`<h3>Η βιβλιοθήκη των αναγνωστών σε 100 βιβλία</h3><p class="sub">Κάθε ράχη αντιστοιχεί στο 1% των απαντήσεων, ανάλογα με το πόσα βιβλία έχουν στο σπίτι</p><div class="shelf">${sp}</div><div class="keys">${BB.map((b,i)=>`<span><i class="sw" style="background:${SC[i]}"></i>${b} <b>${pc(T.books.buckets[b])}</b></span>`).join('')}</div>`;
-  s.appendChild(sh);watch(sh);
-  const R=['Κανένα','1 - 5','6 - 10','11 - 20','20+'],RL=['Κανένα','1–5','6–10','11–20','Πάνω από 20'];
-  const P23={'Κανένα':6.6,'1 - 5':49.2,'6 - 10':24,'11 - 20':11.1,'20+':9};
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Βιβλία που διάβασαν τους τελευταίους 12 μήνες','',legendTC(),bars(R.map((k,i)=>({l:RL[i],a:T.read[k],b:C.read[k]})))));
-  two.appendChild(card('Τότε και τώρα','Βιβλία τον χρόνο',history(R.map((k,i)=>({l:RL[i],v:{2014:O.read[k],2023:P23[k],2026:T.read[k]}})),[2014,2023,2026],{max:55})));
-  s.appendChild(two);
-  s.appendChild(card('Βιβλία στο σπίτι, 2023 και 2026','',history([['Έως 60','Έως 60',14.3],['60–200','61–200',31.1],['Πάνω από 200','Πάνω από 200',54.6]].map(([k,l,v23])=>({l,v:{2023:v23,2026:T.books.buckets2023[k]}})),[2023,2026],{max:70})));
+  const s=section('ta-vivlia-mou','Τα βιβλία μου','1 στους 4 έχετε διαβάσει την «Ελληνική Κλιματική Κρίση»',`Το 56% έχει διαβάσει τουλάχιστον ένα από τα βιβλία που έχω γράψει ή επιμεληθεί. Στο 241020 Club, είναι 2 στους 3.`,'«Ποια από τα παρακάτω τυχαία αναγνώσματα έχετε διαβάσει;»');
+  const L=[['Μια Ελληνική Κλιματική Κρίση','«Μια Ελληνική Κλιματική Κρίση»',2025],['10 Μεταρρυθμίσεις','«10 Μεταρρυθμίσεις που Άλλαξαν την Ελλάδα»',2021],['Φεβρουάριος','«Φεβρουάριος»',2012],['Το Μικρό Πάπιγκο','«Το Μικρό Πάπιγκο»',2025],['Πράγματα που σκέφτομαι στο ντους','«Πράγματα που σκέφτομαι στο ντους»',2014],['Lost & Found','«Lost & Found»',2017],['Αληθινές Ιστορίες','«Αληθινές Ιστορίες»',2011],['Πέρα από την Καταιγίδα','«Πέρα από την Καταιγίδα»',2006]];
+  const ol=h('ol',{class:'rank rv'},L.map(([k,t,y])=>`<li><span class="p">${pc(T.bk[k])}</span><span class="t">${t}${CLUB?`<small class="c">241020 Club: ${pc(C.bk[k])}</small>`:''}</span></li>`).join(''));
+  s.appendChild(ol);watch(ol);
+  s.appendChild(bigs([{v:pc(T.bk_3),n:Math.round(T.bk_3),f:'pct',l:`έχουν διαβάσει τουλάχιστον τρία από τα βιβλία μου (${nf(T.bk_3n)} άτομα)`,c:'cyan',club:pc(C.bk_3)},{v:nf(T.bk_all),l:T.bk_all===1?'άτομο ισχυρίζεται ότι έχει διαβάσει και τα οκτώ':'άτομα ισχυρίζονται ότι έχουν διαβάσει και τα οκτώ',c:'red'}]));
 }
 
-/* ---------- 08 my books ---------- */
+/* ---------- 08 devices ---------- */
 {
-  const s=section('ta-vivlia-mou',8,'Τα βιβλία μου','Η «Ελληνική Κλιματική Κρίση» στην κορυφή',`Το ${pc(T.bk_any)} έχει διαβάσει τουλάχιστον ένα από τα βιβλία της λίστας· στο 241020 Club, το ${pc(C.bk_any)}.`);
-  s.appendChild(q('«Ποια από τα παρακάτω τυχαία αναγνώσματα έχετε διαβάσει;»'));
-  const L={'Μια Ελληνική Κλιματική Κρίση':'«Μια Ελληνική Κλιματική Κρίση» · 2025','10 Μεταρρυθμίσεις':'«10 Μεταρρυθμίσεις που Άλλαξαν την Ελλάδα» · 2021','Φεβρουάριος':'«Φεβρουάριος» · 2012','Το Μικρό Πάπιγκο':'«Το Μικρό Πάπιγκο» · 2025','Πράγματα που σκέφτομαι στο ντους':'«Πράγματα που σκέφτομαι στο ντους» · 2014','Lost & Found':'«Lost & Found» · 2017','Αληθινές Ιστορίες':'«Αληθινές Ιστορίες» · 2011','Πέρα από την Καταιγίδα':'«Πέρα από την Καταιγίδα» · 2006'};
-  s.appendChild(card('','Μερίδιο όλων όσοι απάντησαν',legendTC(),bars(Object.keys(L).map(k=>({l:L[k],a:T.bk[k],b:C.bk[k]})))));
+  const s=section('syskeves','Συσκευές','Ένας στους επτά (!) έχει ηλεκτρικό αυτοκίνητο',`Ένα από τα πιο ενδιαφέροντα ευρήματα. Το 2023 το 5% αναγνωστών και αναγνωστριών είχαν ηλεκτρικό αυτοκίνητο (την ώρα που στο γενικό πληθυσμό το αντίστοιχο ποσοστό ήταν κάτω από 0,5%). Σήμερα έχει το 14% (έναντι 0,7% στο γενικό πληθυσμό). Βλέπουμε, ακόμα, την μείωση των desktops (κάτω από το 40% πλέον) αλλά και μια μικρή μείωση σε tablets και κονσόλες παιχνιδιών.${CLUB?` Στο 241020 Club, το ${pc(C.dev['Ηλεκτρικό αυτοκίνητο'])} έχει ηλεκτρικό αυτοκίνητο.`:''}`,'«Ποια από τα παρακάτω έχετε;»');
+  const P23={'Smartphone':98.3,'Laptop κομπιούτερ':94.5,'Tablet':60,'Smartwatch':45.4,'Desktop κομπιούτερ':45,'e-book reader':22.6,'Game console':22.4,'Ηλεκτρικό αυτοκίνητο':5.4,'Απλούστερο κινητό τηλέφωνο':3.8};
+  const K=[['Smartphone','Smartphone'],['Laptop κομπιούτερ','Laptop'],['Tablet','Tablet'],['Smartwatch','Smartwatch'],['Desktop κομπιούτερ','Υπολογιστής γραφείου',1],['e-book reader','E-book reader'],['Game console','Κονσόλα παιχνιδιών'],['Health/fitness tracker','Fitness tracker'],['Ηλεκτρικό αυτοκίνητο','Ηλεκτρικό αυτοκίνητο',1],['Απλούστερο κινητό τηλέφωνο','Απλό κινητό (όχι smartphone)']];
+  s.appendChild(table([{h:'2014',k:'old'},{h:'2023',k:'old'},{h:'2026',k:'now'},{h:'Club',k:'club'}],K.map(([k,l,hi])=>{const a=O.dev[k]??null,b=P23[k]??null,n=T.dev[k];return {l,hi,v:[a,b,n,C.dev[k]],chg:chgBadge(b,n)}}),{chg:'2023→2026'}));
+  s.appendChild(note('Η τελευταία στήλη δείχνει τη μεταβολή από το 2023 στο 2026, σε ποσοστιαίες μονάδες (π.χ. από 5% σε 14% = +9 μονάδες). Μεταβολές μικρότερες από 3 μονάδες εμφανίζονται με γκρι. Το fitness tracker δεν ήταν επιλογή το 2023.'));
 }
 
-/* ---------- 09 devices ---------- */
+/* ---------- 09 social ---------- */
 {
-  const s=section('syskeves',9,'Συσκευές','Ένας στους επτά έχει ηλεκτρικό αυτοκίνητο',`Το ${pc(T.dev['Ηλεκτρικό αυτοκίνητο'])} δηλώνει ηλεκτρικό αυτοκίνητο, από ${pc(5.4)} το 2023. Τα tablet και οι υπολογιστές γραφείου υποχωρούν.`);
-  s.appendChild(q('«Ποια από τα παρακάτω έχετε;»'));
-  const K=[['Smartphone','Smartphone',98.3],['Laptop κομπιούτερ','Laptop',94.5],['Tablet','Tablet',60],['Smartwatch','Smartwatch',45.4],['Desktop κομπιούτερ','Υπολογιστής γραφείου',45],['e-book reader','E-book reader',22.6],['Game console','Κονσόλα παιχνιδιών',22.4],['Health/fitness tracker','Fitness tracker',null],['Ηλεκτρικό αυτοκίνητο','Ηλεκτρικό αυτοκίνητο',5.4],['Απλούστερο κινητό τηλέφωνο','Απλό κινητό',3.8]];
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Σήμερα','',legendTC(),bars(K.map(([k,l])=>({l,a:T.dev[k],b:C.dev[k]})),{max:100})));
-  two.appendChild(card('Τότε και τώρα','',history(K.map(([k,l,v23])=>({l,v:{2014:O.dev[k]??null,2023:v23,2026:T.dev[k]}})),[2014,2023,2026],{max:100})));
-  s.appendChild(two);
-}
-
-/* ---------- 10 social ---------- */
-{
-  const s=section('social',10,'Social media','Το Twitter από το 56% στο 17%',`Το Facebook, που το 2014 χρησιμοποιούσαν σχεδόν εννέα στους δέκα, είναι σήμερα στο ${pc(T.apps.Facebook)}. Το Instagram ανέβηκε από ${pc(O.apps.Instagram)} σε ${pc(T.apps.Instagram)}.`);
-  s.appendChild(q('«Ποια από τα παρακάτω social media και messaging apps χρησιμοποιείτε τακτικά;»'));
-  const A=Object.keys(T.apps);
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Σήμερα','Μερίδιο όσων απάντησαν στην ερώτηση',legendTC(),bars(A.map(k=>({l:k==='Twitter'?'Twitter/X':k,a:T.apps[k],b:C.apps[k]})),{max:100})));
+  const s=section('social','Social media','Όχι πια Twitter',`Τα social media που χρησιμοποιούν οι αναγνώστες κι οι αναγνώστριες αλλάζουν αρκετά. Το 2014 σχεδόν 6 στους 10 χρησιμοποιούσαν το Twitter -πλέον λιγότεροι από 1 στους 5. Τότε, επίσης, σχεδόν 9 στους 10 χρησιμοποιούσαν Facebook· σήμερα λιγότεροι από 6 στους 10. Χρησιμοποιούν, βεβαίως, περισσότερο Instagram και LinkedIn. Αλλά η επόμενη ερώτηση δίνει και ένα ενδιαφέρον πλαίσιο για μια ευρύτερη αλλαγή στάσης.`,'«Ποια από τα παρακάτω social media και messaging apps χρησιμοποιείτε τακτικά;»');
   const P23={YouTube:74.6,Facebook:64.8,Instagram:64.6,LinkedIn:49.8,Twitter:47.6,TikTok:17.5,Reddit:12.3,Pinterest:11.3,Mastodon:1.5,Snapchat:.6};
-  const HK=['Facebook','Instagram','YouTube','LinkedIn','Twitter','TikTok','Reddit','Pinterest'];
-  two.appendChild(card('Τότε και τώρα','',history(HK.map(k=>({l:k==='Twitter'?'Twitter/X':k,v:{2014:['YouTube','Reddit','TikTok'].includes(k)?null:O.apps[k],2023:P23[k],2026:T.apps[k]}})),[2014,2023,2026],{max:100}),note('Το 2014 και το 2023 η λίστα δεν περιείχε εφαρμογές μηνυμάτων· το YouTube δεν ήταν επιλογή το 2014.')));
-  s.appendChild(two);
+  const O14={Facebook:O.apps.Facebook,Twitter:O.apps.Twitter,Instagram:O.apps.Instagram,LinkedIn:O.apps.LinkedIn,Pinterest:O.apps.Pinterest};
+  const K=Object.keys(T.apps);
+  s.appendChild(table([{h:'2014',k:'old'},{h:'2023',k:'old'},{h:'2026',k:'now'},{h:'Club',k:'club'}],K.map(k=>{const a=O14[k]??null,b=P23[k]??null,n=T.apps[k];return {l:k==='Twitter'?'Twitter / X':k,hi:['Twitter','Facebook','Instagram'].includes(k),v:[a,b,n,T.apps[k]===undefined?null:C.apps[k]],chg:chgBadge(b,n)}}),{chg:'2023→2026'}));
+  s.appendChild(note('Η τελευταία στήλη δείχνει τη μεταβολή από το 2023 στο 2026, σε ποσοστιαίες μονάδες (π.χ. από 48% σε 17% = −31 μονάδες). Μεταβολές μικρότερες από 3 μονάδες εμφανίζονται με γκρι. Το 2014 και το 2023 η λίστα δεν περιείχε εφαρμογές μηνυμάτων (Viber, WhatsApp, Messenger, Signal) ούτε το BlueSky· το YouTube δεν ήταν επιλογή το 2014.'));
 }
 
-/* ---------- 11 phone ---------- */
+/* ---------- 10 phone ---------- */
 {
-  const s=section('kinito',11,'Κινητό','Δύο στους τρεις θέλουν να κοιτάζουν λιγότερο το κινητό',`Το ${pc(T.phone_less['Ναι'])} θα ήθελε να χρησιμοποιεί λιγότερο το κινητό του. Οι Millennials το θέλουν περισσότερο (${pc(T.phone_by_gen.Millennials)}), οι Boomers λιγότερο (${pc(T.phone_by_gen.Boomers)}). Οι γυναίκες περισσότερο από τους άνδρες.`);
-  s.appendChild(q('«Θα θέλατε να χρησιμοποιείτε το κινητό σας τηλέφωνο λιγότερο από ό,τι το χρησιμοποιείτε τώρα;»'));
-  s.appendChild(bigs([{v:pc(T.phone_less['Ναι']),n:T.phone_less['Ναι'],f:'pct',l:'απαντούν «ναι», σύνολο',c:'pur'},{v:pc(C.phone_less['Ναι']),n:C.phone_less['Ναι'],f:'pct',l:'απαντούν «ναι», 241020 Club',c:'red'}]));
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Ανά γενιά','Απαντούν «ναι»',legendTC(),bars(['Millennials','Gen X','Boomers'].map(g=>({l:g,a:T.phone_by_gen[g],b:C.phone_by_gen[g]})),{max:100})));
-  two.appendChild(card('Ανά φύλο','Απαντούν «ναι»',legendTC(),bars(['Γυναίκα','Άνδρας'].map(g=>({l:g==='Γυναίκα'?'Γυναίκες':'Άνδρες',a:T.phone_by_gender[g],b:C.phone_by_gender[g]})),{max:100})));
-  s.appendChild(two);
-  s.appendChild(note('Gen Z και Silent δεν εμφανίζονται χωριστά, επειδή απάντησαν λιγότεροι από 15.'));
+  const s=section('kinito','Κινητό','2 στους 3 θέλουν να κοιτάζουν λιγότερο το κινητό',`Σχεδόν καθολικό, πια (ειδικότερα στους millennials και τις γυναίκες). Θέλουμε λιγότερη ώρα στην οθόνη.`,'«Θα θέλατε να χρησιμοποιείτε το κινητό σας τηλέφωνο λιγότερο από ό,τι το χρησιμοποιείτε τώρα;»');
+  s.appendChild(bigs([{v:pc(T.phone_less['Ναι']),n:Math.round(T.phone_less['Ναι']),f:'pct',l:'απαντούν «ναι»',c:'pur',club:pc(C.phone_less['Ναι'])}]));
+  const tw=h('div',{class:'two'});
+  tw.appendChild(card('Ανά γενιά','Απαντούν «ναι»',bigs([
+    {v:pc(T.phone_by_gen.Millennials),l:'Millennials',c:'cyan',club:CLUB?pc(C.phone_by_gen.Millennials):null},
+    {v:pc(T.phone_by_gen['Gen X']),l:'Gen X',c:'pur',club:CLUB?pc(C.phone_by_gen['Gen X']):null},
+    {v:pc(T.phone_by_gen.Boomers),l:'Boomers',c:'red',club:CLUB?pc(C.phone_by_gen.Boomers):null}])));
+  tw.appendChild(card('Ανά φύλο','Απαντούν «ναι»',bigs([
+    {v:pc(T.phone_by_gender['Γυναίκα']),l:'Γυναίκες',c:'red',club:CLUB?pc(C.phone_by_gender['Γυναίκα']):null},
+    {v:pc(T.phone_by_gender['Άνδρας']),l:'Άνδρες',c:'pur',club:CLUB?pc(C.phone_by_gender['Άνδρας']):null}])));
+  tw.querySelectorAll('.bigs').forEach(b=>b.style.gridTemplateColumns='repeat(auto-fit,minmax(130px,1fr))');
+  s.appendChild(tw);
 }
 
-/* ---------- 12 price ---------- */
+/* ---------- 11 price ---------- */
 {
   const m=T.money,mc=C.money;
-  const s=section('timi',12,'Social media','Πόσα θέλετε για να τα κλείσετε για έναν χρόνο;',`Η διάμεση απάντηση είναι <b>${eur(m.median)}</b>· στο 241020 Club, <b>${eur(mc.median)}</b>. Το ${pc(m.zero)} θα τα έκλεινε χωρίς αντάλλαγμα, ενώ το ${pc(T.money_cat.refuse)} δεν θα τα έκλεινε για κανένα ποσό.`);
-  s.appendChild(q('«Για ποιο χρηματικό αντάλλαγμα θα δεχόσασταν να σταματήσετε τελείως να χρησιμοποιείτε τα social media για ένα χρόνο;»'));
-  s.appendChild(bigs([{v:eur(m.median),n:m.median,f:'eur',l:'διάμεση απάντηση, σύνολο',c:'pur'},{v:eur(mc.median),n:mc.median,f:'eur',l:'διάμεση απάντηση, 241020 Club',c:'red'},{v:pc(m.zero),n:m.zero,f:'pct',l:'θα τα έκλειναν για 0 €',c:'cyan'},{v:pc(T.money_cat.nosocial),l:'δηλώνουν ότι δεν χρησιμοποιούν social media'}]));
+  const s=section('timi','Το τίμημα','Πόσα λεφτά θέλετε για κλείσετε τα social media για έναν χρόνο;',`Η διάμεση απάντηση είναι <b>${eur(m.median)}</b>. 1 στους 7 θα τα έκλεινε και χωρίς κανένα αντάλλαγμα· ${pc(T.money_cat.refuse)} δεν θα τα έκλειναν για κανένα ποσό.${CLUB?` Στο 241020 Club η διάμεση απάντηση είναι ${eur(mc.median)}.`:''}`,'«Για ποιο χρηματικό αντάλλαγμα θα δεχόσασταν να σταματήσετε τελείως να χρησιμοποιείτε τα social media για ένα χρόνο;»');
+  s.appendChild(bigs([{v:eur(m.median),n:m.median,f:'eur',l:'η διάμεση απάντηση',c:'pur',club:eur(mc.median)},{v:pc(m.zero),n:Math.round(m.zero),f:'pct',l:'θα τα έκλειναν και για 0 €',c:'cyan',club:pc(mc.zero)},{v:pc(m.buckets['1 εκατ. € και άνω']),n:Math.round(m.buckets['1 εκατ. € και άνω']),f:'pct',l:'ζητούν 1 εκατομμύριο ή περισσότερα',c:'red',club:pc(mc.buckets['1 εκατ. € και άνω'])}]));
   const B=Object.keys(m.buckets);
-  s.appendChild(card('Τι ποσό ζητάτε','Μερίδιο όσων έδωσαν ποσό',legendTC(),bars(B.map(k=>({l:k,a:m.buckets[k],b:mc.buckets[k]})))));
-  s.appendChild(note(`Ο μέσος όρος (${eur(m.mean)}) δεν λέει πολλά: μία απάντηση ζητά 5 δισεκατομμύρια. Χωρίς το ακριβότερο 5% των απαντήσεων ο μέσος όρος είναι ${eur(m.mean_trim)}. Το 2023 είχε δημοσιευτεί μέσος όρος 309.000 €.`));
+  s.appendChild(card('Τι ποσό ζητάτε','Μερίδιο όσων έδωσαν ποσό',table([{h:'2026',k:'now'},{h:'241020 Club',k:'club'}],B.map(k=>({l:k,v:[m.buckets[k],mc.buckets[k]]})))));
 }
 
-/* ---------- 13 books vs social ---------- */
+/* ---------- 12 books x social ---------- */
 {
-  const s=section('vivlia-social',13,'Συσχέτιση','Όσο περισσότερα βιβλία στο σπίτι, τόσο πιο εύκολα θα έκλειναν τα social media',`Το μερίδιο όσων θα τα έκλειναν δωρεάν (ή για 1 €) ανεβαίνει σταθερά με τον αριθμό των βιβλίων στο σπίτι: από ${pc(T.by_books['Έως 60'].free)} σε όσους έχουν έως 60 βιβλία, σε ${pc(T.by_books['Πάνω από 1.000'].free)} σε όσους έχουν πάνω από 1.000. Η συνολική συσχέτιση είναι ασθενής αλλά στατιστικά σημαντική (ρ = ${nf(T.corr.rho,2)}).`);
-  const BB=Object.keys(T.by_books);
-  const two=h('div',{class:'two'});
-  two.appendChild(card('Θα τα έκλειναν για 0 ή 1 €','Ανά αριθμό βιβλίων στο σπίτι, μερίδιο όσων έδωσαν ποσό',legendTC(),bars(BB.map(k=>({l:k+' βιβλία',a:T.by_books[k].free,b:C.by_books[k].free})),{max:35})));
-  const R=['Κανένα','1 - 5','6 - 10','11 - 20','20+'],RL=['Κανένα','1–5','6–10','11–20','Πάνω από 20'];
-  two.appendChild(card('Διάμεση τιμή ανά βιβλία που διάβασαν','Τους τελευταίους 12 μήνες, σύνολο',bars(R.map((k,i)=>({l:RL[i]+' βιβλία',a:T.by_read[k].money_median})),{fmt:eur,club:false})));
-  s.appendChild(two);
-  // scatter
-  const W=1000,H=420,ml=70,mb=40,xr=[Math.log10(5),Math.log10(15000)],yr=[-0.5,Math.log10(6e9)];
-  const sx=v=>ml+(Math.log10(Math.max(v,5))-xr[0])/(xr[1]-xr[0])*(W-ml-10);
-  const sy=v=>{const l=v<1?-0.25+((v*7919)%1)*0.2-0.1:Math.log10(v);return (H-mb)-(l-yr[0])/(yr[1]-yr[0])*(H-mb-10)};
-  let g='';[1,10,100,1e3,1e4,1e5,1e6,1e7,1e8,1e9].forEach(v=>{const y=sy(v);g+=`<line x1="${ml}" x2="${W}" y1="${y}" y2="${y}" stroke="${COL.faint}" stroke-opacity=".35"/><text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="${12*FS}" fill="${COL.muted}">${v>=1e9?'1 δισ.':v>=1e6?nf(v/1e6)+' εκατ.':nf(v)} €</text>`});
-  g+=`<text x="${ml-8}" y="${sy(0)+4}" text-anchor="end" font-size="${12*FS}" fill="${COL.muted}">0 €</text>`;
-  [10,100,1000,10000].forEach(v=>{const x=sx(v);g+=`<line x1="${x}" x2="${x}" y1="10" y2="${H-mb}" stroke="${COL.faint}" stroke-opacity=".35"/><text x="${x}" y="${H-mb+20}" text-anchor="middle" font-size="${12*FS}" fill="${COL.muted}">${nf(v)}</text>`});
-  g+=`<text x="${W}" y="${H-4}" text-anchor="end" font-size="${12.5*FS}" font-weight="700" fill="${COL.fg}">βιβλία στο σπίτι →</text>`;
-  let dots='';X.scatter.forEach(([b,v],i)=>{const jx=((i*2654435761)%1000)/1000-.5;dots+=`<circle cx="${(sx(b)+jx*10).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4" fill="${COL.pur}" fill-opacity=".38" class="sd" style="opacity:${STATIC?1:0};transition:opacity .5s ${Math.round(i*2)}ms"/>`});
-  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Βιβλία στο σπίτι και τιμή για τα social media">${g}${dots}</svg>`;
-  const c=card('Κάθε απάντηση','Βιβλία στο σπίτι (οριζόντια) και ποσό που ζητούν (κάθετα), λογαριθμικές κλίμακες, σύνολο',svg);c.classList.add('rv');s.appendChild(c);
-  watch(c,()=>c.querySelectorAll('.sd').forEach(d=>d.style.opacity=1));
+  const s=section('vivlia-social','Βιβλία και social media','Όσο περισσότερα βιβλία στο σπίτι, τόσο πιο εύκολα κλείνουν τα social media',`Γιατί κάνουμε και crosstabulations στα δεδομένα, δεν τα αφήνουμε έτσι. Από όσες και όσους έχουν λιγότερα από 60 βιβλία στο σπίτι, 1 στους 13 θα έκλεινε τα social media δωρεάν. Από όσες και όσους έχουν πάνω από 1.000 βιβλία, 1 στους 4. Είναι ένα αντίδοτο.`);
+  const BB=Object.keys(T.by_books),LB=['Έως 60','61 έως 200','201 έως 500','501 έως 1.000','Πάνω από 1.000'];const mx=30;
+  const box=h('div',{class:'card rv'});
+  box.innerHTML=`<h3>Θα τα έκλειναν για 0 ή 1 €</h3><p class="sub">Ανάλογα με τα βιβλία που έχουν στο σπίτι</p><div class="cols5">${BB.map(k=>`<div class="col5"><span class="v">${pc(T.by_books[k].free)}${CLUB?`<small>Club: ${pc(C.by_books[k].free)}</small>`:''}</span><i data-h="${T.by_books[k].free/mx*100}"></i></div>`).join('')}</div><div class="labs5">${LB.map(l=>`<div>${l}<small>βιβλία</small></div>`).join('')}</div>`;
+  s.appendChild(box);const go=()=>box.querySelectorAll('.col5 i').forEach((i,k)=>{i.style.transitionDelay=k*90+'ms';i.style.height=i.dataset.h+'%'});watch(box,go);if(STATIC)go();
+  s.appendChild(note(`Μερίδιο όσων έδωσαν ποσό. Η συσχέτιση σε όλο το δείγμα είναι ασθενής αλλά στατιστικά σημαντική (Spearman ρ = ${nf(T.corr.rho,2)}, ${nf(T.corr.n)} απαντήσεις).`));
 }
 
-/* ---------- 14 kids ---------- */
+/* ---------- 13 kids ---------- */
 {
-  const s=section('paidia',14,'Παιδιά','Δύο στους τρεις έχουν παιδιά',`Ένας στους πέντε δεν έχει και δεν θέλει να κάνει. Στους Millennials, ένας στους τέσσερις δεν έχει ακόμη αλλά θέλει.`);
-  s.appendChild(q('«Έχετε παιδιά;»'));
-  const K=['Ναι','Όχι, αλλά θέλω να κάνω κάποτε','Όχι, και δεν θέλω'];
-  s.appendChild(stackGroup([{l:'Σύνολο',p:K.map(k=>T.kids[k])},{l:'241020 Club',p:K.map(k=>C.kids[k])},{l:'Millennials',p:K.map(k=>T.kids_by_gen.Millennials[k])},{l:'Gen X',p:K.map(k=>T.kids_by_gen['Gen X'][k])},{l:'Boomers',p:K.map(k=>T.kids_by_gen.Boomers[k])}],['Ναι','Όχι, αλλά θέλω κάποτε','Όχι, και δεν θέλω'],[COL.pur,COL.mint,COL.red]));
-  s.appendChild(note('Οι γενιές αφορούν το σύνολο των απαντήσεων.'));
+  const s=section('paidia','Παιδιά','2 στους 3 έχουν παιδιά',`Ένας στους πέντε δεν έχει και δεν θέλει να κάνει. Από τους Millennials, ένας στους τέσσερις δεν έχει ακόμη, αλλά θέλει.`,'«Έχετε παιδιά;»');
+  s.appendChild(bigs([{v:pc(T.kids['Ναι']),n:Math.round(T.kids['Ναι']),f:'pct',l:'έχουν παιδιά',c:'pur',club:pc(C.kids['Ναι'])},{v:pc(T.kids['Όχι, αλλά θέλω να κάνω κάποτε']),n:Math.round(T.kids['Όχι, αλλά θέλω να κάνω κάποτε']),f:'pct',l:'δεν έχουν, αλλά θέλουν κάποτε',c:'green',club:pc(C.kids['Όχι, αλλά θέλω να κάνω κάποτε'])},{v:pc(T.kids['Όχι, και δεν θέλω']),n:Math.round(T.kids['Όχι, και δεν θέλω']),f:'pct',l:'δεν έχουν και δεν θέλουν',c:'red',club:pc(C.kids['Όχι, και δεν θέλω'])}]));
 }
 
-/* ---------- 15 channels ---------- */
+/* ---------- 14 channels ---------- */
 {
-  const s=section('pou-me-diavazete',15,'Πού με διαβάζετε','Το newsletter παραμένει η κύρια πόρτα',`Το ${pc(T.ch['Newsletter «Προσπαθώ να καταλάβω τι συμβαίνει»'])} με διαβάζει στο εβδομαδιαίο newsletter και σχεδόν οι μισοί στο kathimerini.gr.`);
-  s.appendChild(q('«Σε ποια από τα παρακάτω μέρη διαβάζετε/παρακολουθείτε αυτά που γράφω/φτιάχνω;»'));
+  const s=section('pou-me-diavazete','Πού με διαβάζετε','Εκεί που βρισκόμαστε',`Σχεδόν όλες και όλοι στο εβδομαδιαίο newsletter (προφανώς) και σχεδόν οι μισοί στο kathimerini.gr.${CLUB?` Στο 241020 Club, το ${pc(C.ch['kathimerini.gr'])} διαβάζει στο kathimerini.gr.`:''}`,'«Σε ποια από τα παρακάτω μέρη διαβάζετε/παρακολουθείτε αυτά που γράφω/φτιάχνω;»');
   const K=Object.keys(T.ch);
-  s.appendChild(card('','Μερίδιο των απαντήσεων',legendTC(),bars(K.map(k=>({l:k,a:T.ch[k],b:C.ch[k]})),{max:100})));
+  s.appendChild(table([{h:'2026',k:'now'},{h:'241020 Club',k:'club'}],K.map(k=>({l:k,v:[T.ch[k],C.ch[k]]}))));
 }
 
-/* ---------- 16 club ---------- */
-{
-  const s=section('club',16,'241020 Club','Τι ξεχωρίζει τα μέλη',`Το ${pc(T.member['Ναι'])} όσων απάντησαν δηλώνει μέλος του 241020 Club. Το ${pc(C.attended['Ναι'])} των μελών που απάντησαν την πρώτη μέρα έχει έρθει σε κάποια συνάντηση.`);
-  s.appendChild(q('«Είστε μέλος του 241020 Club;» · «Έχετε συμμετάσχει ποτέ ως τώρα σε κάποια από τις συναντήσεις του 241020 Club;»'));
-  const rows=[
-    ['Ζουν στο εξωτερικό',T.region['Εξωτερικό'],C.region['Εξωτερικό']],
-    ['Πτυχίο από ξένο πανεπιστήμιο',T.foreign_degree,C.foreign_degree],
-    ['Μεταπτυχιακό ή διδακτορικό',T.postgrad,C.postgrad],
-    ['Χρησιμοποιούν WhatsApp',T.apps.WhatsApp,C.apps.WhatsApp],
-    ['Χρησιμοποιούν LinkedIn',T.apps.LinkedIn,C.apps.LinkedIn],
-    ['Έχουν e-book reader',T.dev['e-book reader'],C.dev['e-book reader']],
-    ['Έχουν κονσόλα παιχνιδιών',T.dev['Game console'],C.dev['Game console']],
-    ['Διάβασαν τη «Μια Ελληνική Κλιματική Κρίση»',T.bk['Μια Ελληνική Κλιματική Κρίση'],C.bk['Μια Ελληνική Κλιματική Κρίση']],
-    ['Θέλουν λιγότερο κινητό',T.phone_less['Ναι'],C.phone_less['Ναι']],
-    ['Άνδρες',T.gender['Άνδρας'],C.gender['Άνδρας']],
-    ['Έχουν παιδιά',T.kids['Ναι'],C.kids['Ναι']],
-    ['Συνταξιούχοι',T.occ['Συνταξιούχος'],C.occ['Συνταξιούχος']],
-  ].sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]));
-  const mob=FS>1,W=mob?400:1000,rh=mob?62:40,H=rows.length*rh+30,L0=mob?44:360,sx=v=>L0+v/100*(W-L0-(mob?30:60));
-  let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="0" y2="${H-24}" stroke="${COL.grid||'#ececf0'}" stroke="#ececf0"/><text x="${sx(v)}" y="${H-6}" text-anchor="middle" font-size="${12}" fill="${COL.muted}">${v}%</text>`});
-  rows.forEach(([l,a,b],i)=>{const y=i*rh+rh/2+(mob?10:0);const up=b>a;
-    g+=`<text x="0" y="${mob?y-16:y+5}" font-size="${15}">${l}</text><line class="db" x1="${sx(a)}" x2="${sx(STATIC?b:a)}" data-x2="${sx(b)}" y1="${y}" y2="${y}" stroke="${COL.faint}" stroke-width="3" style="transition:all 1.1s var(--ease) ${i*70}ms"/>
-    <circle cx="${sx(a)}" cy="${y}" r="7" fill="${COL.pur}"/><circle class="dc" cx="${sx(STATIC?b:a)}" data-x="${sx(b)}" cy="${y}" r="7" fill="${COL.red}" style="transition:all 1.1s var(--ease) ${i*70}ms"/>
-    <text x="${sx(a)+(up?-12:12)}" y="${y+4.5}" text-anchor="${up?'end':'start'}" font-size="${12.5}" font-weight="700" fill="${COL.pur}">${pc(a)}</text>
-    <text class="dl" x="${sx(b)+(up?12:-12)}" y="${y+4.5}" text-anchor="${up?'start':'end'}" font-size="${12.5}" font-weight="700" fill="${COL.red}" style="opacity:${STATIC?1:0};transition:opacity .5s ${900+i*70}ms">${pc(b)}</text>`});
-  const svgD=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Διαφορές μελών και συνόλου">${g}</svg>`;
-  const wrap=h('div',{style:'overflow-x:auto'});wrap.innerHTML=svgD;
-  const c=card('Μέλη του Club και σύνολο','Ταξινομημένα από τη μεγαλύτερη διαφορά',`<div class="lgd"><span><i class="dt" style="background:var(--pur)"></i>Σύνολο</span><span><i class="dt" style="background:var(--red)"></i>241020 Club</span></div>`,wrap);c.classList.add('rv');s.appendChild(c);
-  watch(c,()=>{c.querySelectorAll('.db').forEach(l=>l.setAttribute('x2',l.dataset.x2));c.querySelectorAll('.dc').forEach(d=>d.setAttribute('cx',d.dataset.x));c.querySelectorAll('.dl').forEach(t=>t.style.opacity=1)});
-  s.appendChild(bigs([{v:eur(T.money.median),l:'διάμεση τιμή για να κλείσουν τα social media, σύνολο',c:'pur'},{v:eur(C.money.median),l:'το ίδιο, 241020 Club',c:'red'},{v:nf(T.books.median),l:'βιβλία στο σπίτι, σύνολο',c:'pur'},{v:nf(C.books.median),l:'βιβλία στο σπίτι, 241020 Club',c:'red'}]));
+/* ---------- 15 club (detailed version only) ---------- */
+if(CLUB){
+  const s=section('club','241020 Club','Τι ξεχωρίζει τα μέλη',`Το ${pc(T.member['Ναι'])} όσων απάντησαν δηλώνει μέλος του 241020 Club. Από τα μέλη, το ${pc(T.attended_members)} λέει ότι έχει έρθει σε κάποια συνάντηση.`,'«Είστε μέλος του 241020 Club;» · «Έχετε συμμετάσχει ποτέ ως τώρα σε κάποια από τις συναντήσεις του 241020 Club;»');
+  s.appendChild(bigs([{v:pc(T.member['Ναι']),n:Math.round(T.member['Ναι']),f:'pct',l:'δηλώνουν μέλη του 241020 Club',c:'red'},{v:pc(T.attended_members),n:Math.round(T.attended_members),f:'pct',l:'των μελών λένε ότι έχουν συμμετάσχει σε κάποια συνάντηση του 241020 Club',c:'pur'}]));
+  const rows=[['Ζουν στο εξωτερικό',T.region['Εξωτερικό'],C.region['Εξωτερικό']],['Πτυχίο από ξένο πανεπιστήμιο',T.foreign_degree,C.foreign_degree],['Μεταπτυχιακό ή διδακτορικό',T.postgrad,C.postgrad],['Χρησιμοποιούν WhatsApp',T.apps.WhatsApp,C.apps.WhatsApp],['Χρησιμοποιούν LinkedIn',T.apps.LinkedIn,C.apps.LinkedIn],['Έχουν e-book reader',T.dev['e-book reader'],C.dev['e-book reader']],['Έχουν κονσόλα παιχνιδιών',T.dev['Game console'],C.dev['Game console']],['Διάβασαν την «Ελληνική Κλιματική Κρίση»',T.bk['Μια Ελληνική Κλιματική Κρίση'],C.bk['Μια Ελληνική Κλιματική Κρίση']],['Θέλουν λιγότερο κινητό',T.phone_less['Ναι'],C.phone_less['Ναι']],['Άνδρες',T.gender['Άνδρας'],C.gender['Άνδρας']],['Συνταξιούχοι',T.occ['Συνταξιούχος'],C.occ['Συνταξιούχος']]].sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1]));
+  const db=h('div',{class:'db'});
+  db.innerHTML=`<div class="keyrow"><span><i style="background:var(--pur);border-radius:50%"></i>Σύνολο</span><span><i style="background:var(--red);border-radius:50%"></i>241020 Club</span></div>`+rows.map(([l,a,b])=>{const lo=Math.min(a,b),hi=Math.max(a,b),up=b>a;const L=v=>`calc(${v}% * .82 + 13%)`;
+    return `<div class="dbr"><div class="l">${l}</div><div class="tr"><div class="ax"></div><div class="ln" style="left:${L(lo)};width:calc(${hi-lo}% * .86)"></div><div class="d" style="left:${L(a)};background:var(--pur)"><em style="${up?'right:22px':'left:22px'};color:var(--pur)">${pc(a)}</em></div><div class="d" style="left:${L(b)};background:var(--red)"><em style="${up?'left:22px':'right:22px'};color:var(--red)">${pc(b)}</em></div></div></div>`}).join('');
+  s.appendChild(card('Μέλη και σύνολο','Ταξινομημένα από τη μεγαλύτερη διαφορά',db));
 }
+
+$('#f1').innerHTML=`Η έρευνα έγινε με φόρμα Google από τις 20 έως τις 27 Νοεμβρίου 2026 και απάντησαν ${nf(T.n)} αναγνώστες του newsletter και μέλη του 241020 Club. Δεν πρόκειται για αντιπροσωπευτικό δείγμα του πληθυσμού, αλλά για όσους επέλεξαν να απαντήσουν.${CLUB?' Το δείγμα «241020 Club» είναι οι 273 απαντήσεις της πρώτης μέρας, όταν η φόρμα είχε σταλεί μόνο στα μέλη· περιλαμβάνονται και στο σύνολο.':''}`;
 
 /* ---------- word cloud ---------- */
 function cloud(){
-  const svg=$('#cloud');if(!svg)return;const W=Math.max(300,svg.parentNode.clientWidth-32),H=Math.round(Math.max(320,Math.min(560,W*0.55)));
+  const svg=$('#cloud');if(!svg)return;
+  const W=Math.max(320,svg.parentNode.clientWidth),mob=W<560,H=Math.round(mob?W*1.05:Math.min(620,W*0.56));
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const GC={ath:COL.pur,the:COL.cyan,gr:COL.green,eu:COL.red,am:COL.fg,ot:'#9b6a00'};
+  const words=T.places.filter(p=>p[1]>=2);const mx=words[0][1];
+  const fmin=mob?15:17,fmax=mob?64:112;
+  const fs=c=>Math.round(fmin+(fmax-fmin)*Math.pow((c-2)/(mx-2),0.42));
   const ctx=document.createElement('canvas').getContext('2d');
-  const att=new Set(["Άλιμος", "Αίγινα", "Αγία Παρασκευή", "Αθήνα", "Αιγάλεω", "Αυλώνας", "Βάρκιζα", "Βούλα", "Βριλήσσια", "Γαλάτσι", "Γλυφάδα", "Διόνυσος", "Ζωγράφου", "Ηλιούπολη", "Κηφισιά", "Κορωπί", "Λαγονήσι", "Μαρκόπουλο", "Μαρούσι", "Μελίσσια", "Μοσχάτο", "Νέα Ερυθραία", "Νέα Ιωνία", "Νέα Μάκρη", "Νέα Σμύρνη", "Νέο Ψυχικό", "Πέραμα", "Παιανία", "Παλαιό Φάληρο", "Παπάγου", "Πειραιάς", "Περιστέρι", "Πετρούπολη", "Πεύκη", "Πόρτο Ράφτη", "Φάληρο", "Χαλάνδρι", "Χολαργός", "Ωρωπός"]),th=new Set(['Θεσσαλονίκη','Νέοι Επιβάτες','Νεάπολη','Λαγκαδίκια']);
-  const abroad=new Set(["Άμστερνταμ", "Άναλονγκ", "Ένφιλντ", "Όσλο", "Ώστιν", "Αμβέρσα", "Αμβούργο", "Αμμόχωστος", "Αν Άρμπορ", "Αϊντχόφεν", "Βίντερτουρ", "Βαρκελώνη", "Βαρσοβία", "Βερολίνο", "Βρυξέλλες", "Βόννη", "Γένοβα", "Γενεύη", "Γκουαδιάρο", "Γουέλινγκτον", "Γουόρινγκτον", "Δουβλίνο", "Εδιμβούργο", "Ες-συρ-Αλζέτ", "Εύβοια", "Ζυρίχη", "Θεσσαλονίκη", "Κάνσας Σίτι", "Κέιμπριτζ", "Καρλσρούη", "Κοπεγχάγη", "Λάρνακα", "Λέτσε", "Λίνκολν", "Λεμεσός", "Λευκωσία", "Λονδίνο", "Λουβέν", "Λουκέρνη", "Λουξεμβούργο", "Λυών", "Μάαστριχτ", "Μάλμε", "Μάντσεστερ", "Μιλάνο", "Μπάντεν", "Μπαγιαμόν", "Μπανγκί", "Μπρίστολ", "Μπρατισλάβα", "Μπρισμπέιν", "Μόναχο", "Μόστα", "Νέα Υόρκη", "Ναγκασάκι", "Νιου Ουέστμινστερ", "Νιούμπερι", "Ντάντολκ", "Ντάραμ", "Ντέιτον", "Ντίσελντορφ", "Ντελφτ", "Ντουμπάι", "Ντόχα", "Νυρεμβέργη", "Νότιγχαμ", "Ομπόν", "Οτάβα", "Ουάσιγκτον", "Ουμέα", "Ουτρέχτη", "Παλμ Μπιτς", "Παρίσι", "Πόζναν", "Ρεκάνζ", "Ρότερνταμ", "Ρώμη", "Σάρεϊ", "Σέφιλντ", "Σίδνεϊ", "Σαν Ντιέγκο", "Σεβίλλη", "Σιάτλ", "Σικάγο", "Σο", "Στοκχόλμη", "Τρόμσο", "Τσατανούγκα", "Τσουγκ", "Τόκιο", "Υόρκη", "Φιλαδέλφεια", "Φρανκφούρτη", "Χάγη", "Χίρστχαλ", "Χιούστον", "Χόλμπεκ"]);
-  const words=Object.entries(T.places);const mx=words[0][1];
-  const k=W/1000;
-  const fs=c=>Math.max(10,Math.round((11+Math.sqrt(c/mx)*(W<520?62:96))*Math.min(1,k+.15)));
-  const placed=[];let out='';
-  const hit=(a)=>placed.some(b=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y);
-  words.forEach(([w,c],i)=>{
-    const f=fs(c),wt=c>=5?800:c>=2?600:400;ctx.font=`${wt} ${f}px Geologica, system-ui, sans-serif`;
-    const tw=ctx.measureText(w).width,th_=f*0.82;
-    let ok=null;
-    for(let t=0;t<2400;t+=1){const r=2.2*Math.sqrt(t)*3,a=t*0.42;const x=W/2+r*Math.cos(a)*1.55-tw/2,y=H/2+r*Math.sin(a)-th_/2;
-      const box={x:x-2,y:y-2,w:tw+4,h:th_+4};if(x<0||y<0||x+tw>W||y+th_>H)continue;if(!hit(box)){ok=box;break}}
-    if(!ok)return;placed.push(ok);
-    const col=att.has(w)?COL.pur:th.has(w)?COL.cyan:abroad.has(w)?COL.red:COL.mintd;
-    out+=`<text x="${(ok.x+2).toFixed(1)}" y="${(ok.y+2+th_*0.98).toFixed(1)}" font-size="${f}" font-weight="${wt}" fill="${col}" style="opacity:${STATIC||svg.dataset.shown?1:0};transform:${STATIC||svg.dataset.shown?'none':'scale(.6)'};transition-delay:${Math.min(i*8,900)}ms"><title>${w}: ${c}</title>${w}</text>`;
+  const placed=[];let out='';const pad=mob?5:8;
+  const hit=b=>placed.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
+  words.forEach(([w,c,g],i)=>{
+    const f=fs(c),wt=c>=10?800:c>=4?700:600;ctx.font=`${wt} ${f}px Geologica, system-ui, sans-serif`;
+    const tw=ctx.measureText(w).width,th=f*0.78;let ok=null;
+    for(let t=0;t<6000;t++){const a=t*0.18,r=1.6*a;const x=W/2+r*Math.cos(a)*(mob?1:1.7)-tw/2,y=H/2+r*Math.sin(a)*0.9-th/2;
+      if(x<2||y<2||x+tw>W-2||y+th>H-2)continue;const b={x:x-pad,y:y-pad,w:tw+2*pad,h:th+2*pad};if(!hit(b)){ok={x,y};placed.push(b);break}}
+    if(!ok)return;
+    out+=`<g class="w"><text x="${ok.x.toFixed(1)}" y="${(ok.y+th).toFixed(1)}" font-size="${f}" font-weight="${wt}" fill="${GC[g]}" style="transition-delay:${STATIC?0:Math.min(i*25,1200)}ms"><title>${w}: ${c} απαντήσεις</title>${w}</text></g>`;
   });
   svg.innerHTML=out;
 }
-const cl=$('#cloud');
-document.fonts&&document.fonts.ready?document.fonts.ready.then(cloud):cloud();
-watch(cl.parentNode,()=>{cl.dataset.shown=1;requestAnimationFrame(()=>cl.querySelectorAll('text').forEach(t=>{t.style.opacity=1;t.style.transform='none'}))});
-let cw0=0;new ResizeObserver(()=>{const w=cl.parentNode.clientWidth;if(Math.abs(w-cw0)>20){cw0=w;cloud()}}).observe(cl.parentNode);
+const cl=$('#cloud');(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(cloud);
+if(STATIC)cl.classList.add('in');
+let cw0=0;new ResizeObserver(()=>{const w=cl.parentNode.clientWidth;if(Math.abs(w-cw0)>24){cw0=w;cloud()}}).observe(cl.parentNode);
 
-/* hero letters */
+
+/* uppercase labels carry no accents in Greek */
+const deacc=()=>document.querySelectorAll('.kicker,.eyebrow span,table.t th').forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue.normalize('NFD').replace(/\u0301/g,'').normalize('NFC');if(v!==n.nodeValue)n.nodeValue=v}});
+deacc();
+
 requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('in'),60));
-
 /* ---------- embedding: tell the parent page our height ---------- */
 (function(){let emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
   if(!emb)return;const send=()=>{try{parent.postMessage({chart:location.pathname,height:document.documentElement.scrollHeight},'*')}catch(e){}};
@@ -554,5 +481,7 @@ requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('in'),60));
   // anchor links inside the frame: scroll the parent instead
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();try{parent.postMessage({chart:location.pathname,scrollTo:t.getBoundingClientRect().top+scrollY},'*')}catch(_){}});
 })();
+
 </script>
+
 </body></html>
