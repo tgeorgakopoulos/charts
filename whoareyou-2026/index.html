@@ -17,7 +17,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:18px;line-height:1.5;font-weight:200;-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 .wrap{max-width:1000px;margin:0 auto}
 b,strong{font-weight:800}
@@ -95,19 +95,18 @@ b,strong{font-weight:800}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.t{border-collapse:collapse;width:100%;font-size:18px}
 .tw.narrow{max-width:680px}
-table.t th{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 0 10px 14px;white-space:nowrap;border-bottom:2px solid var(--fg)}
+table.t th{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 0 10px 14px;white-space:nowrap;border-bottom:2px solid var(--fg)}
 table.t th:first-child{text-align:left;padding-left:0}
-table.t td{padding:13px 0 13px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:baseline}
+table.t td{padding:13px 0 13px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:baseline}
 table.t td:first-child{text-align:left;padding-left:0;white-space:normal;line-height:1.3}
-table.t td.v{font-weight:800;font-size:22px}
+table.t td.v{font-weight:800;font-size:21px}
 table.t td.v.now{color:var(--pur)}
 table.t td.old{color:var(--muted);font-weight:500}
 table.t td.club,table.t th.club{color:var(--red)}
 table.t td.club{font-weight:700}
 /* the club column sits last, set apart: a different sample from every other column */
-table.t th.club.sep,table.t td.club.sep{padding-left:26px;border-left:1px dashed #e9b8b8;background:#fdf6f6}
-table.t th.club.sep{white-space:normal;line-height:1.25;min-width:104px;vertical-align:bottom;padding-right:12px;padding-top:8px;text-align:right}
-table.t td.club.sep{padding-right:12px}
+table.t th.club.sep,table.t td.club.sep{padding-left:16px;padding-right:10px;border-left:1px dashed #e9b8b8;background:#fdf6f6}
+table.t th.club.sep{padding-top:8px;letter-spacing:.03em}
 table.t tr.hi td.club.sep{background:#f8ecf0}
 table.t td.chg-c{padding-right:4px}
 @media (max-width:560px){table.t th.club.sep,table.t td.club.sep{padding-left:12px;padding-right:8px;min-width:76px}}
@@ -125,7 +124,7 @@ table.t td.chg-c{padding-right:4px}
 .outro p{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.55;max-width:58ch;color:var(--fg);text-wrap:pretty}
 table.t tr.hi td{background:linear-gradient(90deg,#f3eefa,#f3eefa)}
 table.t tr.hi td:first-child{box-shadow:inset 4px 0 0 var(--pur);padding-left:12px}
-.chg{white-space:nowrap;display:inline-block;font-size:15px;font-weight:800;border-radius:999px;padding:2px 10px;line-height:1.5}
+.chg{white-space:nowrap;display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.5}
 .chg.up{background:#e3f1ec;color:#2b6e5b}.chg.dn{background:#fbe5e5;color:#a8282a}.chg.eq{background:none;color:var(--faint)}
 @media (max-width:560px){.chg .u{display:none}.chg{font-size:14px;padding:2px 7px}th .u{display:none}table.t{font-size:16px}table.t td.v{font-size:19px}table.t td{padding:11px 0 11px 10px}table.t th{padding-left:10px;font-size:12.5px}}
 
@@ -257,7 +256,9 @@ const T=D.total, C=D.club, O=D.y2014;
 const STATIC=(()=>{try{return navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 const nf=(v,d=0)=>Number(v).toLocaleString('el-GR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=v=>v==null?'–':(v>0&&v<0.5)?'<1%':nf(Math.round(v))+'%';
-const eur=v=>nf(v)+' €';
+const eur=v=>'€'+nf(v);
+/* euro labels for the amount buckets: €10.000, €1–€999 */
+const eurLab=k=>k.replace(/^0 €$/,'€0').replace(/^1 εκατ\. € και άνω$/,'€1 εκατ. και άνω').replace(/^([\d.]+)–([\d.]+) €$/,'€$1–€$2');
 const $=(s,r=document)=>r.querySelector(s);
 const h=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e};
 const COL={pur:'#5c3c92',red:'#d63637',cyan:'#077b8a',green:'#3f8f78',fg:'#0a0a0a',muted:'#575760',grey:'#c4c4cc',mint:'#a2d5c6'};
@@ -272,7 +273,7 @@ function watch(el,fn){if(fn){const a=hooks.get(el)||[];a.push(fn);hooks.set(el,a
 function countUp(el){
   if(STATIC||el.dataset.done)return;el.dataset.done=1;
   const end=+el.dataset.count,f=el.dataset.fmt||'',t0=performance.now(),dur=1300,pre=el.dataset.pre||'';
-  const fmt=v=>f==='pct'?nf(v)+'%':f==='eur'?nf(v)+' €':nf(v);
+  const fmt=v=>f==='pct'?nf(v)+'%':f==='eur'?'€'+nf(v):nf(v);
   const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.innerHTML=pre+fmt(Math.round(end*e));if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
@@ -445,9 +446,9 @@ watch($('#hero'),()=>$('#stats').querySelectorAll('[data-count]').forEach(countU
 {
   const m=T.money,mc=C.money;
   const s=section('timi','Το τίμημα','Πόσα λεφτά θέλετε για κλείσετε τα social media για έναν χρόνο;',`Η διάμεση απάντηση είναι <b>${eur(m.median)}</b>. 1 στους 7 θα τα έκλεινε και χωρίς κανένα αντάλλαγμα· ${pc(T.money_cat.refuse)} δεν θα τα έκλειναν για κανένα ποσό.`,'«Για ποιο χρηματικό αντάλλαγμα θα δεχόσασταν να σταματήσετε τελείως να χρησιμοποιείτε τα social media για ένα χρόνο;»');
-  s.appendChild(bigs([{v:eur(m.median),n:m.median,f:'eur',l:'η διάμεση απάντηση',c:'pur'},{v:pc(m.zero),n:Math.round(m.zero),f:'pct',l:'θα τα έκλειναν και για 0 €',c:'cyan'},{v:pc(m.buckets['1 εκατ. € και άνω']),n:Math.round(m.buckets['1 εκατ. € και άνω']),f:'pct',l:'ζητούν 1 εκατομμύριο ή περισσότερα',c:'red'}]));
+  s.appendChild(bigs([{v:eur(m.median),n:m.median,f:'eur',l:'η διάμεση απάντηση',c:'pur'},{v:pc(m.zero),n:Math.round(m.zero),f:'pct',l:'θα τα έκλειναν και για €0',c:'cyan'},{v:pc(m.buckets['1 εκατ. € και άνω']),n:Math.round(m.buckets['1 εκατ. € και άνω']),f:'pct',l:'ζητούν 1 εκατομμύριο ή περισσότερα',c:'red'}]));
   const B=Object.keys(m.buckets);
-  s.appendChild(card('Τι ποσό ζητάτε','Μερίδιο όσων έδωσαν ποσό',hbars(B.map(k=>({l:k,v:m.buckets[k]})))));
+  s.appendChild(card('Τι ποσό ζητάτε','Μερίδιο όσων έδωσαν ποσό',hbars(B.map(k=>({l:eurLab(k),v:m.buckets[k]})))));
 }
 
 /* ---------- 12 books x social ---------- */
@@ -455,7 +456,7 @@ watch($('#hero'),()=>$('#stats').querySelectorAll('[data-count]').forEach(countU
   const s=section('vivlia-social','Βιβλία και social media','Όσο περισσότερα βιβλία στο σπίτι, τόσο πιο εύκολα κλείνουν τα social media',`Γιατί κάνουμε και crosstabulations στα δεδομένα, δεν τα αφήνουμε έτσι. Από όσες και όσους έχουν λιγότερα από 60 βιβλία στο σπίτι, 1 στους 13 θα έκλεινε τα social media δωρεάν. Από όσες και όσους έχουν πάνω από 1.000 βιβλία, 1 στους 4. Είναι ένα αντίδοτο.`);
   const BB=Object.keys(T.by_books),LB=['Έως 60','61 έως 200','201 έως 500','501 έως 1.000','Πάνω από 1.000'];const mx=30;
   const box=h('div',{class:'card rv'});
-  box.innerHTML=`<h3>Θα τα έκλειναν για 0 ή 1 €</h3><p class="sub">Ανάλογα με τα βιβλία που έχουν στο σπίτι</p><div class="cols5">${BB.map(k=>`<div class="col5"><span class="v">${pc(T.by_books[k].free)}</span><i data-h="${T.by_books[k].free/mx*100}"></i></div>`).join('')}</div><div class="labs5">${LB.map(l=>`<div>${l}<small>βιβλία</small></div>`).join('')}</div>`;
+  box.innerHTML=`<h3>Θα τα έκλειναν για €0 ή €1</h3><p class="sub">Ανάλογα με τα βιβλία που έχουν στο σπίτι</p><div class="cols5">${BB.map(k=>`<div class="col5"><span class="v">${pc(T.by_books[k].free)}</span><i data-h="${T.by_books[k].free/mx*100}"></i></div>`).join('')}</div><div class="labs5">${LB.map(l=>`<div>${l}<small>βιβλία</small></div>`).join('')}</div>`;
   s.appendChild(box);const go=()=>box.querySelectorAll('.col5 i').forEach((i,k)=>{i.style.transitionDelay=k*90+'ms';i.style.height=i.dataset.h+'%'});watch(box,go);if(STATIC)go();
   s.appendChild(note(`Μερίδιο όσων έδωσαν ποσό. Η συσχέτιση σε όλο το δείγμα είναι ασθενής αλλά στατιστικά σημαντική (Spearman ρ = ${nf(T.corr.rho,2)}, ${nf(T.corr.n)} απαντήσεις).`));
 }
