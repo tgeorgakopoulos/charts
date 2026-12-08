@@ -30,7 +30,7 @@ b,strong{font-weight:800}
 .hero h1 span{display:inline-block;transform:translateY(.35em);opacity:0;transition:transform 1s var(--ease),opacity .8s}
 .hero.in h1 span{transform:none;opacity:1}
 .hero h1 .q{color:var(--red)}
-.lede{font-size:clamp(19px,2.2vw,22px);line-height:1.55;max-width:58ch;margin:0;color:var(--ink2);text-wrap:pretty}
+.lede{font-size:20px;line-height:32px;max-width:58ch;margin:0;color:var(--ink2);text-wrap:pretty}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:10px}
 .stat{border-top:3px solid var(--fg);padding-top:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .stat .v{font-size:clamp(40px,5.6vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1}
@@ -64,7 +64,7 @@ b,strong{font-weight:800}
 .eyebrow{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .n{color:var(--red);font-variant-numeric:tabular-nums}
 .sec h2{margin:0;font-size:clamp(32px,4.8vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.028em;text-wrap:balance;max-width:20ch}
-.sec .intro{margin:0;font-size:clamp(19px,2vw,21px);line-height:1.55;max-width:58ch;color:var(--ink2);text-wrap:pretty}
+.sec .intro{margin:0;font-size:20px;line-height:32px;max-width:58ch;color:var(--ink2);text-wrap:pretty}
 .q-text{font-size:16px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 14px;max-width:62ch;margin:0;line-height:1.45}
 .card{display:grid;gap:14px;min-width:0;align-content:start}
 .card h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
@@ -105,10 +105,12 @@ table.t td.old{color:var(--muted);font-weight:500}
 table.t td.club,table.t th.club{color:var(--red)}
 table.t td.club{font-weight:700}
 /* the club column sits last, set apart: a different sample from every other column */
-table.t th.club.sep,table.t td.club.sep{padding-left:16px;padding-right:10px;border-left:1px dashed #e9b8b8;background:#fdf6f6}
+table.t th.club.sep,table.t td.club.sep{padding-left:18px;padding-right:10px;border-left:1px dashed #e9b8b8;background:#fdf6f6}
 table.t th.club.sep{padding-top:8px;letter-spacing:.03em}
 table.t tr.hi td.club.sep{background:#f8ecf0}
-table.t td.chg-c{padding-right:4px}
+table.t td.chg-c{padding-right:18px}
+table.t th.chgh{padding-right:18px}
+table.t .chg .u{display:none}
 @media (max-width:560px){table.t th.club.sep,table.t td.club.sep{padding-left:12px;padding-right:8px;min-width:76px}}
 /* horizontal bars (single-sample breakdowns) */
 .hb{display:grid;gap:0;border-top:2px solid var(--fg)}
@@ -121,7 +123,7 @@ table.t td.chg-c{padding-right:4px}
 @media (max-width:620px){.hbr{grid-template-columns:minmax(0,1fr) 3.6em;gap:6px 12px;padding:10px 0}.hbr .l{grid-column:1/-1;font-size:16px}.hbr .tr{height:18px}.hbr .v{font-size:20px}}
 /* closing note */
 .outro{margin-top:72px;padding-top:40px;border-top:2px solid var(--fg)}
-.outro p{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.55;max-width:58ch;color:var(--fg);text-wrap:pretty}
+.outro p{margin:0;font-size:20px;line-height:32px;max-width:58ch;color:var(--fg);text-wrap:pretty}
 table.t tr.hi td{background:linear-gradient(90deg,#f3eefa,#f3eefa)}
 table.t tr.hi td:first-child{box-shadow:inset 4px 0 0 var(--pur);padding-left:12px}
 .chg{white-space:nowrap;display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:2px 8px;line-height:1.5}
@@ -303,7 +305,7 @@ function table(cols,rows,{first='',chg=false}={}){
   const main=idx.filter(i=>cols[i].k!=='club'),cl=idx.filter(i=>cols[i].k==='club'),sep=chg&&cl.length?' sep':'';
   const cell=(r,i)=>`<td class="v ${cols[i].k}${cols[i].k==='club'?sep:''}">${r.v[i]==null?'<span style="color:var(--faint);font-weight:500">–</span>':(cols[i].fmt||pc)(r.v[i])}</td>`;
   const order=chg?main:idx;
-  w.innerHTML=`<table class="t"><thead><tr><th>${first}</th>${order.map(i=>`<th class="${cols[i].k}">${cols[i].h}</th>`).join('')}${chg?`<th>${chg}</th>${cl.map(i=>`<th class="club${sep}">${cols[i].h}</th>`).join('')}`:''}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.hi?'hi':''}"><td>${r.l}</td>${order.map(i=>cell(r,i)).join('')}${chg?`<td class="chg-c">${r.chg||''}</td>${cl.map(i=>cell(r,i)).join('')}`:''}</tr>`).join('')}</tbody></table>`;
+  w.innerHTML=`<table class="t"><thead><tr><th>${first}</th>${order.map(i=>`<th class="${cols[i].k}">${cols[i].h}</th>`).join('')}${chg?`<th class="chgh">${chg}</th>${cl.map(i=>`<th class="club${sep}">${cols[i].h}</th>`).join('')}`:''}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.hi?'hi':''}"><td>${r.l}</td>${order.map(i=>cell(r,i)).join('')}${chg?`<td class="chg-c">${r.chg||''}</td>${cl.map(i=>cell(r,i)).join('')}`:''}</tr>`).join('')}</tbody></table>`;
   watch(w);return w;
 }
 const chgBadge=(a,b,unit=' μον.')=>{if(a==null||b==null)return '';const d=Math.round(b)-Math.round(a);if(d===0)return '<span class="chg eq">0</span>';return `<span class="chg ${Math.abs(d)<3?'eq':d>0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d)}<span class="u">${unit}</span></span>`};
