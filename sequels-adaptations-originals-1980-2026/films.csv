@@ -1,0 +1,941 @@
+year,rank,title,domestic_gross_usd,category
+1980,1,Star Wars Ep. V: The Empire Strikes Back,291738960,sequel_prequel_remake
+1980,2,9 to 5,103290500,original
+1980,3,Stir Crazy,101300000,original
+1980,4,Airplane!,83453539,sequel_prequel_remake
+1980,5,Any Which Way You Can,70687344,sequel_prequel_remake
+1980,6,Private Benjamin,69847348,original
+1980,7,Coal Miner's Daughter,67182787,adaptation
+1980,8,Smokey and the Bandit II,66132626,sequel_prequel_remake
+1980,9,The Blues Brothers,57229890,adaptation
+1980,10,Ordinary People,52302978,adaptation
+1980,11,Popeye,49823037,adaptation
+1980,12,The Shining,49032044,adaptation
+1980,13,The Blue Lagoon,47923795,adaptation
+1980,14,Urban Cowboy,46918287,adaptation
+1980,15,Cheech & Chong's Next Movie,41675194,sequel_prequel_remake
+1980,16,Caddyshack,39846344,original
+1980,17,Friday the 13th,39754601,original
+1980,18,Brubaker,37121708,adaptation
+1980,19,Little Darlings,34326249,original
+1980,20,Dressed to Kill,31899000,original
+1981,1,Raiders of the Lost Ark,225686079,original
+1981,2,On Golden Pond,119285432,adaptation
+1981,3,Superman II,108185706,sequel_prequel_remake
+1981,4,Stripes,85300000,original
+1981,5,Arthur,81464486,original
+1981,6,Chariots of Fire,61558162,original
+1981,7,The Cannonball Run,57498710,original
+1981,8,For Your Eyes Only,54800000,sequel_prequel_remake
+1981,9,Reds,50000000,original
+1981,10,The Fox and the Hound,43899231,adaptation
+1981,11,The Four Seasons,42488161,original
+1981,12,Time Bandits,37400000,original
+1981,13,Cheech & Chong's Nice Dreams,37000000,sequel_prequel_remake
+1981,14,"Tarzan, The Ape Man",36565000,sequel_prequel_remake
+1981,15,Taps,35856053,adaptation
+1981,16,Excalibur,34200000,adaptation
+1981,17,Absence of Malice,33312129,original
+1981,18,Endless Love,33000000,adaptation
+1981,19,Sharky's Machine,32984898,adaptation
+1981,20,An American Werewolf in London,31973249,original
+1982,1,E.T. the Extra-Terrestrial,439801744,original
+1982,2,Tootsie,177200000,original
+1982,3,An Officer and a Gentleman,129795554,original
+1982,4,Rocky III,125049125,sequel_prequel_remake
+1982,5,Porky's,109492484,original
+1982,6,Star Trek II: The Wrath of Khan,78912963,sequel_prequel_remake
+1982,7,48 Hrs.,75936265,original
+1982,8,Poltergeist,74788932,original
+1982,9,The Best Little Whorehouse in Texas,69701637,adaptation
+1982,10,Annie,57059003,adaptation
+1982,11,The Verdict,53977250,adaptation
+1982,12,Gandhi,52767889,original
+1982,13,First Blood,47212904,adaptation
+1982,14,The Toy,47118057,sequel_prequel_remake
+1982,15,Firefox,45785720,adaptation
+1982,16,The Dark Crystal,40577001,original
+1982,17,Conan the Barbarian,38264085,adaptation
+1982,18,The Sword and the Sorcerer,36714025,original
+1982,19,Friday the 13th Part 3,36690067,sequel_prequel_remake
+1982,20,Best Friends,36670556,original
+1983,1,Star Wars Ep. VI: Return of the Jedi,316465003,sequel_prequel_remake
+1983,2,Terms of Endearment,108423489,adaptation
+1983,3,Flashdance,90463574,original
+1983,4,Trading Places,90400000,original
+1983,5,WarGames,74433837,original
+1983,6,Octopussy,67900000,sequel_prequel_remake
+1983,7,Sudden Impact,67642693,sequel_prequel_remake
+1983,8,Mr. Mom,64800000,original
+1983,9,Staying Alive,63841474,sequel_prequel_remake
+1983,10,Risky Business,63541777,original
+1983,11,National Lampoon's Vacation,61400000,adaptation
+1983,12,Superman III,59950623,sequel_prequel_remake
+1983,13,The Big Chill,56077501,original
+1983,14,Never Say Never Again,55500000,sequel_prequel_remake
+1983,15,Scarface,45227398,sequel_prequel_remake
+1983,16,Blue Thunder,42313354,original
+1983,17,Jaws 3-D,42245180,sequel_prequel_remake
+1983,18,Yentl,39012241,adaptation
+1983,19,Silkwood,35615609,original
+1983,20,Porky's II: The Next Day,33759266,sequel_prequel_remake
+1984,1,Ghostbusters,242604185,original
+1984,2,Beverly Hills Cop,234760478,original
+1984,3,Indiana Jones and the Temple of Doom,179880271,sequel_prequel_remake
+1984,4,Gremlins,151937605,original
+1984,5,The Karate Kid,90815558,original
+1984,6,Police Academy,81198894,original
+1984,7,Footloose,80000000,original
+1984,8,Star Trek III: The Search for Spock,76471046,sequel_prequel_remake
+1984,9,Romancing the Stone,75078260,original
+1984,10,Purple Rain,71227916,original
+1984,11,Splash,62599495,original
+1984,12,Grand Canyon: The Hidden Secrets,52800000,original
+1984,13,Amadeus,51973029,adaptation
+1984,14,Tightrope,48100000,original
+1984,15,The Natural,47951979,adaptation
+1984,16,Greystoke: The Legend of Tarzan,45900000,adaptation
+1984,17,2010,41000000,sequel_prequel_remake
+1984,18,Revenge of the Nerds,40874452,original
+1984,19,Red Dawn,38900000,original
+1984,20,Bachelor Party,38435947,original
+1985,1,Back to the Future,225267287,original
+1985,2,Rambo: First Blood Part II,150415432,sequel_prequel_remake
+1985,3,Rocky IV,127873716,sequel_prequel_remake
+1985,4,The Color Purple,94029472,adaptation
+1985,5,Out of Africa,79096868,adaptation
+1985,6,Cocoon,76257348,adaptation
+1985,7,The Dream is Alive,70000000,original
+1985,8,The Goonies,69427173,original
+1985,9,The Jewel of the Nile,68275764,sequel_prequel_remake
+1985,10,Witness,65532576,original
+1985,11,Spies Like Us,60083467,original
+1985,12,Police Academy 2,55337042,sequel_prequel_remake
+1985,13,A View to a Kill,50327960,sequel_prequel_remake
+1985,14,National Lampoon's European Vacation,49400000,sequel_prequel_remake
+1985,15,Fletch,46700000,adaptation
+1985,16,The Breakfast Club,46434721,original
+1985,17,Mask,42417782,original
+1985,18,White Nights,42160849,original
+1985,19,Pale Rider,41410568,original
+1985,20,Pee-wee's Big Adventure,40940662,adaptation
+1986,1,Top Gun,186998815,adaptation
+1986,2,Crocodile Dundee,174803506,original
+1986,3,Platoon,137963328,original
+1986,4,"The Karate Kid, Part II",115103979,sequel_prequel_remake
+1986,5,Star Trek IV: The Voyage Home,109713132,sequel_prequel_remake
+1986,6,Back to School,91258000,original
+1986,7,Aliens,85160248,sequel_prequel_remake
+1986,8,The Golden Child,79817937,original
+1986,9,Ruthless People,71624879,original
+1986,10,Ferris Bueller's Day Off,70136369,original
+1986,11,Down and Out in Beverly Hills,62134225,sequel_prequel_remake
+1986,12,The Color of Money,52293000,sequel_prequel_remake
+1986,13,Stand by Me,52287414,adaptation
+1986,14,Legal Eagles,49851591,original
+1986,15,Cobra,49042224,adaptation
+1986,16,An American Tail,47483002,original
+1986,17,Police Academy 3,43579163,sequel_prequel_remake
+1986,18,Heartbreak Ridge,42724017,original
+1986,19,Peggy Sue Got Married,41382841,original
+1986,20,Poltergeist II: The Other Side,40996665,sequel_prequel_remake
+1987,1,3 Men and a Baby,167780960,sequel_prequel_remake
+1987,2,Fatal Attraction,156645693,adaptation
+1987,3,Beverly Hills Cop II,153665036,sequel_prequel_remake
+1987,4,Good Morning Vietnam,123922370,original
+1987,5,Moonstruck,80640528,original
+1987,6,The Untouchables,76270454,adaptation
+1987,7,The Secret of My Success,66995000,original
+1987,8,Stakeout,65673233,original
+1987,9,Lethal Weapon,65192350,original
+1987,10,Dirty Dancing,63892689,original
+1987,11,The Witches of Eastwick,62787608,adaptation
+1987,12,Predator,59735548,original
+1987,13,Dragnet,57387000,adaptation
+1987,14,La Bamba,54215416,original
+1987,15,RoboCop,53424681,original
+1987,16,Throw Momma From the Train,53380796,original
+1987,17,Outrageous Fortune,52864741,original
+1987,18,Broadcast News,51249404,original
+1987,19,The Living Daylights,51185000,sequel_prequel_remake
+1987,20,Eddie Murphy: Raw,50504655,original
+1988,1,Rain Man,172825435,original
+1988,2,Who Framed Roger Rabbit?,154112492,adaptation
+1988,3,Coming to America,128152301,original
+1988,4,Big,114968774,original
+1988,5,Twins,111936388,original
+1988,6,Crocodile Dundee 2,109306210,sequel_prequel_remake
+1988,7,Die Hard,85892546,adaptation
+1988,8,Cocktail,78222753,adaptation
+1988,9,The Naked Gun,78041829,adaptation
+1988,10,Beetlejuice,77475359,original
+1988,11,Oliver & Company,74151346,adaptation
+1988,12,Working Girl,63800000,original
+1988,13,A Fish Called Wanda,63493000,original
+1988,14,Scrooged,59450353,adaptation
+1988,15,Willow,57269863,original
+1988,16,Beaches,57041866,adaptation
+1988,17,Rambo III,53715611,sequel_prequel_remake
+1988,18,Bull Durham,50888729,original
+1988,19,A Nightmare on Elm Street 4,49369899,sequel_prequel_remake
+1988,20,The Land Before Time,48578636,original
+1989,1,Batman,251188924,adaptation
+1989,2,Indiana Jones and the Last Crusade,197171806,sequel_prequel_remake
+1989,3,Lethal Weapon 2,147253986,sequel_prequel_remake
+1989,4,Look Who's Talking,140088813,original
+1989,5,"Honey, I Shrunk the Kids",130724172,original
+1989,6,Back to the Future Part II,118450002,sequel_prequel_remake
+1989,7,Ghostbusters II,112494738,sequel_prequel_remake
+1989,8,The Little Mermaid,111543479,adaptation
+1989,9,Driving Miss Daisy,106593296,adaptation
+1989,10,Parenthood,100047830,original
+1989,11,Dead Poets Society,95860116,original
+1989,12,When Harry Met Sally...,92823546,original
+1989,13,Steel Magnolias,83759091,adaptation
+1989,14,The War of the Roses,83699711,adaptation
+1989,15,National Lampoon's Christmas Vacation,78895849,sequel_prequel_remake
+1989,16,Turner & Hooch,71079915,original
+1989,17,Born on the Fourth of July,70001698,adaptation
+1989,18,Uncle Buck,66758538,original
+1989,19,Field of Dreams,64532235,adaptation
+1989,20,Tango & Cash,63408614,original
+1990,1,Home Alone,285761243,original
+1990,2,Ghost,217631306,original
+1990,3,Dances with Wolves,184208842,adaptation
+1990,4,Pretty Woman,178406268,original
+1990,5,Teenage Mutant Ninja Turtles,135265915,adaptation
+1990,6,The Hunt for Red October,120709866,adaptation
+1990,7,Total Recall,119394839,adaptation
+1990,8,Die Hard 2,117323878,sequel_prequel_remake
+1990,9,Dick Tracy,103738726,adaptation
+1990,10,Kindergarten Cop,91457688,original
+1990,11,Back to the Future Part III,88055283,sequel_prequel_remake
+1990,12,Presumed Innocent,86303188,adaptation
+1990,13,Days of Thunder,82670733,original
+1990,14,Another 48 Hrs.,80047413,sequel_prequel_remake
+1990,15,3 Men and a Little Lady,71609321,sequel_prequel_remake
+1990,16,Bird on a Wire,70978012,original
+1990,17,The Godfather: Part III,66666062,sequel_prequel_remake
+1990,18,Flatliners,61308153,original
+1990,19,Misery,61158960,adaptation
+1990,20,Edward Scissorhands,53976987,original
+1991,1,Beauty and the Beast,206333165,adaptation
+1991,2,Terminator 2: Judgment Day,205896431,sequel_prequel_remake
+1991,3,Robin Hood: Prince of Thieves,165493908,adaptation
+1991,4,The Silence of the Lambs,130726716,adaptation
+1991,5,City Slickers,124033791,original
+1991,6,Hook,119654823,adaptation
+1991,7,The Addams Family,113502246,adaptation
+1991,8,Sleeping with the Enemy,101599005,adaptation
+1991,9,Father of the Bride,89325780,sequel_prequel_remake
+1991,10,The Naked Gun 2 1/2,86930411,sequel_prequel_remake
+1991,11,Fried Green Tomatoes,81204830,adaptation
+1991,12,Cape Fear,79091969,sequel_prequel_remake
+1991,13,Teenage Mutant Ninja Turtles II,78656813,sequel_prequel_remake
+1991,14,Backdraft,77868585,original
+1991,15,Star Trek VI: The Undiscovered Country,74888996,sequel_prequel_remake
+1991,16,The Prince of Tides,74787599,adaptation
+1991,17,JFK,70405498,adaptation
+1991,18,Hot Shots!,68267322,original
+1991,19,Antarctica,65000000,original
+1991,20,What About Bob?,63710000,original
+1992,1,Aladdin,217350219,adaptation
+1992,2,Home Alone 2: Lost in New York,173585516,sequel_prequel_remake
+1992,3,Batman Returns,162979405,sequel_prequel_remake
+1992,4,Lethal Weapon 3,144731527,sequel_prequel_remake
+1992,5,A Few Good Men,141340178,adaptation
+1992,6,Sister Act,139605150,original
+1992,7,The Bodyguard,122006740,original
+1992,8,Wayne's World,121697323,adaptation
+1992,9,Basic Instinct,117727224,original
+1992,10,A League of Their Own,107533925,original
+1992,11,Unforgiven,101157447,original
+1992,12,The Hand That Rocks the Cradle,88036683,original
+1992,13,Under Siege,83563139,original
+1992,14,Patriot Games,83287363,sequel_prequel_remake
+1992,15,Bram Stoker's Dracula,82522790,adaptation
+1992,16,White Men Can't Jump,76253806,original
+1992,17,The Last of the Mohicans,75505856,adaptation
+1992,18,Boomerang,70052444,original
+1992,19,Scent of a Woman,63895607,sequel_prequel_remake
+1992,20,The Crying Game,62546695,original
+1993,1,Jurassic Park,415404543,adaptation
+1993,2,Mrs. Doubtfire,219195051,adaptation
+1993,3,The Fugitive,183968665,adaptation
+1993,4,The Firm,158340892,adaptation
+1993,5,Sleepless in Seattle,126680884,original
+1993,6,Indecent Proposal,106614059,adaptation
+1993,7,In the Line of Fire,102243874,original
+1993,8,The Pelican Brief,100768056,adaptation
+1993,9,The Nightmare Before Christmas,97432099,original
+1993,10,Schindler's List,96898818,adaptation
+1993,11,Cliffhanger,84049211,original
+1993,12,Free Willy,77698625,original
+1993,13,Philadelphia,77324422,original
+1993,14,Groundhog Day,71097843,original
+1993,15,Grumpy Old Men,70172621,original
+1993,16,Cool Runnings,68856263,original
+1993,17,Dave,63270710,original
+1993,18,Rising Sun,63095271,adaptation
+1993,19,Demolition Man,58055768,original
+1993,20,Sister Act 2: Back in the Habit,57319029,sequel_prequel_remake
+1994,1,The Lion King,423981226,original
+1994,2,Forrest Gump,330151138,adaptation
+1994,3,True Lies,146282411,sequel_prequel_remake
+1994,4,The Santa Clause,145539357,original
+1994,5,The Flintstones,130531208,adaptation
+1994,6,Dumb & Dumber,127266176,original
+1994,7,Clear and Present Danger,122012656,sequel_prequel_remake
+1994,8,Speed,121248145,original
+1994,9,The Mask,120114301,adaptation
+1994,10,Pulp Fiction,107928762,original
+1994,11,Interview with the Vampire,105341412,adaptation
+1994,12,Maverick,101631272,adaptation
+1994,13,The Client,92115211,adaptation
+1994,14,Disclosure,83015089,adaptation
+1994,15,Star Trek: Generations,75671262,sequel_prequel_remake
+1994,16,Ace Ventura: Pet Detective,72217396,original
+1994,17,Stargate,71565669,original
+1994,18,Legends of the Fall,66502573,adaptation
+1994,19,Wolf,65011757,original
+1994,20,The Specialist,57362581,adaptation
+1995,1,Toy Story,199244616,original
+1995,2,Batman Forever,184190913,sequel_prequel_remake
+1995,3,Apollo 13,174626134,adaptation
+1995,4,Pocahontas,141579773,original
+1995,5,Ace Ventura: When Nature Calls,108360063,sequel_prequel_remake
+1995,6,GoldenEye,106429941,sequel_prequel_remake
+1995,7,Casper,102677077,adaptation
+1995,8,Se7en,101871174,original
+1995,9,Jumanji,100458310,adaptation
+1995,10,Die Hard: With a Vengeance,100012499,sequel_prequel_remake
+1995,11,Crimson Tide,91387195,original
+1995,12,Waterworld,88246220,original
+1995,13,Dangerous Minds,84919401,adaptation
+1995,14,Mr. Holland's Opus,82582604,original
+1995,15,While You Were Sleeping,81057016,original
+1995,16,Congo,81022333,adaptation
+1995,17,Father of the Bride Part II,76578911,sequel_prequel_remake
+1995,18,Braveheart,75545647,original
+1995,19,Get Shorty,72021008,adaptation
+1995,20,Grumpier Old Men,71518503,sequel_prequel_remake
+1996,1,Independence Day,306169255,original
+1996,2,Twister,245219182,original
+1996,3,Mission: Impossible,180981886,adaptation
+1996,4,Jerry Maguire,153952592,original
+1996,5,Ransom,136492681,sequel_prequel_remake
+1996,6,101 Dalmatians,136189294,sequel_prequel_remake
+1996,7,The Rock,134069511,original
+1996,8,The Nutty Professor,128814019,sequel_prequel_remake
+1996,9,The Birdcage,124060553,sequel_prequel_remake
+1996,10,A Time to Kill,108766007,adaptation
+1996,11,The First Wives Club,105489203,adaptation
+1996,12,Phenomenon,104636382,original
+1996,13,Scream,103046663,original
+1996,14,Eraser,101295562,original
+1996,15,The Hunchback of Notre Dame,100138851,adaptation
+1996,16,Michael,95345070,original
+1996,17,Star Trek: First Contact,92027888,sequel_prequel_remake
+1996,18,Space Jam,90463534,adaptation
+1996,19,The English Patient,78716374,adaptation
+1996,20,Broken Arrow,70645997,original
+1997,1,Titanic,674460013,original
+1997,2,Men in Black,250690539,adaptation
+1997,3,The Lost World: Jurassic Park,229086679,sequel_prequel_remake
+1997,4,Liar Liar,181410615,original
+1997,5,Air Force One,172956409,original
+1997,6,As Good as it Gets,148478011,original
+1997,7,Good Will Hunting,138433435,original
+1997,8,My Best Friend's Wedding,126813153,original
+1997,9,Tomorrow Never Dies,125304276,sequel_prequel_remake
+1997,10,Face/Off,112276146,original
+1997,11,Batman & Robin,107325195,sequel_prequel_remake
+1997,12,George of the Jungle,105263257,adaptation
+1997,13,Scream 2,101363301,sequel_prequel_remake
+1997,14,Con Air,101117573,original
+1997,15,Contact,100920329,adaptation
+1997,16,Hercules,99112101,adaptation
+1997,17,Flubber,92993801,sequel_prequel_remake
+1997,18,Conspiracy Theory,76118990,original
+1997,19,I Know What You Did Last Summer,72250091,adaptation
+1997,20,Dante's Peak,67163857,original
+1998,1,Saving Private Ryan,216335085,original
+1998,2,Armageddon,201578182,original
+1998,3,There's Something About Mary,176484651,original
+1998,4,A Bug's Life,162798565,original
+1998,5,The Waterboy,161491646,original
+1998,6,Doctor Dolittle,144156605,adaptation
+1998,7,Rush Hour,141186864,original
+1998,8,Deep Impact,140464664,original
+1998,9,Godzilla,136314294,sequel_prequel_remake
+1998,10,Patch Adams,135014968,adaptation
+1998,11,Lethal Weapon 4,130444603,sequel_prequel_remake
+1998,12,The Truman Show,125618201,original
+1998,13,Mulan,120620254,adaptation
+1998,14,You've Got Mail,115821495,sequel_prequel_remake
+1998,15,Enemy of the State,111549836,original
+1998,16,The Prince of Egypt,101413188,adaptation
+1998,17,The Rugrats Movie,100494685,adaptation
+1998,18,Shakespeare in Love,100317794,original
+1998,19,The Mask of Zorro,93828745,adaptation
+1998,20,Stepmom,91137662,original
+1999,1,Star Wars Ep. I: The Phantom Menace,487574671,sequel_prequel_remake
+1999,2,The Sixth Sense,293506292,original
+1999,3,Toy Story 2,245852179,sequel_prequel_remake
+1999,4,Austin Powers: The Spy Who Shagged Me,206040085,sequel_prequel_remake
+1999,5,The Matrix,180383363,original
+1999,6,Tarzan,171091819,adaptation
+1999,7,Big Daddy,163479795,original
+1999,8,The Mummy,157373805,sequel_prequel_remake
+1999,9,Runaway Bride,152257509,original
+1999,10,The Blair Witch Project,140539099,original
+1999,11,Stuart Little,140015224,adaptation
+1999,12,The Green Mile,136801374,adaptation
+1999,13,American Beauty,130058047,original
+1999,14,The World is Not Enough,126930660,sequel_prequel_remake
+1999,15,Double Jeopardy,116735231,original
+1999,16,Notting Hill,116089678,original
+1999,17,Wild Wild West,113805681,adaptation
+1999,18,Analyze This,106885658,original
+1999,19,The General's Daughter,102705852,adaptation
+1999,20,American Pie,101800948,original
+2000,1,How the Grinch Stole Christmas,265489295,adaptation
+2000,2,Cast Away,233632142,original
+2000,3,Mission: Impossible 2,215409889,sequel_prequel_remake
+2000,4,Gladiator,187683805,original
+2000,5,What Women Want,182805123,original
+2000,6,The Perfect Storm,182618434,adaptation
+2000,7,Meet the Parents,166225040,sequel_prequel_remake
+2000,8,X-Men,157299717,adaptation
+2000,9,Scary Movie,157019771,original
+2000,10,What Lies Beneath,155464351,original
+2000,11,Dinosaur,137748063,original
+2000,12,"Crouching Tiger, Hidden Dragon",128519357,adaptation
+2000,13,Erin Brockovich,125548685,original
+2000,14,Charlie's Angels,125305545,adaptation
+2000,15,Traffic,124107476,adaptation
+2000,16,Nutty Professor II: The Klumps,123307945,sequel_prequel_remake
+2000,17,Big Momma's House,117559438,original
+2000,18,Remember the Titans,115719751,original
+2000,19,The Patriot,113330342,original
+2000,20,Chicken Run,107031060,original
+2001,1,The Lord of the Rings: The Fellowship of the Ring,325680679,adaptation
+2001,2,Harry Potter and the Sorcerer's Stone,321934230,adaptation
+2001,3,"Monsters, Inc.",290149425,original
+2001,4,Shrek,270169960,adaptation
+2001,5,Rush Hour 2,226164286,sequel_prequel_remake
+2001,6,The Mummy Returns,202876635,sequel_prequel_remake
+2001,7,Pearl Harbor,198539855,original
+2001,8,Ocean's Eleven,183417150,sequel_prequel_remake
+2001,9,Jurassic Park III,181166115,sequel_prequel_remake
+2001,10,Planet of the Apes,180011740,sequel_prequel_remake
+2001,11,A Beautiful Mind,170708996,adaptation
+2001,12,Hannibal,165092266,sequel_prequel_remake
+2001,13,The Fast and the Furious,149582245,adaptation
+2001,14,American Pie 2,145096820,sequel_prequel_remake
+2001,15,Lara Croft: Tomb Raider,131144183,adaptation
+2001,16,Dr. Dolittle 2,112950721,sequel_prequel_remake
+2001,17,Spy Kids,112692062,original
+2001,18,Black Hawk Down,108638745,adaptation
+2001,19,The Princess Diaries,108244774,adaptation
+2001,20,Vanilla Sky,100614858,sequel_prequel_remake
+2002,1,Spider-Man,405930363,adaptation
+2002,2,The Lord of the Rings: The Two Towers,349701429,sequel_prequel_remake
+2002,3,Star Wars Ep. II: Attack of the Clones,310676740,sequel_prequel_remake
+2002,4,Harry Potter and the Chamber of Secrets,264186530,sequel_prequel_remake
+2002,5,My Big Fat Greek Wedding,241438208,adaptation
+2002,6,Signs,227969295,original
+2002,7,Austin Powers in Goldmember,213117789,sequel_prequel_remake
+2002,8,Men in Black 2,190418803,sequel_prequel_remake
+2002,9,Ice Age,176387405,original
+2002,10,Chicago,170687518,adaptation
+2002,11,Catch Me if You Can,164606800,adaptation
+2002,12,Die Another Day,160942139,sequel_prequel_remake
+2002,13,Scooby-Doo,153294164,adaptation
+2002,14,Lilo & Stitch,145771527,original
+2002,15,xXx,141930000,original
+2002,16,The Santa Clause 2,139225854,sequel_prequel_remake
+2002,17,Minority Report,132024714,adaptation
+2002,18,The Ring,129094024,sequel_prequel_remake
+2002,19,Sweet Home Alabama,127214072,original
+2002,20,Mr. Deeds,126293452,sequel_prequel_remake
+2003,1,The Lord of the Rings: The Return of the King,383381648,sequel_prequel_remake
+2003,2,Finding Nemo,380529370,original
+2003,3,Pirates of the Caribbean: The Curse of the Black Pearl,305410819,adaptation
+2003,4,The Matrix Reloaded,281553689,sequel_prequel_remake
+2003,5,Bruce Almighty,242704995,original
+2003,6,X2,214949694,sequel_prequel_remake
+2003,7,Elf,187061739,original
+2003,8,Terminator 3: Rise of the Machines,150358296,sequel_prequel_remake
+2003,9,The Matrix Revolutions,139270910,sequel_prequel_remake
+2003,10,Cheaper by the Dozen,138614544,sequel_prequel_remake
+2003,11,Bad Boys II,138540870,sequel_prequel_remake
+2003,12,Anger Management,135560942,original
+2003,13,Bringing Down the House,132675402,original
+2003,14,Hulk,132177234,adaptation
+2003,15,2 Fast 2 Furious,127120058,sequel_prequel_remake
+2003,16,Something's Gotta Give,124685242,original
+2003,17,Seabiscuit,120277854,adaptation
+2003,18,S.W.A.T.,116877597,adaptation
+2003,19,Spy Kids 3-D: Game Over,111760631,sequel_prequel_remake
+2003,20,The Last Samurai,111110575,original
+2004,1,Shrek 2,439820881,sequel_prequel_remake
+2004,2,Spider-Man 2,375828527,sequel_prequel_remake
+2004,3,The Passion of the Christ,371864658,adaptation
+2004,4,Meet the Fockers,279167575,sequel_prequel_remake
+2004,5,The Incredibles,261441092,original
+2004,6,Harry Potter and the Prisoner of Azkaban,251405744,sequel_prequel_remake
+2004,7,The Polar Express,198889696,adaptation
+2004,8,The Day After Tomorrow,186740799,original
+2004,9,The Bourne Supremacy,176087450,sequel_prequel_remake
+2004,10,National Treasure,173005002,original
+2004,11,Shark Tale,161412000,original
+2004,12,"I, Robot",144801023,adaptation
+2004,13,Troy,133298577,adaptation
+2004,14,Ocean's Twelve,125531634,sequel_prequel_remake
+2004,15,50 First Dates,120776832,original
+2004,16,Van Helsing,120150546,adaptation
+2004,17,Fahrenheit 9/11,119114517,original
+2004,18,Lemony Snicket's A Series of Unfortunate Events,118627117,adaptation
+2004,19,Dodgeball: A True Underdog Story,114326736,original
+2004,20,The Village,114197520,original
+2005,1,Star Wars Ep. III: Revenge of the Sith,414378291,sequel_prequel_remake
+2005,2,Harry Potter and the Goblet of Fire,291997603,sequel_prequel_remake
+2005,3,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",291710957,adaptation
+2005,4,War of the Worlds,234280354,sequel_prequel_remake
+2005,5,King Kong,218080025,sequel_prequel_remake
+2005,6,Wedding Crashers,209218368,original
+2005,7,Charlie and the Chocolate Factory,206459076,adaptation
+2005,8,Batman Begins,205343774,sequel_prequel_remake
+2005,9,Madagascar,194304665,original
+2005,10,Mr. and Mrs. Smith,186336279,original
+2005,11,Hitch,177784257,original
+2005,12,The Longest Yard,158119460,sequel_prequel_remake
+2005,13,Fantastic Four,154696080,adaptation
+2005,14,Chicken Little,135386665,adaptation
+2005,15,Robots,128200012,original
+2005,16,Walk the Line,119519402,adaptation
+2005,17,The Pacifier,113006880,original
+2005,18,Fun with Dick & Jane,110550000,sequel_prequel_remake
+2005,19,The 40 Year-old Virgin,109607527,original
+2005,20,Flightplan,89706988,original
+2006,1,Pirates of the Caribbean: Dead Man's Chest,423315812,sequel_prequel_remake
+2006,2,Cars,255159210,original
+2006,3,Night at the Museum,250863268,adaptation
+2006,4,X-Men: The Last Stand,234362462,sequel_prequel_remake
+2006,5,The Da Vinci Code,217536138,adaptation
+2006,6,Superman Returns,200120000,sequel_prequel_remake
+2006,7,Happy Feet,198000317,original
+2006,8,Ice Age: The Meltdown,195330621,sequel_prequel_remake
+2006,9,Casino Royale,167365000,sequel_prequel_remake
+2006,10,The Pursuit of Happyness,162586036,adaptation
+2006,11,Over the Hedge,155019340,adaptation
+2006,12,Talladega Nights,148213377,original
+2006,13,Click,137355633,original
+2006,14,Mission: Impossible III,133501348,sequel_prequel_remake
+2006,15,The Departed,132384315,sequel_prequel_remake
+2006,16,Borat,128505958,adaptation
+2006,17,The Devil Wears Prada,124740460,adaptation
+2006,18,The Break-Up,118703275,original
+2006,19,Dreamgirls,103365956,adaptation
+2006,20,Scary Movie 4,90710620,sequel_prequel_remake
+2007,1,Spider-Man 3,338007351,sequel_prequel_remake
+2007,2,Shrek the Third,322719944,sequel_prequel_remake
+2007,3,Transformers,319246193,adaptation
+2007,4,Pirates of the Caribbean: At World's End,309420425,sequel_prequel_remake
+2007,5,Harry Potter and the Order of the Phoenix,293108509,sequel_prequel_remake
+2007,6,I am Legend,256393010,sequel_prequel_remake
+2007,7,The Bourne Ultimatum,227471070,sequel_prequel_remake
+2007,8,National Treasure: Book of Secrets,219961501,sequel_prequel_remake
+2007,9,Alvin and the Chipmunks,217326974,adaptation
+2007,10,300,210614939,adaptation
+2007,11,Ratatouille,206445654,original
+2007,12,The Simpsons Movie,183135014,adaptation
+2007,13,Wild Hogs,168213584,original
+2007,14,Knocked Up,148761765,original
+2007,15,Juno,143495265,original
+2007,16,Rush Hour 3,140125968,sequel_prequel_remake
+2007,17,Live Free or Die Hard,134529403,sequel_prequel_remake
+2007,18,Fantastic Four: Rise of the Silver Surfer,131921738,sequel_prequel_remake
+2007,19,American Gangster,130164645,adaptation
+2007,20,Enchanted,127706877,original
+2008,1,The Dark Knight,536625724,sequel_prequel_remake
+2008,2,Iron Man,318604126,adaptation
+2008,3,Indiana Jones and the Kingdom of the Crystal Skull,317101119,sequel_prequel_remake
+2008,4,Hancock,227946274,original
+2008,5,WALL-E,223808164,original
+2008,6,Kung Fu Panda,215727546,original
+2008,7,Twilight,194318433,adaptation
+2008,8,Madagascar: Escape 2 Africa,180174880,sequel_prequel_remake
+2008,9,Quantum of Solace,169368427,sequel_prequel_remake
+2008,10,Horton Hears a Who,154529439,adaptation
+2008,11,Sex and the City,152647258,adaptation
+2008,12,Gran Torino,148095302,original
+2008,13,Mamma Mia!,144883723,adaptation
+2008,14,Marley & Me,143153751,adaptation
+2008,15,The Chronicles of Narnia: Prince Caspian,141621490,sequel_prequel_remake
+2008,16,Slumdog Millionaire,141330703,adaptation
+2008,17,The Incredible Hulk,134806913,sequel_prequel_remake
+2008,18,Wanted,134508551,adaptation
+2008,19,Get Smart,130319208,adaptation
+2008,20,The Curious Case of Benjamin Button,127509326,adaptation
+2009,1,Avatar,785221649,original
+2009,2,Transformers: Revenge of the Fallen,402111870,sequel_prequel_remake
+2009,3,Harry Potter and the Half-Blood Prince,302854063,sequel_prequel_remake
+2009,4,The Twilight Saga: New Moon,297214449,sequel_prequel_remake
+2009,5,Up,293004164,original
+2009,6,The Hangover,277322503,original
+2009,7,Star Trek,257730019,sequel_prequel_remake
+2009,8,The Blind Side,255959475,adaptation
+2009,9,Alvin and the Chipmunks: The Squeakquel,219614612,sequel_prequel_remake
+2009,10,Sherlock Holmes,209028679,adaptation
+2009,11,Monsters vs. Aliens,198351526,original
+2009,12,Ice Age: Dawn of the Dinosaurs,196573705,sequel_prequel_remake
+2009,13,X-Men Origins: Wolverine,179883157,sequel_prequel_remake
+2009,14,Night at the Museum: Battle of the Smithsonian,177243721,sequel_prequel_remake
+2009,15,2012,166112167,original
+2009,16,The Proposal,163958031,original
+2009,17,Fast & Furious,155064265,sequel_prequel_remake
+2009,18,G.I. Joe: The Rise of Cobra,150201498,adaptation
+2009,19,Paul Blart: Mall Cop,146336178,original
+2009,20,Taken,145000989,original
+2010,1,Toy Story 3,415004880,sequel_prequel_remake
+2010,2,Alice in Wonderland,334191110,sequel_prequel_remake
+2010,3,Iron Man 2,312433331,sequel_prequel_remake
+2010,4,The Twilight Saga: Eclipse,300834957,sequel_prequel_remake
+2010,5,Harry Potter and the Deathly Hallows Part I,297414693,sequel_prequel_remake
+2010,6,Inception,293662683,original
+2010,7,Despicable Me,252756705,original
+2010,8,Shrek Forever After,238736787,sequel_prequel_remake
+2010,9,How to Train Your Dragon,217851976,adaptation
+2010,10,Tangled,200821936,adaptation
+2010,11,The Karate Kid,176591618,sequel_prequel_remake
+2010,12,Tron: Legacy,172062763,sequel_prequel_remake
+2010,13,True Grit,171243005,adaptation
+2010,14,Clash of the Titans,163214888,sequel_prequel_remake
+2010,15,Grown Ups,162001186,original
+2010,16,Little Fockers,148438600,sequel_prequel_remake
+2010,17,Megamind,148415853,original
+2010,18,The King's Speech,138797449,original
+2010,19,The Last Airbender,131772187,adaptation
+2010,20,Shutter Island,128012934,adaptation
+2011,1,Harry Potter and the Deathly Hallows Part II,382525468,sequel_prequel_remake
+2011,2,Transformers: Dark of the Moon,352390543,sequel_prequel_remake
+2011,3,The Twilight Saga: Breaking Dawn Part 1,281791883,sequel_prequel_remake
+2011,4,The Hangover Part II,254464305,sequel_prequel_remake
+2011,5,Pirates of the Caribbean: On Stranger Tides,241071802,sequel_prequel_remake
+2011,6,Fast Five,210031325,sequel_prequel_remake
+2011,7,Mission: Impossible - Ghost Protocol,209397903,sequel_prequel_remake
+2011,8,Cars 2,191450875,sequel_prequel_remake
+2011,9,Sherlock Holmes: A Game of Shadows,186848418,sequel_prequel_remake
+2011,10,Thor,181030624,adaptation
+2011,11,Rise of the Planet of the Apes,176760185,sequel_prequel_remake
+2011,12,Captain America: The First Avenger,176654505,adaptation
+2011,13,The Help,169705587,adaptation
+2011,14,Bridesmaids,169560883,original
+2011,15,Kung Fu Panda 2,165249063,sequel_prequel_remake
+2011,16,Puss in Boots,149260504,sequel_prequel_remake
+2011,17,X-Men: First Class,146408305,sequel_prequel_remake
+2011,18,Rio,143619809,original
+2011,19,The Smurfs,142614158,adaptation
+2011,20,Alvin and the Chipmunks: Chipwrecked,133107389,sequel_prequel_remake
+2012,1,The Avengers,623357910,sequel_prequel_remake
+2012,2,The Dark Knight Rises,448139099,sequel_prequel_remake
+2012,3,The Hunger Games,408010692,adaptation
+2012,4,Skyfall,304360277,sequel_prequel_remake
+2012,5,The Hobbit: An Unexpected Journey,303003568,sequel_prequel_remake
+2012,6,The Twilight Saga: Breaking Dawn Part 2,292914737,sequel_prequel_remake
+2012,7,The Amazing Spider-Man,262717220,sequel_prequel_remake
+2012,8,Brave,237282182,original
+2012,9,Ted,218665740,original
+2012,10,Madagascar 3: Europe's Most Wanted,216391482,sequel_prequel_remake
+2012,11,Dr. Seuss' The Lorax,214151550,adaptation
+2012,12,Wreck-It Ralph,189412677,original
+2012,13,Lincoln,182207973,adaptation
+2012,14,Men in Black 3,179020854,sequel_prequel_remake
+2012,15,Django Unchained,162805434,original
+2012,16,Ice Age: Continental Drift,161321843,sequel_prequel_remake
+2012,17,Snow White and the Huntsman,155136755,adaptation
+2012,18,Les Misérables,149260140,adaptation
+2012,19,Hotel Transylvania,148313048,original
+2012,20,Taken 2,139854287,sequel_prequel_remake
+2013,1,The Hunger Games: Catching Fire,424668047,sequel_prequel_remake
+2013,2,Iron Man 3,408992272,sequel_prequel_remake
+2013,3,Frozen,400953009,adaptation
+2013,4,Despicable Me 2,368065385,sequel_prequel_remake
+2013,5,Man of Steel,291045518,sequel_prequel_remake
+2013,6,Gravity,274092705,original
+2013,7,Monsters University,268488329,sequel_prequel_remake
+2013,8,The Hobbit: The Desolation of Smaug,258241522,sequel_prequel_remake
+2013,9,Fast and Furious 6,238679850,sequel_prequel_remake
+2013,10,Oz the Great and Powerful,234770996,adaptation
+2013,11,Star Trek Into Darkness,228778661,sequel_prequel_remake
+2013,12,Thor: The Dark World,206362140,sequel_prequel_remake
+2013,13,World War Z,202706711,adaptation
+2013,14,The Croods,187168425,original
+2013,15,The Heat,159581587,original
+2013,16,We're the Millers,150394119,original
+2013,17,American Hustle,150098456,original
+2013,18,The Great Gatsby,144840419,adaptation
+2013,19,The Conjuring,137400141,original
+2013,20,Identity Thief,134506920,original
+2014,1,American Sniper,350126372,adaptation
+2014,2,The Hunger Games: Mockingjay - Part 1,337135885,sequel_prequel_remake
+2014,3,Guardians of the Galaxy,333714112,adaptation
+2014,4,Captain America: The Winter Soldier,259746958,sequel_prequel_remake
+2014,5,The Lego Movie,258364131,adaptation
+2014,6,The Hobbit: The Battle of the Five Armies,255119788,sequel_prequel_remake
+2014,7,Transformers: Age of Extinction,245439076,sequel_prequel_remake
+2014,8,Maleficent,241407328,sequel_prequel_remake
+2014,9,X-Men: Days of Future Past,233921534,sequel_prequel_remake
+2014,10,Big Hero 6,222527828,adaptation
+2014,11,Dawn of the Planet of the Apes,208545589,sequel_prequel_remake
+2014,12,Interstellar,204479973,original
+2014,13,The Amazing Spider-Man 2,203530343,sequel_prequel_remake
+2014,14,Godzilla,200676069,sequel_prequel_remake
+2014,15,22 Jump Street,191719337,sequel_prequel_remake
+2014,16,Teenage Mutant Ninja Turtles,191204754,sequel_prequel_remake
+2014,17,How to Train Your Dragon 2,177002924,sequel_prequel_remake
+2014,18,Gone Girl,167767189,adaptation
+2014,19,Divergent,150947895,adaptation
+2014,20,Neighbors,150086800,original
+2015,1,Star Wars Ep. VII: The Force Awakens,936662225,sequel_prequel_remake
+2015,2,Jurassic World,653406625,sequel_prequel_remake
+2015,3,Avengers: Age of Ultron,459005868,sequel_prequel_remake
+2015,4,Inside Out,356461711,original
+2015,5,Furious 7,353007020,sequel_prequel_remake
+2015,6,Minions,336045770,sequel_prequel_remake
+2015,7,The Hunger Games: Mockingjay - Part 2,281723902,sequel_prequel_remake
+2015,8,The Martian,228433663,adaptation
+2015,9,Cinderella,201151353,sequel_prequel_remake
+2015,10,Spectre,200074175,sequel_prequel_remake
+2015,11,Mission: Impossible - Rogue Nation,195042377,sequel_prequel_remake
+2015,12,Pitch Perfect 2,184296230,sequel_prequel_remake
+2015,13,The Revenant,184056789,adaptation
+2015,14,Ant-Man,180202163,adaptation
+2015,15,Home,177397510,adaptation
+2015,16,Hotel Transylvania 2,169700110,sequel_prequel_remake
+2015,17,Fifty Shades of Grey,166167230,adaptation
+2015,18,The SpongeBob Movie: Sponge Out of Water,162994032,sequel_prequel_remake
+2015,19,Straight Outta Compton,161197785,original
+2015,20,San Andreas,155190832,original
+2016,1,Rogue One: A Star Wars Story,533539991,sequel_prequel_remake
+2016,2,Finding Dory,486295561,sequel_prequel_remake
+2016,3,Captain America: Civil War,408084349,sequel_prequel_remake
+2016,4,The Secret Life of Pets,369094830,original
+2016,5,The Jungle Book,364001123,sequel_prequel_remake
+2016,6,Deadpool,363070709,sequel_prequel_remake
+2016,7,Zootopia,341268248,original
+2016,8,Batman v Superman: Dawn of Justice,330360194,sequel_prequel_remake
+2016,9,Suicide Squad,325100054,adaptation
+2016,10,Sing,270329045,original
+2016,11,Moana,248757044,original
+2016,12,Fantastic Beasts and Where to Find Them,234037575,sequel_prequel_remake
+2016,13,Doctor Strange,232641920,adaptation
+2016,14,Hidden Figures,169607287,adaptation
+2016,15,Jason Bourne,162192920,sequel_prequel_remake
+2016,16,Star Trek Beyond,158848340,sequel_prequel_remake
+2016,17,X-Men: Apocalypse,155442489,sequel_prequel_remake
+2016,18,Trolls,153856089,adaptation
+2016,19,La La Land,151101803,original
+2016,20,Kung Fu Panda 3,143528619,sequel_prequel_remake
+2017,1,Star Wars Ep. VIII: The Last Jedi,620181382,sequel_prequel_remake
+2017,2,Beauty and the Beast,504014165,sequel_prequel_remake
+2017,3,Wonder Woman,412563408,sequel_prequel_remake
+2017,4,Jumanji: Welcome to the Jungle,404508916,sequel_prequel_remake
+2017,5,Guardians of the Galaxy Vol 2,389813101,sequel_prequel_remake
+2017,6,Spider-Man: Homecoming,334580976,sequel_prequel_remake
+2017,7,It,328828874,adaptation
+2017,8,Thor: Ragnarok,315058289,sequel_prequel_remake
+2017,9,Despicable Me 3,264624300,sequel_prequel_remake
+2017,10,Justice League,229024295,sequel_prequel_remake
+2017,11,Logan,226277068,sequel_prequel_remake
+2017,12,The Fate of the Furious,225764765,sequel_prequel_remake
+2017,13,Coco,210460015,original
+2017,14,Dunkirk,190068280,original
+2017,15,Get Out,175837935,original
+2017,16,The Lego Batman Movie,175750384,sequel_prequel_remake
+2017,17,The Boss Baby,175003033,adaptation
+2017,18,The Greatest Showman,174340174,original
+2017,19,Pirates of the Caribbean: Dead Men Tell No Tales,172558876,sequel_prequel_remake
+2017,20,Kong: Skull Island,168052812,sequel_prequel_remake
+2018,1,Black Panther,700059566,sequel_prequel_remake
+2018,2,Avengers: Infinity War,678815482,sequel_prequel_remake
+2018,3,Incredibles 2,608581744,sequel_prequel_remake
+2018,4,Jurassic World: Fallen Kingdom,417719760,sequel_prequel_remake
+2018,5,Aquaman,335061807,sequel_prequel_remake
+2018,6,Deadpool 2,324591735,sequel_prequel_remake
+2018,7,Dr. Seuss' The Grinch,273468675,adaptation
+2018,8,Mission: Impossible - Fallout,220159104,sequel_prequel_remake
+2018,9,Ant-Man and the Wasp,216648740,sequel_prequel_remake
+2018,10,Bohemian Rhapsody,216303339,original
+2018,11,A Star is Born,215288866,sequel_prequel_remake
+2018,12,Solo: A Star Wars Story,213767512,sequel_prequel_remake
+2018,13,Venom,213511408,adaptation
+2018,14,Ralph Breaks The Internet,201091711,sequel_prequel_remake
+2018,15,Spider-Man: Into The Spider-Verse,190173195,adaptation
+2018,16,A Quiet Place,188024361,original
+2018,17,Crazy Rich Asians,174532921,adaptation
+2018,18,Mary Poppins Returns,171958438,sequel_prequel_remake
+2018,19,Hotel Transylvania 3: Summer Vacation,167500092,sequel_prequel_remake
+2018,20,Fantastic Beasts: The Crimes of Grindelwald,159555901,sequel_prequel_remake
+2019,1,Avengers: Endgame,898471864,sequel_prequel_remake
+2019,2,The Lion King,543638043,sequel_prequel_remake
+2019,3,Star Wars: The Rise of Skywalker,515202542,sequel_prequel_remake
+2019,4,Frozen II,477373578,sequel_prequel_remake
+2019,5,Toy Story 4,434038008,sequel_prequel_remake
+2019,6,Captain Marvel,426829839,adaptation
+2019,7,Spider-Man: Far From Home,391362492,sequel_prequel_remake
+2019,8,Aladdin,355559216,sequel_prequel_remake
+2019,9,Joker,335451311,adaptation
+2019,10,Jumanji: The Next Level,316831246,sequel_prequel_remake
+2019,11,It: Chapter Two,211593228,sequel_prequel_remake
+2019,12,Us,175084580,original
+2019,13,Fast & Furious Presents: Hobbs & Shaw,173956935,sequel_prequel_remake
+2019,14,John Wick: Chapter 3 - Parabellum,171016727,sequel_prequel_remake
+2019,15,Knives Out,165364060,original
+2019,16,How to Train Your Dragon: The Hidden World,160799505,sequel_prequel_remake
+2019,17,1917,159227644,original
+2019,18,The Secret Life of Pets 2,159214420,sequel_prequel_remake
+2019,19,Pokémon: Detective Pikachu,144105346,adaptation
+2019,20,Once Upon a Time...in Hollywood,143217266,original
+2020,1,Bad Boys For Life,204417855,sequel_prequel_remake
+2020,2,Sonic The Hedgehog,146066470,adaptation
+2020,3,Birds of Prey,84158461,sequel_prequel_remake
+2020,4,Dolittle,77047065,adaptation
+2020,5,The Invisible Man,64914050,sequel_prequel_remake
+2020,6,The Call of the Wild,62342368,adaptation
+2020,7,Onward,61555145,original
+2020,8,Tenet,59473550,original
+2020,9,The Croods: A New Age,58568815,sequel_prequel_remake
+2020,10,Wonder Woman 1984,46801036,sequel_prequel_remake
+2020,11,The Gentlemen,36471796,original
+2020,12,Fantasy Island,26441782,adaptation
+2020,13,The New Mutants,23855569,sequel_prequel_remake
+2020,14,Like a Boss,22169514,original
+2020,15,The War with Grandpa,21277892,adaptation
+2020,16,The Grudge,21216148,sequel_prequel_remake
+2020,17,Unhinged,20831465,original
+2020,18,The Photograph,20578185,original
+2020,19,Underwater,17291078,original
+2020,20,Hamilton,16946377,adaptation
+2021,1,Spider-Man: No Way Home,814811535,sequel_prequel_remake
+2021,2,Shang-Chi and the Legend of the Ten Rings,224543292,adaptation
+2021,3,Venom: Let There be Carnage,213550366,sequel_prequel_remake
+2021,4,Black Widow,183651655,sequel_prequel_remake
+2021,5,F9: The Fast Saga,173005945,sequel_prequel_remake
+2021,6,Eternals,164870264,adaptation
+2021,7,Sing 2,162790990,sequel_prequel_remake
+2021,8,No Time to Die,160891007,sequel_prequel_remake
+2021,9,A Quiet Place: Part II,160215764,sequel_prequel_remake
+2021,10,Ghostbusters: Afterlife,129360575,sequel_prequel_remake
+2021,11,Free Guy,121626598,original
+2021,12,Jungle Cruise,116987516,adaptation
+2021,13,Dune,111031267,adaptation
+2021,14,Godzilla vs. Kong,100916094,sequel_prequel_remake
+2021,15,Encanto,96093622,original
+2021,16,Halloween Kills,92002155,sequel_prequel_remake
+2021,17,Cruella,86103234,sequel_prequel_remake
+2021,18,Space Jam: A New Legacy,70592228,sequel_prequel_remake
+2021,19,The Conjuring: The Devil Made Me Do It,65631050,sequel_prequel_remake
+2021,20,Candyman,61186570,sequel_prequel_remake
+2022,1,Top Gun: Maverick,718732821,sequel_prequel_remake
+2022,2,Avatar: The Way of Water,688809501,sequel_prequel_remake
+2022,3,Black Panther: Wakanda Forever,453829060,sequel_prequel_remake
+2022,4,Doctor Strange in the Multiverse of Madness,411331607,sequel_prequel_remake
+2022,5,Jurassic World: Dominion,376851080,sequel_prequel_remake
+2022,6,Minions: The Rise of Gru,370549695,sequel_prequel_remake
+2022,7,The Batman,369612903,sequel_prequel_remake
+2022,8,Thor: Love and Thunder,343256830,sequel_prequel_remake
+2022,9,Sonic the Hedgehog 2,190872904,sequel_prequel_remake
+2022,10,Puss in Boots: The Last Wish,186090535,sequel_prequel_remake
+2022,11,Black Adam,168283344,adaptation
+2022,12,Elvis,151416153,original
+2022,13,Uncharted,148648820,adaptation
+2022,14,Nope,123277080,original
+2022,15,Lightyear,118307188,sequel_prequel_remake
+2022,16,Smile,105935048,adaptation
+2022,17,The Lost City,105344029,original
+2022,18,Bullet Train,103368602,adaptation
+2022,19,The Bad Guys,97787945,adaptation
+2022,20,Fantastic Beasts: The Secrets of Dumbledore,95850844,sequel_prequel_remake
+2023,1,Barbie,636785476,adaptation
+2023,2,The Super Mario Bros. Movie,574934330,adaptation
+2023,3,Spider-Man: Across the Spider-Verse,381593754,sequel_prequel_remake
+2023,4,Guardians of the Galaxy Vol 3,358995815,sequel_prequel_remake
+2023,5,Oppenheimer,330078895,adaptation
+2023,6,The Little Mermaid,298172056,sequel_prequel_remake
+2023,7,Wonka,218581815,sequel_prequel_remake
+2023,8,Ant-Man and the Wasp: Quantumania,214504909,sequel_prequel_remake
+2023,9,John Wick: Chapter 4,187131806,sequel_prequel_remake
+2023,10,Sound of Freedom,184178046,original
+2023,11,Taylor Swift: The Eras Tour,180760722,original
+2023,12,Indiana Jones and the Dial of Destiny,174480468,sequel_prequel_remake
+2023,13,Mission: Impossible Dead Reckoning Part One,172640980,sequel_prequel_remake
+2023,14,The Hunger Games: The Ballad of Songbirds and Snakes,166350594,sequel_prequel_remake
+2023,15,Transformers: Rise of the Beasts,157341749,sequel_prequel_remake
+2023,16,Creed III,156248615,sequel_prequel_remake
+2023,17,Elemental,154426697,original
+2023,18,Fast X,146126015,sequel_prequel_remake
+2023,19,Five Nights at Freddy's,137275620,adaptation
+2023,20,Migration,127630880,original
+2024,1,Inside Out 2,652980194,sequel_prequel_remake
+2024,2,Deadpool & Wolverine,636745858,sequel_prequel_remake
+2024,3,Wicked,474983975,adaptation
+2024,4,Moana 2,460405297,sequel_prequel_remake
+2024,5,Despicable Me 4,361004205,sequel_prequel_remake
+2024,6,Beetlejuice Beetlejuice,294100435,sequel_prequel_remake
+2024,7,Dune: Part Two,282709065,sequel_prequel_remake
+2024,8,Twisters,267762265,sequel_prequel_remake
+2024,9,Mufasa: The Lion King,254567693,sequel_prequel_remake
+2024,10,Sonic the Hedgehog 3,236115100,sequel_prequel_remake
+2024,11,Godzilla x Kong: The New Empire,196805338,sequel_prequel_remake
+2024,12,Kung Fu Panda 4,193978190,sequel_prequel_remake
+2024,13,Bad Boys: Ride or Die,193573217,sequel_prequel_remake
+2024,14,Gladiator II,172438016,sequel_prequel_remake
+2024,15,Kingdom of the Planet of the Apes,171130165,sequel_prequel_remake
+2024,16,It Ends With Us,148518266,adaptation
+2024,17,The Wild Robot,144564905,adaptation
+2024,18,Venom: The Last Dance,139755882,sequel_prequel_remake
+2024,19,A Quiet Place: Day One,139051884,sequel_prequel_remake
+2024,20,Ghostbusters: Frozen Empire,113376590,sequel_prequel_remake
+2025,1,Zootopia 2,428130160,sequel_prequel_remake
+2025,2,A Minecraft Movie,424087780,adaptation
+2025,3,Lilo & Stitch,423778855,sequel_prequel_remake
+2025,4,Avatar: Fire and Ash,404340010,sequel_prequel_remake
+2025,5,Superman,354223803,sequel_prequel_remake
+2025,6,Wicked: For Good,342915090,sequel_prequel_remake
+2025,7,Jurassic World Rebirth,339640400,sequel_prequel_remake
+2025,8,Sinners,279989632,original
+2025,9,The Fantastic Four: First Steps,274286610,sequel_prequel_remake
+2025,10,How to Train Your Dragon,262958100,sequel_prequel_remake
+2025,11,Captain America: Brave New World,200500001,sequel_prequel_remake
+2025,12,Mission: Impossible - The Final Reckoning,197413515,sequel_prequel_remake
+2025,13,Thunderbolts*,190274328,sequel_prequel_remake
+2025,14,F1: The Movie,189642436,original
+2025,15,The Conjuring: Last Rites,177756445,sequel_prequel_remake
+2025,16,Weapons,151572492,original
+2025,17,Final Destination: Bloodlines,138254739,sequel_prequel_remake
+2025,18,Demon Slayer: Infinity Castle,136948029,sequel_prequel_remake
+2025,19,Five Nights at Freddy's 2,127730290,sequel_prequel_remake
+2025,20,The Housemaid,126432462,adaptation
+2026,1,Spider-Man: Brand New Day,967331941,sequel_prequel_remake
+2026,2,The Odyssey,628955035,adaptation
+2026,3,Toy Story 5,480294461,sequel_prequel_remake
+2026,4,The Super Mario Galaxy Movie,429814610,sequel_prequel_remake
+2026,5,Michael,372303388,original
+2026,6,Project Hail Mary,346658871,adaptation
+2026,7,The Hunger Games: Sunrise on the Reaping,290045540,sequel_prequel_remake
+2026,8,Obsession,263451715,original
+2026,9,The Devil Wears Prada 2,220556651,sequel_prequel_remake
+2026,10,Backrooms,197523512,adaptation
+2026,11,Minions & Monsters,183171260,sequel_prequel_remake
+2026,12,Star Wars: The Mandalorian and Grogu,177730060,sequel_prequel_remake
+2026,13,Hoppers,166010783,original
+2026,14,Resident Evil,161008465,sequel_prequel_remake
+2026,15,Moana,126229663,sequel_prequel_remake
+2026,16,Scream 7,121935967,sequel_prequel_remake
+2026,17,Disclosure Day,116636645,original
+2026,18,Scary Movie,108277762,sequel_prequel_remake
+2026,19,GOAT,103316898,original
+2026,20,You Can See Everything,98080615,original
